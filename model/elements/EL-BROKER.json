@@ -55,5 +55,18 @@
       "doc": "SAD",
       "ref": "§5.1, §6.3"
     }
+  ],
+  "authority_class": "enforcer",
+  "consumes": [
+    "EL-PDP",
+    "EL-GUARD",
+    "EL-CAPTOK",
+    "EL-SDIR",
+    "EL-LEGAL",
+    "EL-PLAN",
+    "EL-QUEUE",
+    "EL-HANDOFF",
+    "EL-REFER",
+    "EL-AUDIT"
   ]
 }

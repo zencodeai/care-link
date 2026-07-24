@@ -1,7 +1,7 @@
 ---
 id: ADR-6
 title: Propose a source-level youth non-disclosure invariant (FR-I2); map FR-I4 to INV-2
-status: proposed            # OPEN — recommends a source (HLD) change; not applied here
+status: accepted            # ADOPTED by the HLD source owner; INV-16 added to source + derived in model
 date: 2026-07-24
 authors:
   - Michel
@@ -22,8 +22,11 @@ needed_by: before youth service is enabled in any jurisdiction, and before FR-I2
 
 # ADR-6 — Propose a source-level youth non-disclosure invariant (FR-I2); map FR-I4 to INV-2
 
-**Status:** OPEN — proposal to the source owners. The model change (INV-2 mapping) is
-applied; the new invariant is *proposed*, not minted.
+**Status:** ADOPTED (2026-07-24). The HLD source owner (Michel) amended HLD §14.1 to
+add **INV-16**; it is now derived in the model (`model/invariants/INV-16.json`),
+reciprocal with `EL-YOUTH`, `EL-PDP`, and `EL-STORES`, and gate-checked verbatim
+against the source. The "Proposal" section below is retained as the rationale of
+record. FR-I4 remains carried by INV-2 (consent-gated disclosure), as applied.
 
 ## Context
 

@@ -36,7 +36,7 @@ for iid, i in invariants.items():
         errors.append(f"[schema] invariant {iid}: {err.message}")
 
 # 2. all 15 invariants present
-expected = {f"INV-{n}" for n in range(1, 16)}
+expected = {f"INV-{n}" for n in range(1, 17)}
 missing = expected - set(invariants)
 if missing:
     errors.append(f"[coverage] missing invariants: {sorted(missing)}")
@@ -99,4 +99,4 @@ if errors:
         print("  " + e)
     sys.exit(1)
 else:
-    print("PASSED: schema valid, all 15 invariants present, all cross-references reciprocal.")
+    print(f"PASSED: schema valid, all {len(expected)} invariants present, all cross-references reciprocal.")

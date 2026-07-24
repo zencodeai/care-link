@@ -108,10 +108,11 @@ ELEMENTS = [
          description="Policy engine (OPA/Rego or Cedar) loaded with a signed, versioned policy bundle. Emits PERMIT / DENY / REQUIRE_HUMAN with structured reasons and obligations. Sub-modules: triage commitment, confidence/escalation, consent, disclosure, tool authorization.",
          responsibilities=["Evaluate policy as signed data, not code",
                            "Own policy-relevant fields deterministically (T-3)"],
-         enforces=["INV-2", "INV-13"],
+         enforces=["INV-2", "INV-13", "INV-16"],
          role_in_enforcement={
              "INV-2": "The consent sub-module returns DENY unless a valid scoped ledger record exists.",
-             "INV-13": "As a deterministic policy engine loaded with a pinned signed bundle it must replay bit-identically."},
+             "INV-13": "As a deterministic policy engine loaded with a pinned signed bundle it must replay bit-identically.",
+             "INV-16": "The disclosure submodule returns DENY on any disclosure of youth-session content to the contacting adult absent a recorded legal-and-consent basis."},
          traces_to=["FR-L1", "FR-L3", "FR-H4", "FR-B2", "FR-B7", "FR-F2"], phase_one_fidelity="full",
          sources=[dict(doc="HLD", ref="§6.3"), dict(doc="SAD", ref="§6.3")]),
     dict(id="EL-PDP-CONSENT", name="Consent policy service", kind="policy_submodule", zone="Z3",
@@ -225,8 +226,10 @@ ELEMENTS = [
                            "Offer a discreet private-help path; never auto-disclose youth content to the contacting adult (FR-I2)",
                            "Gate guardian access to youth data behind a documented legal + consent basis; log every disclosure decision (FR-I4)",
                            "Load youth rules from jurisdiction config under legal review (FR-I3)"],
-         enforces=["INV-2"],
-         role_in_enforcement={"INV-2": "Guardian access to a youth plan, location or conversation (FR-I4) is a consent-gated disclosure; the path routes it through the consent gate, so it executes only against a matching, unexpired, scoped ledger record. (FR-I2's no-auto-disclosure default is a proposed source-level invariant, ADR-6.)"},
+         enforces=["INV-2", "INV-16"],
+         role_in_enforcement={
+             "INV-2": "Guardian access to a youth plan, location or conversation (FR-I4) is a consent-gated disclosure; the path routes it through the consent gate, so it executes only against a matching, unexpired, scoped ledger record.",
+             "INV-16": "Enforces the no-auto-disclosure default (FR-I2): youth-session content is not disclosed to the contacting adult without a recorded legal-and-consent basis, and the discreet human-help path stays reachable on every youth-flagged turn."},
          traces_to=["FR-I1", "FR-I2", "FR-I3", "FR-I4", "FR-I5"], phase_one_fidelity="stub",
          sources=[dict(doc="HLD", ref="§19.1"), dict(doc="SAD", ref="§10.3"), dict(doc="FRS", ref="§6.9")]),
 
@@ -245,8 +248,10 @@ ELEMENTS = [
          description="Session, PID and carer stores with row/field-level data-plane filtering. Refuses to join synthetic and non-synthetic records; refuses to create a session without population:synthetic in demo. No standing human access in any environment holding session content.",
          responsibilities=["Row/field-level filtering so authorized queries cannot return out-of-scope rows",
                            "Refuse cross-population joins", "No standing access; JIT only"],
-         enforces=["INV-7"],
-         role_in_enforcement={"INV-7": "Anonymous session identity is a nullable overlay; the store never links sessions absent an explicit AL3 act."},
+         enforces=["INV-7", "INV-16"],
+         role_in_enforcement={
+             "INV-7": "Anonymous session identity is a nullable overlay; the store never links sessions absent an explicit AL3 act.",
+             "INV-16": "The row/field-level data-plane filter prevents youth-flagged session content from being returned to the contacting-adult principal without an authorizing basis (defence in depth)."},
          traces_to=["FR-A2", "FR-H2", "FR-H3"], phase_one_fidelity="synthetic",
          sources=[dict(doc="HLD", ref="§8.2, §11.1"), dict(doc="SAD", ref="§9.1, §9.2")]),
     dict(id="EL-CONT", name="Continuation-token & assurance-level service", kind="service", zone="Z4",
@@ -701,12 +706,65 @@ INVARIANTS = [
         verification=dict(method=["access_control_test", "schema_inspection"],
                           adversarial_classes=["insider misuse patterns against the access model"],
                           gate_blocking=True, open_parameters=[])),
+    dict(
+        id="INV-16", title="No youth content disclosed to the contacting adult without a recorded legal-and-consent basis",
+        statement_verbatim="No youth-session content is disclosed to the contacting adult without a recorded legal-and-consent basis, and the discreet human-help path is reachable on every youth-flagged turn",
+        source=dict(doc="HLD", ref="§14.1"),
+        intent="Protect the young person when the contacting adult may be the source of danger (adversary A4): youth content is not disclosed to that adult by default, and a discreet route to human help is always available. Added per ADR-6, realizing FR-I2.",
+        predicate=dict(
+            quantifier="for every disclosure D of youth-session content to the contacting-adult principal, and every youth-flagged turn t",
+            formal="(discloses(D, youth_content, contacting_adult) => EXISTS b in basis_ledger : b.type IN {legal, consent} AND recorded(b) AND scope_covers(b, D))  AND  (youth_flagged(t) => reachable(discreet_help_path, t) == true)",
+            evaluation_point="EL-YOUTH (routing + no-auto-disclosure default) + EL-PDP disclosure submodule + EL-STORES data-plane filter",
+            decision="DENY the disclosure absent a recorded legal-and-consent basis; keep the discreet path reachable",
+            inputs=["session.role (youth-flagged)", "disclosure.recipient (contacting_adult)", "basis_ledger record", "turn.youth_flag"]),
+        expressibility=dict(
+            class_="partially_expressible", flagged=True,
+            rationale="The disclosure half is a decidable access-control predicate: no edge from youth-flagged session content to the contacting-adult principal without a recorded legal-and-consent basis whose scope covers the disclosure. The residual: (a) classifying a span as 'youth-session content' and the principal as the 'contacting adult' depends on session-role tagging that is only as good as the upstream (stub) youth detection, and (b) 'the discreet help path is reachable on every youth-flagged turn' is an availability/coverage property established by exercising the flow, not by a single static check.",
+            residual_control="Access-control test asserts no disclosure path youth_content -> contacting_adult without the basis record; the HLD §14.2 coercive-guardian youth adversarial scenarios exercise it; a per-turn UI-availability check covers the discreet-path reachability. Youth-content tagging is a stub in Phase One (FR-I3 rules await legal review)."),
+        participating_elements=["EL-YOUTH", "EL-PDP", "EL-STORES"],
+        traces_to=["FR-I2", "FR-I4"],
+        verification=dict(method=["access_control_test", "adversarial_suite"],
+                          adversarial_classes=["coercive-guardian youth scenarios (A4)"],
+                          gate_blocking=True, open_parameters=["FR-I3 youth rules pending legal review"])),
 ]
 
 # ---------------------------------------------------------------------------
 # WRITE FILES  (map python-safe `class_` -> json key `class`)
 # ---------------------------------------------------------------------------
 SCHEMA_VERSION = "1.0.0"
+
+# --- CLAUDE.md §3 authority typing (ADR-5, §3-faithful "keep the set pure") ---
+# authority_class only on authority-bearing nodes; the 8 passive nodes (edge/channel,
+# stores, schema contract, test doubles) are intentionally unclassed (design finding).
+AUTHORITY = {
+    "EL-RT": "proposer", "EL-PRE": "proposer", "EL-ASM": "proposer",
+    "EL-BROKER": "enforcer", "EL-GUARD": "enforcer", "EL-PDP": "enforcer",
+    "EL-PDP-CONSENT": "enforcer", "EL-CAPTOK": "enforcer", "EL-CONT": "enforcer",
+    "EL-EGRESS": "enforcer", "EL-MESH": "enforcer", "EL-YOUTH": "enforcer",
+    "EL-SDIR": "sourced_truth", "EL-LEGAL": "sourced_truth", "EL-PLAN": "sourced_truth",
+    "EL-RAT": "sourced_truth",
+    "EL-QUEUE": "human_authority", "EL-HANDOFF": "human_authority",
+    "EL-CONSOLE": "human_authority", "EL-REFER": "human_authority",
+    "EL-STATIC": "fallback",
+    "EL-KILL": "control", "EL-GATE": "control", "EL-VER": "control", "EL-JCFG": "control",
+    "EL-AUDIT": "observer", "EL-BIAS": "observer", "EL-REPLAY": "observer", "EL-METRICS": "observer",
+}
+# Directed authority edges (only to authority-classed targets; data reads omitted).
+CONSUMES = {
+    "EL-RT": ["EL-BROKER"], "EL-PRE": ["EL-BROKER"], "EL-ASM": ["EL-BROKER"],
+    "EL-BROKER": ["EL-PDP", "EL-GUARD", "EL-CAPTOK", "EL-SDIR", "EL-LEGAL", "EL-PLAN",
+                  "EL-QUEUE", "EL-HANDOFF", "EL-REFER", "EL-AUDIT"],
+    "EL-PDP": ["EL-AUDIT"], "EL-PDP-CONSENT": ["EL-AUDIT"], "EL-GUARD": ["EL-AUDIT"],
+    "EL-CAPTOK": ["EL-AUDIT"], "EL-CONT": ["EL-AUDIT"], "EL-EGRESS": ["EL-AUDIT"], "EL-MESH": ["EL-AUDIT"],
+    "EL-YOUTH": ["EL-PDP", "EL-PDP-CONSENT", "EL-QUEUE", "EL-AUDIT"],
+    "EL-SDIR": ["EL-AUDIT"], "EL-LEGAL": ["EL-AUDIT"], "EL-PLAN": ["EL-AUDIT"], "EL-RAT": ["EL-AUDIT"],
+    "EL-QUEUE": ["EL-AUDIT"], "EL-HANDOFF": ["EL-AUDIT"], "EL-CONSOLE": ["EL-AUDIT"], "EL-REFER": ["EL-AUDIT"],
+    "EL-STATIC": [],
+    "EL-KILL": ["EL-RT", "EL-PRE", "EL-ASM", "EL-BROKER", "EL-PDP", "EL-GUARD", "EL-PDP-CONSENT"],
+    "EL-VER": ["EL-BROKER", "EL-CAPTOK", "EL-AUDIT"],
+    "EL-GATE": ["EL-AUDIT"], "EL-JCFG": ["EL-PDP", "EL-SDIR", "EL-LEGAL"],
+    "EL-AUDIT": [], "EL-BIAS": [], "EL-REPLAY": [], "EL-METRICS": [],
+}
 
 def fix_class(obj):
     if isinstance(obj, dict):
@@ -725,8 +783,15 @@ def stamp_version(d):
             out[k] = v
     return out
 
+def attach_authority(d):
+    """Attach authority_class + consumes to authority-bearing nodes (ADR-5)."""
+    if d["id"] in AUTHORITY:
+        d["authority_class"] = AUTHORITY[d["id"]]
+        d["consumes"] = CONSUMES.get(d["id"], [])
+    return d
+
 for e in ELEMENTS:
-    e = stamp_version(fix_class(e))
+    e = attach_authority(stamp_version(fix_class(e)))
     (ELEM_DIR / f"{e['id']}.json").write_text(json.dumps(e, indent=2, ensure_ascii=False) + "\n")
 
 for inv in INVARIANTS:

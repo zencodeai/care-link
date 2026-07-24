@@ -32,5 +32,7 @@
       "doc": "SAD",
       "ref": "§12"
     }
-  ]
+  ],
+  "authority_class": "observer",
+  "consumes": []
 }

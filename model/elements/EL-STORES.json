@@ -14,10 +14,12 @@
     "No standing access; JIT only"
   ],
   "enforces": [
-    "INV-7"
+    "INV-7",
+    "INV-16"
   ],
   "role_in_enforcement": {
-    "INV-7": "Anonymous session identity is a nullable overlay; the store never links sessions absent an explicit AL3 act."
+    "INV-7": "Anonymous session identity is a nullable overlay; the store never links sessions absent an explicit AL3 act.",
+    "INV-16": "The row/field-level data-plane filter prevents youth-flagged session content from being returned to the contacting-adult principal without an authorizing basis (defence in depth)."
   },
   "traces_to": [
     "FR-A2",

@@ -14,11 +14,13 @@
   ],
   "enforces": [
     "INV-2",
-    "INV-13"
+    "INV-13",
+    "INV-16"
   ],
   "role_in_enforcement": {
     "INV-2": "The consent sub-module returns DENY unless a valid scoped ledger record exists.",
-    "INV-13": "As a deterministic policy engine loaded with a pinned signed bundle it must replay bit-identically."
+    "INV-13": "As a deterministic policy engine loaded with a pinned signed bundle it must replay bit-identically.",
+    "INV-16": "The disclosure submodule returns DENY on any disclosure of youth-session content to the contacting adult absent a recorded legal-and-consent basis."
   },
   "traces_to": [
     "FR-L1",
@@ -38,5 +40,9 @@
       "doc": "SAD",
       "ref": "§6.3"
     }
+  ],
+  "authority_class": "enforcer",
+  "consumes": [
+    "EL-AUDIT"
   ]
 }

@@ -37,5 +37,11 @@
       "doc": "SAD",
       "ref": "§13.1"
     }
+  ],
+  "authority_class": "control",
+  "consumes": [
+    "EL-BROKER",
+    "EL-CAPTOK",
+    "EL-AUDIT"
   ]
 }

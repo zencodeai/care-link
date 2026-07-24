@@ -32,5 +32,9 @@
       "doc": "SAD",
       "ref": "§5.3"
     }
+  ],
+  "authority_class": "sourced_truth",
+  "consumes": [
+    "EL-AUDIT"
   ]
 }

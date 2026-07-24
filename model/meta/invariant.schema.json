@@ -20,8 +20,8 @@
   "properties": {
     "id": {
       "type": "string",
-      "pattern": "^INV-(?:[1-9]|1[0-5])$",
-      "description": "Invariant identifier INV-1 .. INV-15."
+      "pattern": "^INV-(?:[1-9]|1[0-6])$",
+      "description": "Invariant identifier INV-1 .. INV-16 (INV-16 added per ADR-6)."
     },
     "schema_version": {
       "type": "string",

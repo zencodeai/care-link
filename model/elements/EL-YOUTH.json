@@ -15,10 +15,12 @@
     "Load youth rules from jurisdiction config under legal review (FR-I3)"
   ],
   "enforces": [
-    "INV-2"
+    "INV-2",
+    "INV-16"
   ],
   "role_in_enforcement": {
-    "INV-2": "Guardian access to a youth plan, location or conversation (FR-I4) is a consent-gated disclosure; the path routes it through the consent gate, so it executes only against a matching, unexpired, scoped ledger record. (FR-I2's no-auto-disclosure default is a proposed source-level invariant, ADR-6.)"
+    "INV-2": "Guardian access to a youth plan, location or conversation (FR-I4) is a consent-gated disclosure; the path routes it through the consent gate, so it executes only against a matching, unexpired, scoped ledger record.",
+    "INV-16": "Enforces the no-auto-disclosure default (FR-I2): youth-session content is not disclosed to the contacting adult without a recorded legal-and-consent basis, and the discreet human-help path stays reachable on every youth-flagged turn."
   },
   "traces_to": [
     "FR-I1",
@@ -41,5 +43,12 @@
       "doc": "FRS",
       "ref": "§6.9"
     }
+  ],
+  "authority_class": "enforcer",
+  "consumes": [
+    "EL-PDP",
+    "EL-PDP-CONSENT",
+    "EL-QUEUE",
+    "EL-AUDIT"
   ]
 }

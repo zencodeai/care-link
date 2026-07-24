@@ -36,5 +36,9 @@
       "doc": "SAD",
       "ref": "§10.1"
     }
+  ],
+  "authority_class": "enforcer",
+  "consumes": [
+    "EL-AUDIT"
   ]
 }

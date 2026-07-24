@@ -28,5 +28,9 @@
       "doc": "SAD",
       "ref": "§6.4"
     }
+  ],
+  "authority_class": "sourced_truth",
+  "consumes": [
+    "EL-AUDIT"
   ]
 }

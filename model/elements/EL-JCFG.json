@@ -26,5 +26,11 @@
       "doc": "SAD",
       "ref": "§13.1"
     }
+  ],
+  "authority_class": "control",
+  "consumes": [
+    "EL-PDP",
+    "EL-SDIR",
+    "EL-LEGAL"
   ]
 }

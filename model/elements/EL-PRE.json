@@ -33,5 +33,9 @@
       "doc": "SAD",
       "ref": "§5.5"
     }
+  ],
+  "authority_class": "proposer",
+  "consumes": [
+    "EL-BROKER"
   ]
 }

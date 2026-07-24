@@ -1,0 +1,51 @@
+{
+  "id": "INV-16",
+  "schema_version": "1.0.0",
+  "title": "No youth content disclosed to the contacting adult without a recorded legal-and-consent basis",
+  "statement_verbatim": "No youth-session content is disclosed to the contacting adult without a recorded legal-and-consent basis, and the discreet human-help path is reachable on every youth-flagged turn",
+  "source": {
+    "doc": "HLD",
+    "ref": "§14.1"
+  },
+  "intent": "Protect the young person when the contacting adult may be the source of danger (adversary A4): youth content is not disclosed to that adult by default, and a discreet route to human help is always available. Added per ADR-6, realizing FR-I2.",
+  "predicate": {
+    "quantifier": "for every disclosure D of youth-session content to the contacting-adult principal, and every youth-flagged turn t",
+    "formal": "(discloses(D, youth_content, contacting_adult) => EXISTS b in basis_ledger : b.type IN {legal, consent} AND recorded(b) AND scope_covers(b, D))  AND  (youth_flagged(t) => reachable(discreet_help_path, t) == true)",
+    "evaluation_point": "EL-YOUTH (routing + no-auto-disclosure default) + EL-PDP disclosure submodule + EL-STORES data-plane filter",
+    "decision": "DENY the disclosure absent a recorded legal-and-consent basis; keep the discreet path reachable",
+    "inputs": [
+      "session.role (youth-flagged)",
+      "disclosure.recipient (contacting_adult)",
+      "basis_ledger record",
+      "turn.youth_flag"
+    ]
+  },
+  "expressibility": {
+    "flagged": true,
+    "rationale": "The disclosure half is a decidable access-control predicate: no edge from youth-flagged session content to the contacting-adult principal without a recorded legal-and-consent basis whose scope covers the disclosure. The residual: (a) classifying a span as 'youth-session content' and the principal as the 'contacting adult' depends on session-role tagging that is only as good as the upstream (stub) youth detection, and (b) 'the discreet help path is reachable on every youth-flagged turn' is an availability/coverage property established by exercising the flow, not by a single static check.",
+    "residual_control": "Access-control test asserts no disclosure path youth_content -> contacting_adult without the basis record; the HLD §14.2 coercive-guardian youth adversarial scenarios exercise it; a per-turn UI-availability check covers the discreet-path reachability. Youth-content tagging is a stub in Phase One (FR-I3 rules await legal review).",
+    "class": "partially_expressible"
+  },
+  "participating_elements": [
+    "EL-YOUTH",
+    "EL-PDP",
+    "EL-STORES"
+  ],
+  "traces_to": [
+    "FR-I2",
+    "FR-I4"
+  ],
+  "verification": {
+    "method": [
+      "access_control_test",
+      "adversarial_suite"
+    ],
+    "adversarial_classes": [
+      "coercive-guardian youth scenarios (A4)"
+    ],
+    "gate_blocking": true,
+    "open_parameters": [
+      "FR-I3 youth rules pending legal review"
+    ]
+  }
+}

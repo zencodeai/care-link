@@ -32,5 +32,15 @@
       "doc": "SAD",
       "ref": "§8"
     }
+  ],
+  "authority_class": "control",
+  "consumes": [
+    "EL-RT",
+    "EL-PRE",
+    "EL-ASM",
+    "EL-BROKER",
+    "EL-PDP",
+    "EL-GUARD",
+    "EL-PDP-CONSENT"
   ]
 }

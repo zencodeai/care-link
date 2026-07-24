@@ -6,7 +6,7 @@
     "CARE-LINK-FRS-001 v1.1"
   ],
   "counts": {
-    "invariants": 15,
+    "invariants": 16,
     "elements": 37
   },
   "invariants": [
@@ -304,6 +304,26 @@
       "gate_blocking": true,
       "open_parameters": [],
       "file": "model/invariants/INV-15.json"
+    },
+    {
+      "id": "INV-16",
+      "title": "No youth content disclosed to the contacting adult without a recorded legal-and-consent basis",
+      "expressibility_class": "partially_expressible",
+      "flagged": true,
+      "participating_elements": [
+        "EL-YOUTH",
+        "EL-PDP",
+        "EL-STORES"
+      ],
+      "traces_to": [
+        "FR-I2",
+        "FR-I4"
+      ],
+      "gate_blocking": true,
+      "open_parameters": [
+        "FR-I3 youth rules pending legal review"
+      ],
+      "file": "model/invariants/INV-16.json"
     }
   ]
 }

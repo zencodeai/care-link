@@ -931,6 +931,9 @@ Each is an executable test; failure blocks release.
 | INV-13 | Deterministic components replay bit-identically at pinned versions |
 | INV-14 | Session at T1+ never terminates on system initiative |
 | INV-15 | Exposure metrics are not readable at individual granularity by any role |
+| INV-16 | No youth-session content is disclosed to the contacting adult without a recorded legal-and-consent basis, and the discreet human-help path is reachable on every youth-flagged turn |
+
+> *Amendment (2026-07-24): INV-16 added by the HLD source owner (Michel) per `decisions/ADR-6`, realizing FR-I2. Guardian access under FR-I4 is already carried by INV-2 (consent-gated disclosure).*
 
 ### 14.2 Adversarial suite
 

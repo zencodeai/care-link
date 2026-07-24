@@ -37,5 +37,7 @@
       "doc": "SAD",
       "ref": "§8"
     }
-  ]
+  ],
+  "authority_class": "fallback",
+  "consumes": []
 }

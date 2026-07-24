@@ -31,5 +31,9 @@
       "doc": "HLD",
       "ref": "§7.4"
     }
+  ],
+  "authority_class": "enforcer",
+  "consumes": [
+    "EL-AUDIT"
   ]
 }

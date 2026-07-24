@@ -69,7 +69,7 @@
       "type": "array",
       "items": {
         "type": "string",
-        "pattern": "^(INV-(?:[1-9]|1[0-5])|EL-[A-Z0-9]+(?:-[A-Z0-9]+)*|FR-[A-L][0-9]+[a-z]?|NFR-[0-9]+[a-z]?)$"
+        "pattern": "^(INV-(?:[1-9]|1[0-6])|EL-[A-Z0-9]+(?:-[A-Z0-9]+)*|FR-[A-L][0-9]+[a-z]?|NFR-[0-9]+[a-z]?)$"
       },
       "uniqueItems": true,
       "description": "Model nodes (invariants, elements, requirements) that reference or are blocked by this question. Each must resolve to an existing model file."

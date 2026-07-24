@@ -104,11 +104,22 @@
       ],
       "description": "Strongest enforcement tier this element provides, per HLD PP-3 preference order (absent capability > network/IAM > deterministic service > application code > prompt instruction). test_harness = verification-only element; process_governance = human/organisational control."
     },
+    "authority_class": {
+      "type": "string",
+      "enum": ["proposer", "enforcer", "sourced_truth", "human_authority", "fallback", "control", "observer"],
+      "description": "CLAUDE.md §3 authority role. Optional and §3-faithful (ADR-5): present only on authority-bearing nodes; passive nodes (edge/channel, data stores, schema contracts, test doubles) omit it and are recorded as a design finding. Closed set — do not invent values."
+    },
+    "consumes": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^EL-[A-Z0-9]+(?:-[A-Z0-9]+)*$" },
+      "uniqueItems": true,
+      "description": "Directed authority edges (CLAUDE.md §3): the authority-classed nodes this node acts on. Each edge's legality (source.authority_class -> target.authority_class) is checked by tools/validate_authority.py against §3's legal edge graph. Undeclared edges do not exist. Data-only dependencies (e.g. reads of a store) are not authority edges and are omitted."
+    },
     "enforces": {
       "type": "array",
       "items": {
         "type": "string",
-        "pattern": "^INV-(?:[1-9]|1[0-5])$"
+        "pattern": "^INV-(?:[1-9]|1[0-6])$"
       },
       "uniqueItems": true,
       "description": "Invariant IDs this element participates in enforcing. Must resolve to files in model/invariants/."
@@ -117,7 +128,7 @@
       "type": "object",
       "additionalProperties": { "type": "string" },
       "description": "Optional map keyed by invariant ID describing this element's specific enforcement role for that invariant.",
-      "propertyNames": { "pattern": "^INV-(?:[1-9]|1[0-5])$" }
+      "propertyNames": { "pattern": "^INV-(?:[1-9]|1[0-6])$" }
     },
     "traces_to": {
       "type": "array",

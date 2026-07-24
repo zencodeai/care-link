@@ -1,7 +1,7 @@
 ---
 id: ADR-5
 title: CLAUDE.md §3 authority_class / consumes type system does not exist in the model
-status: proposed            # OPEN finding — records the gap, decides nothing
+status: accepted            # decided: build the type system (§3-faithful); see Decision & outcome
 date: 2026-07-24
 authors:
   - Michel
@@ -21,8 +21,10 @@ needed_by: before any generator is written against the edge graph, and before an
 
 # ADR-5 — CLAUDE.md §3 `authority_class` / `consumes` type system does not exist in the model
 
-**Status:** OPEN — pending decision. Not resolved by this record. (Re-establishes a
-prior finding whose record was removed from `decisions/`; ID not reused.)
+**Status:** ACCEPTED (2026-07-24). Decision: **build the type system, §3-faithful**
+(option 1, "keep the set pure"). The type + typecheck are built; the downstream
+artefact generators are a defined next phase. See "Decision & outcome". The original
+finding body is retained below as the rationale of record.
 
 ## Context
 
@@ -72,7 +74,43 @@ future claim that those artefacts trace to the model would currently be false.
 None binding. This changes what CLAUDE.md asserts is "load-bearing" for the safety
 typecheck — a governed decision (§5), not an implementation detail.
 
+## Decision & outcome (2026-07-24)
+
+Chosen: **build the type system**, `§3`-faithful (do not invent values). Applied:
+
+1. **Schema** — `authority_class` (optional, closed 7-value enum) and `consumes`
+   (directed authority edges) added to `model/meta/element.schema.json`.
+2. **Backfill** — 29 of 37 elements carry an `authority_class` and their authority
+   `consumes` edges (via `tools/build_registry.py`): proposer 3, enforcer 9,
+   sourced_truth 4, human_authority 4, fallback 1, control 4, observer 4.
+3. **Typecheck** — `tools/validate_authority.py` encodes §3's legal edge graph,
+   validates every edge, hard-blocks the forbidden `control -> fallback` edge and any
+   `fallback` node that consumes anything, and is wired into `tools/gate.py`. Result:
+   41 legal edges, 0 hard errors. Report: `generated/traceability/authority-graph.md`.
+
+### Design findings raised (per §3 "if a node does not fit, raise it")
+
+- **Finding A — 8 unclassed passive nodes.** `EL-EDGE-BFF`, `EL-EDGE-SGW`,
+  `EL-EDGE-CH`, `EL-STORES`, `EL-LEDGER`, `EL-TRIAGE-SCHEMA`, `EL-EMS-SIM`,
+  `EL-DIRFEED-SIM` hold no §3 authority role and are intentionally unclassed (edge/
+  channel, data stores, schema contract, test doubles). They sit outside the authority
+  edge graph. No values invented.
+- **Finding B — 5 `enforcer -> enforcer` edges §3's graph does not permit.**
+  `EL-BROKER -> {EL-PDP, EL-GUARD, EL-CAPTOK}` and `EL-YOUTH -> {EL-PDP,
+  EL-PDP-CONSENT}`. §3 allows `enforcer -> sourced_truth, human_authority, observer`
+  only, so the PEP/PDP (and youth-policy) composition is not expressible. **Owner
+  decision needed:** either amend §3's edge graph to admit an intra-enforcement edge,
+  or split broker/PDP/guard into distinct sub-classes. Surfaced, not auto-resolved.
+
+### Remaining phase (not built here)
+
+The generators §3 promises — network policy / mesh authorization / capability-token
+manifests, and a *generated* INV-5 test, emitted from the edge graph — remain a
+defined next step (they belong under `generated/iac`, `generated/tests`). INV-5 is
+still enforced today via `enforcement_class` on the elements, as before.
+
 ## Related
 
 - `CLAUDE.md` §3 (type system), §5 (governed changes)
-- `model/meta/element.schema.json` (`plane` / `enforcement_class` / `zone`)
+- `model/meta/element.schema.json` (`authority_class` / `consumes` / `plane` / `enforcement_class` / `zone`)
+- `tools/validate_authority.py`, `generated/traceability/authority-graph.md`

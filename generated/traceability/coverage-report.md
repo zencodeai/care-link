@@ -18,9 +18,9 @@ Audits the model requirements, invariants and questions against the authoritativ
 | Q1 question source coverage | **PASS** |
 
 - Requirements: 92 FR + 22 NFR nodes vs 92 FR + 22 NFR in source.
-- Invariants: 15 nodes vs 15 in HLD §14.1.
+- Invariants: 16 nodes vs 16 in HLD §14.1.
 - Questions: 53 nodes; 43/43 named source items covered.
-- Cross-layer: 26 requirements traced by ≥1 invariant; 45 requirements traced by neither an invariant nor an element.
+- Cross-layer: 28 requirements traced by ≥1 invariant; 45 requirements traced by neither an invariant nor an element.
 
 ## R1 — Requirement completeness
 
@@ -58,7 +58,7 @@ Every `traces_to` id on an invariant or element, classified. `MISSING` = an id t
 
 | Target kind | Count |
 |---|---|
-| requirement | 125 |
+| requirement | 127 |
 | risk | 14 |
 | hazard | 8 |
 | principle/decision | 2 |
@@ -69,8 +69,8 @@ No unresolved references. Note: `risk` (R-*) and `hazard` (PH-*) targets are int
 
 Whether each requirement is traced by at least one invariant and/or element. A requirement traced by neither is not necessarily a defect — many are realized by elements only, or are process/NFR requirements no invariant asserts — but the list is the surface reviewers should confirm is intentional.
 
-- Traced by ≥1 invariant AND ≥1 element: 25
-- Traced by element(s) only: 43
+- Traced by ≥1 invariant AND ≥1 element: 27
+- Traced by element(s) only: 41
 - Traced by invariant(s) only: 1
 - Traced by neither: 45
 

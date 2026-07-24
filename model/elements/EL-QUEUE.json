@@ -35,5 +35,9 @@
       "doc": "SAD",
       "ref": "§6.5"
     }
+  ],
+  "authority_class": "human_authority",
+  "consumes": [
+    "EL-AUDIT"
   ]
 }
