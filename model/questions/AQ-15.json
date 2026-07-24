@@ -1,0 +1,27 @@
+{
+  "id": "AQ-15",
+  "schema_version": "1.0.0",
+  "status": "open",
+  "layer": "product",
+  "kind": "source_question",
+  "question": "Assurance levels for cross-channel continuation, crisis-plan access/editing, referral, export, and deletion",
+  "owner": "Security and Privacy Leads",
+  "needed_by": "Before build",
+  "needed_by_scale": "lifecycle",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§13.3",
+    "source_ref": "Q-15"
+  },
+  "opened": "2026-07-22",
+  "relates_to": [
+    "AQ-24"
+  ],
+  "affects": [
+    "FR-L7"
+  ],
+  "blocks": [
+    "build"
+  ]
+}

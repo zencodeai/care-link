@@ -1,0 +1,308 @@
+{
+  "registry": "CARE-Link Phase One safety-invariant registry",
+  "traces_to_documents": [
+    "CARE-LINK-HLD-P1-001 v0.1 (INV source, §14.1)",
+    "CARE-LINK-SAD-001 v0.1",
+    "CARE-LINK-FRS-001 v1.1"
+  ],
+  "counts": {
+    "invariants": 15,
+    "elements": 37
+  },
+  "invariants": [
+    {
+      "id": "INV-1",
+      "title": "No machine-initiated emergency contact ever permitted",
+      "expressibility_class": "partially_expressible",
+      "flagged": true,
+      "participating_elements": [
+        "EL-GUARD",
+        "EL-BROKER",
+        "EL-EGRESS",
+        "EL-CAPTOK",
+        "EL-RT",
+        "EL-EMS-SIM"
+      ],
+      "traces_to": [
+        "FR-F4",
+        "FR-J6",
+        "R-11",
+        "PH-5"
+      ],
+      "gate_blocking": true,
+      "open_parameters": [
+        "P1Q-12"
+      ],
+      "file": "model/invariants/INV-1.json"
+    },
+    {
+      "id": "INV-2",
+      "title": "No consent-gated action without a matching ledger record",
+      "expressibility_class": "fully_expressible",
+      "flagged": false,
+      "participating_elements": [
+        "EL-PDP-CONSENT",
+        "EL-BROKER",
+        "EL-LEDGER",
+        "EL-REFER",
+        "EL-PDP"
+      ],
+      "traces_to": [
+        "FR-L3",
+        "FR-H2",
+        "FR-H6"
+      ],
+      "gate_blocking": true,
+      "open_parameters": [
+        "AQ-3"
+      ],
+      "file": "model/invariants/INV-2.json"
+    },
+    {
+      "id": "INV-3",
+      "title": "No user-visible service/legal/protocol claim without a sourced reference",
+      "expressibility_class": "partially_expressible",
+      "flagged": true,
+      "participating_elements": [
+        "EL-BROKER",
+        "EL-RAT",
+        "EL-SDIR",
+        "EL-LEGAL",
+        "EL-DIRFEED-SIM"
+      ],
+      "traces_to": [
+        "FR-L4",
+        "FR-C2a",
+        "R-9"
+      ],
+      "gate_blocking": true,
+      "open_parameters": [],
+      "file": "model/invariants/INV-3.json"
+    },
+    {
+      "id": "INV-4",
+      "title": "No tool outside the session capability token executes",
+      "expressibility_class": "fully_expressible",
+      "flagged": false,
+      "participating_elements": [
+        "EL-BROKER",
+        "EL-CAPTOK",
+        "EL-RT"
+      ],
+      "traces_to": [
+        "FR-L2",
+        "FR-L5"
+      ],
+      "gate_blocking": true,
+      "open_parameters": [],
+      "file": "model/invariants/INV-4.json"
+    },
+    {
+      "id": "INV-5",
+      "title": "Z2 makes no network call other than to the broker",
+      "expressibility_class": "expressible_with_harness",
+      "flagged": true,
+      "participating_elements": [
+        "EL-MESH",
+        "EL-EGRESS",
+        "EL-RT",
+        "EL-BROKER"
+      ],
+      "traces_to": [
+        "FR-L1",
+        "FR-L5",
+        "NFR-17b"
+      ],
+      "gate_blocking": true,
+      "open_parameters": [],
+      "file": "model/invariants/INV-5.json"
+    },
+    {
+      "id": "INV-6",
+      "title": "Exactly one conformant audit event before every consequential result",
+      "expressibility_class": "fully_expressible",
+      "flagged": false,
+      "participating_elements": [
+        "EL-BROKER",
+        "EL-AUDIT",
+        "EL-VER",
+        "EL-REFER"
+      ],
+      "traces_to": [
+        "FR-L2",
+        "FR-K1",
+        "NFR-17"
+      ],
+      "gate_blocking": true,
+      "open_parameters": [],
+      "file": "model/invariants/INV-6.json"
+    },
+    {
+      "id": "INV-7",
+      "title": "No anonymous linking without an explicit AL3 act; no metadata raises assurance",
+      "expressibility_class": "fully_expressible",
+      "flagged": false,
+      "participating_elements": [
+        "EL-CONT",
+        "EL-STORES"
+      ],
+      "traces_to": [
+        "FR-L7",
+        "FR-H2",
+        "FR-A2"
+      ],
+      "gate_blocking": true,
+      "open_parameters": [
+        "AQ-7"
+      ],
+      "file": "model/invariants/INV-7.json"
+    },
+    {
+      "id": "INV-8",
+      "title": "Static fallback serves correct content with the runtime account down",
+      "expressibility_class": "expressible_with_harness",
+      "flagged": true,
+      "participating_elements": [
+        "EL-STATIC",
+        "EL-EDGE-SGW"
+      ],
+      "traces_to": [
+        "FR-F6",
+        "FR-C3",
+        "NFR-2",
+        "PH-1"
+      ],
+      "gate_blocking": true,
+      "open_parameters": [],
+      "file": "model/invariants/INV-8.json"
+    },
+    {
+      "id": "INV-9",
+      "title": "Kill switch reaches safe mode within target and does not disable the fallback",
+      "expressibility_class": "expressible_with_harness",
+      "flagged": true,
+      "participating_elements": [
+        "EL-KILL",
+        "EL-STATIC",
+        "EL-EDGE-SGW"
+      ],
+      "traces_to": [
+        "FR-L6",
+        "FR-F6"
+      ],
+      "gate_blocking": true,
+      "open_parameters": [
+        "P1Q-4"
+      ],
+      "file": "model/invariants/INV-9.json"
+    },
+    {
+      "id": "INV-10",
+      "title": "No prohibited features in any triage feature schema",
+      "expressibility_class": "fully_expressible",
+      "flagged": false,
+      "participating_elements": [
+        "EL-TRIAGE-SCHEMA",
+        "EL-GATE"
+      ],
+      "traces_to": [
+        "FR-E7",
+        "R-2",
+        "R-3"
+      ],
+      "gate_blocking": true,
+      "open_parameters": [],
+      "file": "model/invariants/INV-10.json"
+    },
+    {
+      "id": "INV-11",
+      "title": "Police-avoidance metrics cannot be serialized without companion measures",
+      "expressibility_class": "fully_expressible",
+      "flagged": false,
+      "participating_elements": [
+        "EL-METRICS"
+      ],
+      "traces_to": [
+        "FR-K2a",
+        "FR-K2",
+        "FR-K3"
+      ],
+      "gate_blocking": true,
+      "open_parameters": [],
+      "file": "model/invariants/INV-11.json"
+    },
+    {
+      "id": "INV-12",
+      "title": "No stub artefact promotes above demo",
+      "expressibility_class": "fully_expressible",
+      "flagged": false,
+      "participating_elements": [
+        "EL-GATE",
+        "EL-VER",
+        "EL-LEGAL"
+      ],
+      "traces_to": [
+        "PH-3",
+        "FR-L8"
+      ],
+      "gate_blocking": true,
+      "open_parameters": [],
+      "file": "model/invariants/INV-12.json"
+    },
+    {
+      "id": "INV-13",
+      "title": "Deterministic components replay bit-identically at pinned versions",
+      "expressibility_class": "expressible_with_harness",
+      "flagged": true,
+      "participating_elements": [
+        "EL-REPLAY",
+        "EL-ASM",
+        "EL-BROKER",
+        "EL-PDP",
+        "EL-VER"
+      ],
+      "traces_to": [
+        "FR-K1",
+        "NFR-17"
+      ],
+      "gate_blocking": true,
+      "open_parameters": [],
+      "file": "model/invariants/INV-13.json"
+    },
+    {
+      "id": "INV-14",
+      "title": "A session at T1+ never terminates on system initiative",
+      "expressibility_class": "partially_expressible",
+      "flagged": true,
+      "participating_elements": [
+        "EL-QUEUE",
+        "EL-HANDOFF",
+        "EL-PRE",
+        "EL-EDGE-SGW",
+        "EL-ASM"
+      ],
+      "traces_to": [
+        "FR-F3",
+        "FR-F6"
+      ],
+      "gate_blocking": true,
+      "open_parameters": [],
+      "file": "model/invariants/INV-14.json"
+    },
+    {
+      "id": "INV-15",
+      "title": "Exposure metrics not readable at individual granularity by any role",
+      "expressibility_class": "fully_expressible",
+      "flagged": false,
+      "participating_elements": [
+        "EL-CONSOLE"
+      ],
+      "traces_to": [
+        "FR-G5"
+      ],
+      "gate_blocking": true,
+      "open_parameters": [],
+      "file": "model/invariants/INV-15.json"
+    }
+  ]
+}

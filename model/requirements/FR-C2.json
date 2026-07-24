@@ -1,0 +1,22 @@
+{
+  "id": "FR-C2",
+  "schema_version": "1.0.0",
+  "requirement_type": "functional",
+  "category": "response_orchestration",
+  "title": "Real operating envelope per service, no inferred availability",
+  "modality": "SHALL",
+  "priority": "P0",
+  "statement": "For each service the system SHALL hold its real operating envelope: hours, catchment boundary, current availability or wait time where obtainable, age limits, intoxication and weapons exclusion criteria, and whether it attends independently of police. Unknown or stale availability SHALL be displayed as unknown, never inferred.",
+  "status": "active",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§6.3"
+  },
+  "acceptance_criteria": [
+    "No recommendation is issued citing availability data older than the configured freshness threshold without an explicit staleness warning."
+  ],
+  "addresses": [
+    "P2"
+  ]
+}

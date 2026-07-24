@@ -1,0 +1,137 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://care-link/model/meta/question.schema.json",
+  "title": "CARE-Link Open Question",
+  "description": "Meta-schema for a node in the CARE-Link Open Questions register (model/questions/). The register unifies three upstream namespaces into one model AQ-* series (CLAUDE.md §13 lists AQ-* as the model open-question ID): FRS §13.3 Q-*, SAD §16 AQ-*, and HLD §18 P1Q-*, plus derived_parameter nodes for bracketed [TBD]/[target]/[N] values left open in the source. Each node records its upstream `source.source_ref` so the renumbering is reversible. NOTE (governance): minting model AQ-* over SAD's own AQ-1..14 is the namespace collision ADR-1 flagged for ADR-*; the register README recommends an ADR to ratify it. An open question stays visible with a `needed_by` phase and is closed only by a decision record, never by a silent edit (CLAUDE.md §5).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "schema_version", "status", "layer", "kind", "question", "owner", "needed_by", "source"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^AQ-[0-9]+$",
+      "description": "Model open-question identifier, e.g. AQ-24. Stable and never reused. Distinct from SAD §16's own AQ-* (recorded under source.source_ref)."
+    },
+    "schema_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "description": "Version of this question meta-schema the instance validates against (CLAUDE.md §13). Currently 1.0.0."
+    },
+    "status": {
+      "type": "string",
+      "enum": ["open", "closed"],
+      "description": "Lifecycle. Closing requires a decision record (ADR); set closed_by (CLAUDE.md §5)."
+    },
+    "layer": {
+      "type": "string",
+      "enum": ["product", "architecture", "phase_one", "parameter"],
+      "description": "Which upstream layer the question originates in: product = FRS Q-*; architecture = SAD AQ-*; phase_one = HLD P1Q-*; parameter = a bracketed source value with no named question."
+    },
+    "kind": {
+      "type": "string",
+      "enum": ["source_question", "derived_parameter"],
+      "description": "source_question = a named Q-/AQ-/P1Q- item; derived_parameter = an unresolved bracketed value ([target]/[N]) lifted from a requirement's open_parameters."
+    },
+    "title": {
+      "type": "string",
+      "description": "Short label (curated; not always verbatim in source)."
+    },
+    "question": {
+      "type": "string",
+      "minLength": 8,
+      "description": "The open question, verbatim from source where a named item exists."
+    },
+    "owner": {
+      "type": "string",
+      "description": "Accountable owner. FRS Q-* and HLD P1Q-* name an owner; SAD AQ-* have no owner column, so an AQ-layer owner is either derived from a linked Q (recorded in derivation_note) or set to 'TBD'. Never invent an owner (CLAUDE.md §12)."
+    },
+    "needed_by": {
+      "type": "string",
+      "description": "Phase/milestone by which resolution is required. Lifecycle vocabulary (Before build | Before pilot | Post-pilot only) for product/architecture layers; milestone vocabulary (M0..M9) for phase_one; 'TBD' where the source states none (parameters)."
+    },
+    "needed_by_scale": {
+      "type": "string",
+      "enum": ["lifecycle", "milestone", "unscoped"],
+      "description": "Which vocabulary needed_by uses. Preserves the two distinct scales rather than normalizing them."
+    },
+    "depends_on": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Upstream items this question hinges on, as source refs (e.g. Q-10, FR-L3, §8.2). Taken verbatim from the SAD 'Depends on' column and the source cross-references."
+    },
+    "relates_to": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^AQ-[0-9]+$" },
+      "uniqueItems": true,
+      "description": "Sibling model AQ-* nodes that are the same underlying question expressed at another layer (e.g. the product Q, its architecture AQ, and its phase_one P1Q). Must resolve within the register."
+    },
+    "affects": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^(INV-(?:[1-9]|1[0-5])|EL-[A-Z0-9]+(?:-[A-Z0-9]+)*|FR-[A-L][0-9]+[a-z]?|NFR-[0-9]+[a-z]?)$"
+      },
+      "uniqueItems": true,
+      "description": "Model nodes (invariants, elements, requirements) that reference or are blocked by this question. Each must resolve to an existing model file."
+    },
+    "blocks": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Concrete things gated on resolution, e.g. 'promotion above demo', 'pilot', 'M4'."
+    },
+    "phase_scope": {
+      "type": "string",
+      "enum": ["phase_one", "phase_two_plus", "indefinite"],
+      "description": "Set only where the source scopes the item beyond Phase One. Per HLD §19.2: SAD AQ-8 and AQ-9 are phase_two_plus (Phase One produces only a candidate); AQ-14 / Q-17 (future autonomous emergency contact) is indefinite and bounded by the CLAUDE.md §0 safety floor."
+    },
+    "param_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["requirement", "token"],
+      "properties": {
+        "requirement": {
+          "type": "string",
+          "pattern": "^(FR-[A-L][0-9]+[a-z]?|NFR-[0-9]+[a-z]?)$",
+          "description": "The requirement whose open_parameters carries this bracketed value."
+        },
+        "token": { "type": "string", "description": "The unresolved token, e.g. '[N] days to complete deletion'." }
+      },
+      "description": "Present for kind == derived_parameter: links the node back to the requirement open_parameter it centralizes."
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["doc", "doc_version", "ref", "source_ref"],
+      "properties": {
+        "doc": { "type": "string", "enum": ["FRS", "SAD", "HLD"] },
+        "doc_version": { "type": "string" },
+        "ref": { "type": "string", "description": "Section/table reference, e.g. '§13.3'." },
+        "source_ref": {
+          "type": "string",
+          "description": "The original upstream identifier this model AQ maps to, e.g. 'Q-10', 'AQ-7' (SAD), 'P1Q-4', or 'FR-H5[param]'. Makes the renumbering reversible."
+        }
+      }
+    },
+    "closed_by": {
+      "type": "string",
+      "pattern": "^ADR-[0-9]+$",
+      "description": "The decision record that closes this question. Required when status == closed (CLAUDE.md §5)."
+    },
+    "opened": { "type": "string", "format": "date" },
+    "closed": { "type": "string", "format": "date" },
+    "derivation_note": {
+      "type": "string",
+      "description": "How fields were derived when not a verbatim lift: owner derived from a linked Q, needed_by unscoped in source, or a bracketed value folded into a named question."
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "status": { "const": "closed" } } },
+      "then": { "required": ["closed_by", "closed"] }
+    },
+    {
+      "if": { "properties": { "kind": { "const": "derived_parameter" } } },
+      "then": { "required": ["param_ref"] }
+    }
+  ]
+}

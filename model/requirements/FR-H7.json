@@ -1,0 +1,22 @@
+{
+  "id": "FR-H7",
+  "schema_version": "1.0.0",
+  "requirement_type": "functional",
+  "category": "privacy_consent_records",
+  "title": "Data minimization and class-based retention limits",
+  "modality": "SHALL",
+  "priority": "P1",
+  "statement": "The system SHALL apply data minimization: collect only what is required for the current pathway, and apply retention limits by data class.",
+  "status": "active",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§6.8"
+  },
+  "acceptance_criteria": [
+    "Retention schedule approved by the Privacy Officer and enforced automatically."
+  ],
+  "open_parameters": [
+    "Q-10"
+  ]
+}

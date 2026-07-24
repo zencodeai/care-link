@@ -1,0 +1,23 @@
+{
+  "id": "FR-L6",
+  "schema_version": "1.0.0",
+  "requirement_type": "functional",
+  "category": "agent_tool_safety_controls",
+  "title": "Kill switch, rollback, and safe mode preserving the fallback",
+  "modality": "SHALL",
+  "priority": "P0",
+  "statement": "The operator SHALL maintain an immediate kill switch, model/prompt/policy rollback, feature-level disablement, and safe-mode capability that preserves the independent static crisis path.",
+  "status": "active",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§6.12"
+  },
+  "acceptance_criteria": [
+    "Authorized operators can disable affected capabilities within *[target]* minutes without removing FR-F6 fallback access."
+  ],
+  "open_parameters": [
+    "[target] minutes kill-switch/rollback time — unset in FRS",
+    "P1Q-4"
+  ]
+}

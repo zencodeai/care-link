@@ -1,0 +1,31 @@
+{
+  "id": "EL-BIAS",
+  "schema_version": "1.0.0",
+  "name": "Bias-audit harness",
+  "kind": "harness",
+  "zone": "Z6",
+  "plane": "observability",
+  "trust_posture": "write_mostly",
+  "enforcement_class": "test_harness",
+  "description": "Synthetic cohorts drive the triage stub; computes tier-assignment, escalation-recommendation and referral-quality disparity, producing a Council-facing report and a remediation workflow item when a threshold is exceeded. Mechanism only in Phase One (stub triage => disparity numbers are not findings).",
+  "responsibilities": [
+    "Compute disparity over synthetic cohorts",
+    "Wire Council remediation workflow"
+  ],
+  "enforces": [],
+  "traces_to": [
+    "FR-E5",
+    "R-3"
+  ],
+  "phase_one_fidelity": "synthetic",
+  "sources": [
+    {
+      "doc": "HLD",
+      "ref": "§14.4, §10.6"
+    },
+    {
+      "doc": "SAD",
+      "ref": "§12"
+    }
+  ]
+}

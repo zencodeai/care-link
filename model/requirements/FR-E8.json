@@ -1,0 +1,19 @@
+{
+  "id": "FR-E8",
+  "schema_version": "1.0.0",
+  "requirement_type": "functional",
+  "category": "cultural_safety_bias",
+  "title": "Culturally adapted content and guidance",
+  "modality": "SHOULD",
+  "priority": "P2",
+  "statement": "The system SHOULD present content and guidance in a manner adapted to cultural context (family involvement norms, faith practices, stigma framing) where the user has indicated a preference.",
+  "status": "active",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§6.5"
+  },
+  "acceptance_criteria": [
+    "Adaptations authored by community partners, not generated unreviewed."
+  ]
+}

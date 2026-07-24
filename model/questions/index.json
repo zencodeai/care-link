@@ -1,0 +1,278 @@
+{
+  "register": "CARE-Link Open Questions register",
+  "namespace_note": "Model AQ-* is a unified series distinct from SAD §16's own AQ-1..14; see source.source_ref on each node and README.md. Minting this over SAD's AQ-* is the collision ADR-1 flagged for ADR-*; ratify via an ADR.",
+  "counts": {
+    "total": 53,
+    "product_Q": 17,
+    "architecture_AQ": 14,
+    "phase_one_P1Q": 12,
+    "derived_parameter": 10
+  },
+  "mapping": [
+    {
+      "model_id": "AQ-1",
+      "source_ref": "Q-1",
+      "layer": "product"
+    },
+    {
+      "model_id": "AQ-2",
+      "source_ref": "Q-2",
+      "layer": "product"
+    },
+    {
+      "model_id": "AQ-3",
+      "source_ref": "Q-3",
+      "layer": "product"
+    },
+    {
+      "model_id": "AQ-4",
+      "source_ref": "Q-4",
+      "layer": "product"
+    },
+    {
+      "model_id": "AQ-5",
+      "source_ref": "Q-5",
+      "layer": "product"
+    },
+    {
+      "model_id": "AQ-6",
+      "source_ref": "Q-6",
+      "layer": "product"
+    },
+    {
+      "model_id": "AQ-7",
+      "source_ref": "Q-7",
+      "layer": "product"
+    },
+    {
+      "model_id": "AQ-8",
+      "source_ref": "Q-8",
+      "layer": "product"
+    },
+    {
+      "model_id": "AQ-9",
+      "source_ref": "Q-9",
+      "layer": "product"
+    },
+    {
+      "model_id": "AQ-10",
+      "source_ref": "Q-10",
+      "layer": "product"
+    },
+    {
+      "model_id": "AQ-11",
+      "source_ref": "Q-11",
+      "layer": "product"
+    },
+    {
+      "model_id": "AQ-12",
+      "source_ref": "Q-12",
+      "layer": "product"
+    },
+    {
+      "model_id": "AQ-13",
+      "source_ref": "Q-13",
+      "layer": "product"
+    },
+    {
+      "model_id": "AQ-14",
+      "source_ref": "Q-14",
+      "layer": "product"
+    },
+    {
+      "model_id": "AQ-15",
+      "source_ref": "Q-15",
+      "layer": "product"
+    },
+    {
+      "model_id": "AQ-16",
+      "source_ref": "Q-16",
+      "layer": "product"
+    },
+    {
+      "model_id": "AQ-17",
+      "source_ref": "Q-17",
+      "layer": "product"
+    },
+    {
+      "model_id": "AQ-18",
+      "source_ref": "AQ-1",
+      "layer": "architecture"
+    },
+    {
+      "model_id": "AQ-19",
+      "source_ref": "AQ-2",
+      "layer": "architecture"
+    },
+    {
+      "model_id": "AQ-20",
+      "source_ref": "AQ-3",
+      "layer": "architecture"
+    },
+    {
+      "model_id": "AQ-21",
+      "source_ref": "AQ-4",
+      "layer": "architecture"
+    },
+    {
+      "model_id": "AQ-22",
+      "source_ref": "AQ-5",
+      "layer": "architecture"
+    },
+    {
+      "model_id": "AQ-23",
+      "source_ref": "AQ-6",
+      "layer": "architecture"
+    },
+    {
+      "model_id": "AQ-24",
+      "source_ref": "AQ-7",
+      "layer": "architecture"
+    },
+    {
+      "model_id": "AQ-25",
+      "source_ref": "AQ-8",
+      "layer": "architecture"
+    },
+    {
+      "model_id": "AQ-26",
+      "source_ref": "AQ-9",
+      "layer": "architecture"
+    },
+    {
+      "model_id": "AQ-27",
+      "source_ref": "AQ-10",
+      "layer": "architecture"
+    },
+    {
+      "model_id": "AQ-28",
+      "source_ref": "AQ-11",
+      "layer": "architecture"
+    },
+    {
+      "model_id": "AQ-29",
+      "source_ref": "AQ-12",
+      "layer": "architecture"
+    },
+    {
+      "model_id": "AQ-30",
+      "source_ref": "AQ-13",
+      "layer": "architecture"
+    },
+    {
+      "model_id": "AQ-31",
+      "source_ref": "AQ-14",
+      "layer": "architecture"
+    },
+    {
+      "model_id": "AQ-32",
+      "source_ref": "P1Q-1",
+      "layer": "phase_one"
+    },
+    {
+      "model_id": "AQ-33",
+      "source_ref": "P1Q-2",
+      "layer": "phase_one"
+    },
+    {
+      "model_id": "AQ-34",
+      "source_ref": "P1Q-3",
+      "layer": "phase_one"
+    },
+    {
+      "model_id": "AQ-35",
+      "source_ref": "P1Q-4",
+      "layer": "phase_one"
+    },
+    {
+      "model_id": "AQ-36",
+      "source_ref": "P1Q-5",
+      "layer": "phase_one"
+    },
+    {
+      "model_id": "AQ-37",
+      "source_ref": "P1Q-6",
+      "layer": "phase_one"
+    },
+    {
+      "model_id": "AQ-38",
+      "source_ref": "P1Q-7",
+      "layer": "phase_one"
+    },
+    {
+      "model_id": "AQ-39",
+      "source_ref": "P1Q-8",
+      "layer": "phase_one"
+    },
+    {
+      "model_id": "AQ-40",
+      "source_ref": "P1Q-9",
+      "layer": "phase_one"
+    },
+    {
+      "model_id": "AQ-41",
+      "source_ref": "P1Q-10",
+      "layer": "phase_one"
+    },
+    {
+      "model_id": "AQ-42",
+      "source_ref": "P1Q-11",
+      "layer": "phase_one"
+    },
+    {
+      "model_id": "AQ-43",
+      "source_ref": "P1Q-12",
+      "layer": "phase_one"
+    },
+    {
+      "model_id": "AQ-44",
+      "source_ref": "FR-C7[param]",
+      "layer": "parameter"
+    },
+    {
+      "model_id": "AQ-45",
+      "source_ref": "FR-D1[param]",
+      "layer": "parameter"
+    },
+    {
+      "model_id": "AQ-46",
+      "source_ref": "FR-D2[param]",
+      "layer": "parameter"
+    },
+    {
+      "model_id": "AQ-47",
+      "source_ref": "FR-E5[param]",
+      "layer": "parameter"
+    },
+    {
+      "model_id": "AQ-48",
+      "source_ref": "FR-F2[param]",
+      "layer": "parameter"
+    },
+    {
+      "model_id": "AQ-49",
+      "source_ref": "FR-F5[param]",
+      "layer": "parameter"
+    },
+    {
+      "model_id": "AQ-50",
+      "source_ref": "FR-G2[param]",
+      "layer": "parameter"
+    },
+    {
+      "model_id": "AQ-51",
+      "source_ref": "FR-H5[param]",
+      "layer": "parameter"
+    },
+    {
+      "model_id": "AQ-52",
+      "source_ref": "FR-K4[param]",
+      "layer": "parameter"
+    },
+    {
+      "model_id": "AQ-53",
+      "source_ref": "NFR-9[param]",
+      "layer": "parameter"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "id": "AQ-39",
+  "schema_version": "1.0.0",
+  "status": "open",
+  "layer": "phase_one",
+  "kind": "source_question",
+  "question": "Participant recruitment, safeguarding protocol and compensation",
+  "owner": "Product + Equity Council",
+  "needed_by": "M2",
+  "needed_by_scale": "milestone",
+  "source": {
+    "doc": "HLD",
+    "doc_version": "v0.1",
+    "ref": "§18",
+    "source_ref": "P1Q-8"
+  },
+  "opened": "2026-07-22",
+  "depends_on": [
+    "PH-7"
+  ],
+  "blocks": [
+    "M2"
+  ]
+}

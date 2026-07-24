@@ -1,0 +1,40 @@
+{
+  "id": "EL-EGRESS",
+  "schema_version": "1.0.0",
+  "name": "Egress proxy + allow/deny-list",
+  "kind": "network_control",
+  "zone": "CROSS",
+  "plane": "control_governance",
+  "trust_posture": "highest_integrity",
+  "enforcement_class": "network_iam",
+  "description": "All outbound calls from Z3/Z4 traverse an egress proxy with a destination allow-list (test doubles only in Phase One) expressed as a change-controlled infra artefact, PLUS a global deny-list of real emergency/police/crisis-line endpoints applied in every environment including developer laptops. Z2 has zero egress (absent, not restricted).",
+  "responsibilities": [
+    "Allow-list egress to test doubles only",
+    "Global deny-list of real emergency endpoints in all envs",
+    "Provide the network-layer defence for the emergency guard"
+  ],
+  "enforces": [
+    "INV-1",
+    "INV-5"
+  ],
+  "role_in_enforcement": {
+    "INV-1": "Network layer denies real emergency endpoints in every environment, independent of the guard.",
+    "INV-5": "Enforces that Z2 has no egress route other than to the broker."
+  },
+  "traces_to": [
+    "FR-L5",
+    "NFR-17b",
+    "PH-5"
+  ],
+  "phase_one_fidelity": "full",
+  "sources": [
+    {
+      "doc": "HLD",
+      "ref": "§7.6, §12.6"
+    },
+    {
+      "doc": "SAD",
+      "ref": "§11"
+    }
+  ]
+}

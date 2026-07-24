@@ -1,0 +1,18 @@
+{
+  "id": "NFR-16",
+  "schema_version": "1.0.0",
+  "requirement_type": "non_functional",
+  "category": "security_regulatory",
+  "title": "Alignment with Canadian AI governance law",
+  "modality": "SHALL",
+  "priority": "P0",
+  "statement": "The system SHALL align with applicable Canadian AI governance legislation and guidance in force at deployment.",
+  "status": "active",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§7.4"
+  },
+  "acceptance_criteria": [],
+  "derivation_note": "No priority in FRS §7; P0 inferred (legally mandatory: alignment with AI-governance law in force at deployment). Confirm with Legal lead."
+}

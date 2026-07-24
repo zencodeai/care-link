@@ -1,0 +1,32 @@
+{
+  "id": "AQ-4",
+  "schema_version": "1.0.0",
+  "status": "open",
+  "layer": "product",
+  "kind": "source_question",
+  "question": "Numeric targets for success criteria (§2.3) and FR-K3",
+  "owner": "Clinical Safety Committee",
+  "needed_by": "Before pilot",
+  "needed_by_scale": "lifecycle",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§13.3",
+    "source_ref": "Q-4"
+  },
+  "opened": "2026-07-22",
+  "depends_on": [
+    "§2.3",
+    "FR-K3"
+  ],
+  "relates_to": [
+    "AQ-44",
+    "AQ-52"
+  ],
+  "affects": [
+    "FR-K3"
+  ],
+  "blocks": [
+    "pilot"
+  ]
+}

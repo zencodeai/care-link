@@ -1,0 +1,31 @@
+{
+  "id": "AQ-51",
+  "schema_version": "1.0.0",
+  "status": "open",
+  "layer": "parameter",
+  "kind": "derived_parameter",
+  "question": "Days to complete user-initiated deletion across stores and backups (FR-H5)",
+  "owner": "TBD",
+  "needed_by": "TBD",
+  "needed_by_scale": "unscoped",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§6.8",
+    "source_ref": "FR-H5[param]"
+  },
+  "opened": "2026-07-22",
+  "relates_to": [
+    "AQ-10",
+    "AQ-27",
+    "AQ-37"
+  ],
+  "affects": [
+    "FR-H5"
+  ],
+  "param_ref": {
+    "requirement": "FR-H5",
+    "token": "[N] days to complete deletion"
+  },
+  "derivation_note": "Bracketed [N] days left unset in FRS; owner/needed_by not stated in source."
+}

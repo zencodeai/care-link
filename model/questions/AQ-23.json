@@ -1,0 +1,33 @@
+{
+  "id": "AQ-23",
+  "schema_version": "1.0.0",
+  "status": "open",
+  "layer": "architecture",
+  "kind": "source_question",
+  "question": "Escalation operating-state thresholds, mutual-aid routing, and maximum-wait representations",
+  "owner": "Operations lead",
+  "needed_by": "Before pilot",
+  "needed_by_scale": "lifecycle",
+  "source": {
+    "doc": "SAD",
+    "doc_version": "v0.1",
+    "ref": "§16",
+    "source_ref": "AQ-6"
+  },
+  "opened": "2026-07-22",
+  "depends_on": [
+    "Q-14",
+    "FR-F8"
+  ],
+  "relates_to": [
+    "AQ-14"
+  ],
+  "affects": [
+    "FR-F8",
+    "EL-QUEUE"
+  ],
+  "blocks": [
+    "pilot"
+  ],
+  "derivation_note": "Owner derived from linked Q-14."
+}

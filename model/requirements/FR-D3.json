@@ -1,0 +1,22 @@
+{
+  "id": "FR-D3",
+  "schema_version": "1.0.0",
+  "requirement_type": "functional",
+  "category": "carer_support",
+  "title": "Carer safety coaching",
+  "modality": "SHALL",
+  "priority": "P0",
+  "statement": "The system SHALL coach carer safety, including when to leave the room, how to protect other household members, and how to disengage.",
+  "status": "active",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§6.4"
+  },
+  "acceptance_criteria": [
+    "Carer-safety guidance is offered proactively at T2 and above, not only on request."
+  ],
+  "addresses": [
+    "P3"
+  ]
+}

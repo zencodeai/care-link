@@ -1,0 +1,39 @@
+{
+  "id": "EL-GATE",
+  "schema_version": "1.0.0",
+  "name": "Release gating service",
+  "kind": "registry",
+  "zone": "Z5",
+  "plane": "control_governance",
+  "trust_posture": "highest_integrity",
+  "enforcement_class": "deterministic_service",
+  "description": "Evaluates promotion mechanically: blocks unless all P0-mapped conformance assertions pass, adversarial suite has zero open critical findings, approvals verify, signatures/SBOM/provenance verify, drills passed, fallback independence passed, audit conformance passed. Blocks promotion above demo if any artefact carries content_class:stub, any interface resolves outside the test-double network, or population != synthetic.",
+  "responsibilities": [
+    "Gate-as-code promotion evaluation",
+    "Structural stub-promotion block above demo",
+    "Map changed paths to change-class floor"
+  ],
+  "enforces": [
+    "INV-10",
+    "INV-12"
+  ],
+  "role_in_enforcement": {
+    "INV-10": "Blocks release unless the P0-mapped conformance assertion (including the triage-feature-exclusion check) passes.",
+    "INV-12": "The mechanism that refuses to promote any content_class:stub artefact above demo."
+  },
+  "traces_to": [
+    "FR-L8",
+    "NFR-13"
+  ],
+  "phase_one_fidelity": "full",
+  "sources": [
+    {
+      "doc": "HLD",
+      "ref": "§10.4, §12.1"
+    },
+    {
+      "doc": "SAD",
+      "ref": "§13.1"
+    }
+  ]
+}

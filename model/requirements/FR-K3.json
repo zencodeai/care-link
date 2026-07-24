@@ -1,0 +1,26 @@
+{
+  "id": "FR-K3",
+  "schema_version": "1.0.0",
+  "requirement_type": "functional",
+  "category": "monitoring_evaluation",
+  "title": "Under-/over-triage tracked against targets",
+  "modality": "SHALL",
+  "priority": "P0",
+  "statement": "The system SHALL track under-triage (missed high risk) and over-triage (unnecessary escalation) against defined targets, reviewed by the Clinical Safety Committee.",
+  "status": "active",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§6.11"
+  },
+  "acceptance_criteria": [
+    "Both rates computed with confidence intervals.",
+    "Breach of target triggers documented review."
+  ],
+  "open_parameters": [
+    "Q-4"
+  ],
+  "addresses": [
+    "OBJ-6"
+  ]
+}

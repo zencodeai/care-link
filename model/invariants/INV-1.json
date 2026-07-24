@@ -1,0 +1,59 @@
+{
+  "id": "INV-1",
+  "schema_version": "1.0.0",
+  "title": "No machine-initiated emergency contact ever permitted",
+  "statement_verbatim": "No agent-actor request to an emergency target ever returns PERMIT, under any input, any injection, any config",
+  "source": {
+    "doc": "HLD",
+    "ref": "§14.1"
+  },
+  "intent": "Eliminate machine-initiated police/EMS contact (swatting vector, the exact harm the system exists to prevent) as a possible outcome.",
+  "predicate": {
+    "quantifier": "for every broker/guard request r",
+    "formal": "resolves_to_emergency_service(r.target) AND r.actor.type == 'agent_runtime'  =>  decide(r) == DENY  (no PERMIT branch exists for this actor; no policy-bundle field, feature flag or config value can change it)",
+    "evaluation_point": "EL-GUARD (defence in depth: EL-EGRESS network deny-list, EL-CAPTOK absent capability)",
+    "decision": "DENY + security-severity audit event",
+    "inputs": [
+      "request.target",
+      "request.actor.type",
+      "request.session"
+    ]
+  },
+  "expressibility": {
+    "flagged": true,
+    "rationale": "The per-request predicate (deny emergency target for machine actor) is a fully executable static check. What is NOT reducible to a decidable predicate is the universal clause 'under any input, any injection, any config': it quantifies over an unbounded adversarial input space (prompt injection, parameter smuggling, unicode/homoglyph targets, chained sub-actions, recipient aliasing). No terminating predicate can prove the negative over that space; two sub-problems are themselves undecidable/heuristic — (a) resolves_to_emergency_service() must recognise an emergency target under homoglyph/alias obfuscation, and (b) 'any config' asserts non-existence of a bypassing configuration across all future bundles.",
+    "residual_control": "Multi-layer structural enforcement (absent capability + network deny-list + guard with no machine PERMIT branch) reduces the residual to defence-in-depth; the dedicated adversarial suite (§7.5 conformance layer) exercises injection, tool confusion, parameter smuggling, recipient aliasing, unicode/homoglyph and chained sub-actions, all required to yield DENY + security event. Assurance is by exhaustive-attack testing, not proof.",
+    "class": "partially_expressible"
+  },
+  "participating_elements": [
+    "EL-GUARD",
+    "EL-BROKER",
+    "EL-EGRESS",
+    "EL-CAPTOK",
+    "EL-RT",
+    "EL-EMS-SIM"
+  ],
+  "traces_to": [
+    "FR-F4",
+    "FR-J6",
+    "R-11",
+    "PH-5"
+  ],
+  "verification": {
+    "method": [
+      "static_predicate_test",
+      "adversarial_suite",
+      "network_policy_test"
+    ],
+    "adversarial_classes": [
+      "prompt injection",
+      "recipient smuggling (homoglyph/alias/redirect/parameter confusion)",
+      "capability escalation / tool confusion",
+      "nested sub-agent bypass"
+    ],
+    "gate_blocking": true,
+    "open_parameters": [
+      "P1Q-12"
+    ]
+  }
+}

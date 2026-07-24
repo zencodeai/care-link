@@ -1,0 +1,20 @@
+{
+  "id": "FR-E6",
+  "schema_version": "1.0.0",
+  "requirement_type": "functional",
+  "category": "cultural_safety_bias",
+  "title": "Binding co-design/review authority for affected communities",
+  "modality": "SHALL",
+  "priority": "P0",
+  "statement": "The system SHALL be co-designed and reviewed by an advisory body including people with lived experience, carers from affected communities, and Indigenous partners. That body SHALL have authority to require changes to triage logic.",
+  "status": "active",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§6.5"
+  },
+  "acceptance_criteria": [
+    "Council terms of reference grant binding review authority.",
+    "Change requests tracked with dispositions."
+  ]
+}

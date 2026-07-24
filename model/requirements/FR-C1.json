@@ -1,0 +1,24 @@
+{
+  "id": "FR-C1",
+  "schema_version": "1.0.0",
+  "requirement_type": "functional",
+  "category": "response_orchestration",
+  "title": "Jurisdiction-specific non-police service directory",
+  "modality": "SHALL",
+  "priority": "P0",
+  "statement": "The system SHALL maintain a jurisdiction-specific directory of non-police response options, including mobile crisis teams, 988 and provincial crisis lines, Indigenous-led services, youth services, community-specific and faith-based services, walk-in urgent mental health clinics, safe beds, sobering centres, warm lines, and peer respite.",
+  "status": "active",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§6.3"
+  },
+  "acceptance_criteria": [
+    "Directory coverage verified per deployment region before launch.",
+    "Records carry a last-verified timestamp."
+  ],
+  "addresses": [
+    "P1",
+    "P2"
+  ]
+}

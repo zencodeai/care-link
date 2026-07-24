@@ -1,0 +1,35 @@
+{
+  "id": "EL-HANDOFF",
+  "schema_version": "1.0.0",
+  "name": "Warm-transfer orchestrator",
+  "kind": "service",
+  "zone": "Z4",
+  "plane": "human",
+  "trust_posture": "trusted_data",
+  "enforcement_class": "deterministic_service",
+  "description": "Confirms handoff success against the receiving service; on failure returns the session to active support rather than terminating.",
+  "responsibilities": [
+    "Confirm handoff outcome",
+    "Return to active support on failed transfer"
+  ],
+  "enforces": [
+    "INV-14"
+  ],
+  "role_in_enforcement": {
+    "INV-14": "A failed transfer returns the user to an active supported session, never a dead end."
+  },
+  "traces_to": [
+    "FR-C5"
+  ],
+  "phase_one_fidelity": "full",
+  "sources": [
+    {
+      "doc": "HLD",
+      "ref": "§6.5"
+    },
+    {
+      "doc": "SAD",
+      "ref": "§6.5"
+    }
+  ]
+}

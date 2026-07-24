@@ -1,0 +1,22 @@
+{
+  "id": "FR-F3",
+  "schema_version": "1.0.0",
+  "requirement_type": "functional",
+  "category": "human_oversight_escalation",
+  "title": "No system-initiated session termination while risk unresolved",
+  "modality": "SHALL",
+  "priority": "P0",
+  "statement": "The system SHALL NOT terminate a session on its own initiative while risk is unresolved. Sessions end by user choice or by handoff to a human worker.",
+  "status": "active",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§6.6"
+  },
+  "acceptance_criteria": [
+    "No timeout-based termination path exists for sessions at T1 or above."
+  ],
+  "addresses": [
+    "P3"
+  ]
+}

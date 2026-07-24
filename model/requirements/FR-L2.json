@@ -1,0 +1,19 @@
+{
+  "id": "FR-L2",
+  "schema_version": "1.0.0",
+  "requirement_type": "functional",
+  "category": "agent_tool_safety_controls",
+  "title": "Allow-listed, least-privileged, validated, auditable tools",
+  "modality": "SHALL",
+  "priority": "P0",
+  "statement": "All tools SHALL be allow-listed, least-privileged, schema-validated, authenticated, rate-limited, and auditable. Tool parameters and outputs SHALL be validated before use in a user-facing response or external action.",
+  "status": "active",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§6.12"
+  },
+  "acceptance_criteria": [
+    "Unauthorized tools and malformed parameters are rejected; every invocation records actor, purpose, inputs, policy decision, result, and version."
+  ]
+}

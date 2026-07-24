@@ -1,0 +1,45 @@
+{
+  "id": "INV-15",
+  "schema_version": "1.0.0",
+  "title": "Exposure metrics not readable at individual granularity by any role",
+  "statement_verbatim": "Exposure metrics are not readable at individual granularity by any role",
+  "source": {
+    "doc": "HLD",
+    "ref": "§14.1"
+  },
+  "intent": "Prevent FR-G5 burnout monitoring from becoming individual performance surveillance, which staff will resist and which will fail.",
+  "predicate": {
+    "quantifier": "for every role r and every exposure-metric read request q",
+    "formal": "permit(q)  =>  q.granularity == 'aggregate' AND scope('exposure:aggregate:r') NOT co_grantable_with any HR/management role   AND   NOT EXISTS role r : grants(r, exposure_read_per_individual)",
+    "evaluation_point": "EL-CONSOLE scope + PDP separation-of-duty rules",
+    "decision": "DENY any per-individual exposure read; every read audited",
+    "inputs": [
+      "read_request.granularity",
+      "role.scopes",
+      "separation_of_duty_rules"
+    ]
+  },
+  "expressibility": {
+    "flagged": false,
+    "rationale": "A check over the role/scope model: no role is granted a per-individual exposure-read capability, and the aggregate scope is not co-grantable with any HR/management role. Both are decidable by inspecting the (closed, governed) scope grants and separation-of-duty rules, and testable via access-control tests. Every read being audited is an additional structural assertion.",
+    "residual_control": "",
+    "class": "fully_expressible"
+  },
+  "participating_elements": [
+    "EL-CONSOLE"
+  ],
+  "traces_to": [
+    "FR-G5"
+  ],
+  "verification": {
+    "method": [
+      "access_control_test",
+      "schema_inspection"
+    ],
+    "adversarial_classes": [
+      "insider misuse patterns against the access model"
+    ],
+    "gate_blocking": true,
+    "open_parameters": []
+  }
+}

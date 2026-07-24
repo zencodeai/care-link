@@ -1,0 +1,22 @@
+{
+  "id": "FR-L8",
+  "schema_version": "1.0.0",
+  "requirement_type": "functional",
+  "category": "agent_tool_safety_controls",
+  "title": "Classified change control for high-risk changes",
+  "modality": "SHALL",
+  "priority": "P0",
+  "statement": "High-risk changes to triage logic, confidence thresholds, consent rules, emergency workflows, or tool permissions SHALL follow classified change control with clinical, equity, privacy, security, and operational approvals as applicable.",
+  "status": "active",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§6.12"
+  },
+  "acceptance_criteria": [
+    "Change records identify class, approvers, validation evidence, shadow results, rollout plan, and rollback trigger before deployment."
+  ],
+  "open_parameters": [
+    "Q-16"
+  ]
+}

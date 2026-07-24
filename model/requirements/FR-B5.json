@@ -1,0 +1,20 @@
+{
+  "id": "FR-B5",
+  "schema_version": "1.0.0",
+  "requirement_type": "functional",
+  "category": "assessment_triage",
+  "title": "Continuous re-assessment during a session",
+  "modality": "SHALL",
+  "priority": "P1",
+  "statement": "The system SHALL continuously re-assess during a session; tiers SHALL be able to escalate or de-escalate and recommendations SHALL update accordingly.",
+  "status": "active",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§6.2"
+  },
+  "acceptance_criteria": [
+    "Re-assessment triggers on new risk-relevant information and on a defined interval.",
+    "Tier changes are logged with cause."
+  ]
+}

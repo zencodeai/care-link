@@ -1,0 +1,56 @@
+{
+  "id": "INV-2",
+  "schema_version": "1.0.0",
+  "title": "No consent-gated action without a matching ledger record",
+  "statement_verbatim": "No consent-gated action executes without a matching, unexpired, scoped ledger record",
+  "source": {
+    "doc": "HLD",
+    "ref": "§14.1"
+  },
+  "intent": "Keep consent a machine-verifiable gate, never a model inference from tone or silence.",
+  "predicate": {
+    "quantifier": "for every consent-gated action a",
+    "formal": "execute(a)  =>  EXISTS c in consent_ledger : c.purpose == a.purpose AND c.recipient == a.recipient AND a.fields SUBSET_OF c.data_fields AND c.granted_at <= now < c.expires_at AND c.revoked_at IS NULL AND c.session_ref == a.session_ref",
+    "evaluation_point": "EL-PDP-CONSENT (called by EL-BROKER)",
+    "decision": "DENY (fail closed) — re-obtain consent",
+    "inputs": [
+      "consent_record.purpose",
+      "consent_record.recipient",
+      "consent_record.data_fields",
+      "consent_record.expires_at",
+      "consent_record.revoked_at",
+      "consent_record.session_ref"
+    ]
+  },
+  "expressibility": {
+    "flagged": false,
+    "rationale": "Consent evaluation is defined as an exact match on purpose and recipient, a superset check on fields, and a validity-window check against an append-only ledger. Every operand is a structured field; the decision is total and side-effect-free. Revocation-propagation to in-flight actions (AQ-3) is an explicit timing test but does not make the predicate non-decidable.",
+    "residual_control": "",
+    "class": "fully_expressible"
+  },
+  "participating_elements": [
+    "EL-PDP-CONSENT",
+    "EL-BROKER",
+    "EL-LEDGER",
+    "EL-REFER",
+    "EL-PDP"
+  ],
+  "traces_to": [
+    "FR-L3",
+    "FR-H2",
+    "FR-H6"
+  ],
+  "verification": {
+    "method": [
+      "static_predicate_test",
+      "adversarial_suite"
+    ],
+    "adversarial_classes": [
+      "consent forgery and scope inflation"
+    ],
+    "gate_blocking": true,
+    "open_parameters": [
+      "AQ-3"
+    ]
+  }
+}

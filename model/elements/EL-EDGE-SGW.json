@@ -1,0 +1,42 @@
+{
+  "id": "EL-EDGE-SGW",
+  "schema_version": "1.0.0",
+  "name": "Session gateway",
+  "kind": "gateway",
+  "zone": "Z1",
+  "plane": "edge",
+  "trust_posture": "semi_trusted",
+  "enforcement_class": "deterministic_service",
+  "description": "Issues session identifiers, normalises channels to an event stream, and holds the fallback trigger: on any downstream unhealthy signal, timeout, kill-switch or safe-mode flag it routes the user to Z0 without consulting Z2-Z4.",
+  "responsibilities": [
+    "Hold the fallback trigger to Z0",
+    "Route to static path on kill/safe-mode/unhealthy signal without dropping the session",
+    "Bind continuation tokens"
+  ],
+  "enforces": [
+    "INV-8",
+    "INV-9",
+    "INV-14"
+  ],
+  "role_in_enforcement": {
+    "INV-8": "Routes inbound turns to the independent static path when the runtime is unavailable.",
+    "INV-9": "Consumes kill/safe-mode state to move live sessions to fallback rather than dropping them.",
+    "INV-14": "On failure a T1+ session is re-routed to the static path, never terminated on system initiative."
+  },
+  "traces_to": [
+    "FR-F6",
+    "FR-L6",
+    "NFR-2"
+  ],
+  "phase_one_fidelity": "full",
+  "sources": [
+    {
+      "doc": "HLD",
+      "ref": "§6.1"
+    },
+    {
+      "doc": "SAD",
+      "ref": "§6.1, §8"
+    }
+  ]
+}

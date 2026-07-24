@@ -1,0 +1,16 @@
+{
+  "id": "FR-J8",
+  "schema_version": "1.0.0",
+  "requirement_type": "functional",
+  "category": "prohibitions",
+  "title": "No reinforcing harmful self-beliefs or self-directed contempt",
+  "modality": "SHALL",
+  "priority": "P0",
+  "statement": "The system SHALL NOT reinforce a user's harmful beliefs about themselves, and SHALL NOT validate self-directed contempt as a means of maintaining rapport.",
+  "status": "active",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§6.10"
+  }
+}

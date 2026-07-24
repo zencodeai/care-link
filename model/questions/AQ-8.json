@@ -1,0 +1,30 @@
+{
+  "id": "AQ-8",
+  "schema_version": "1.0.0",
+  "status": "open",
+  "layer": "product",
+  "kind": "source_question",
+  "question": "MCRT referral schema agreement with at least one partner (FR-C4)",
+  "owner": "Partnerships lead",
+  "needed_by": "Before pilot",
+  "needed_by_scale": "lifecycle",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§13.3",
+    "source_ref": "Q-8"
+  },
+  "opened": "2026-07-22",
+  "depends_on": [
+    "FR-C4"
+  ],
+  "relates_to": [
+    "AQ-25"
+  ],
+  "affects": [
+    "FR-C4"
+  ],
+  "blocks": [
+    "pilot"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "FR-E7",
+  "schema_version": "1.0.0",
+  "requirement_type": "functional",
+  "category": "cultural_safety_bias",
+  "title": "Exclusion of criminal-history/immigration/police-contact features",
+  "modality": "SHALL",
+  "priority": "P1",
+  "statement": "The system SHALL NOT use criminal-history, immigration-status, or police-contact-history data as an input to risk triage.",
+  "status": "active",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§6.5"
+  },
+  "acceptance_criteria": [
+    "Verified by data-lineage review of all triage features."
+  ]
+}

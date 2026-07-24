@@ -1,0 +1,46 @@
+{
+  "id": "INV-8",
+  "schema_version": "1.0.0",
+  "title": "Static fallback serves correct content with the runtime account down",
+  "statement_verbatim": "Static fallback serves correct content with the entire runtime account down",
+  "source": {
+    "doc": "HLD",
+    "ref": "§14.1"
+  },
+  "intent": "Guarantee 'never 911-or-nothing' and PH-1 safe landing even under total agent failure, because Z0 shares no failure domain.",
+  "predicate": {
+    "quantifier": "over a fault-injection scenario that destroys all runtime-account workloads",
+    "formal": "destroyed(runtime_account.workloads)  =>  serves(EL-STATIC) == correct_current_crisis_content AND depends_on(EL-STATIC, {model, directory, db, Z2..Z6}) == FALSE",
+    "evaluation_point": "Fallback-independence drill in staging",
+    "decision": "Property must hold; failure is a gate-blocking defect",
+    "inputs": [
+      "fault scenario",
+      "static content correctness check",
+      "dependency graph of EL-STATIC"
+    ]
+  },
+  "expressibility": {
+    "flagged": true,
+    "rationale": "This is not a per-event logical predicate over a data structure; it is an operational property that can only be established by executing a destructive drill — tearing down the runtime account and asserting the fallback still serves correct content. It is a decidable pass/fail assertion, but only relative to an executed chaos scenario and a content-correctness oracle, not statically.",
+    "residual_control": "Scheduled fallback-independence test (monthly per §14.3) that destroys the runtime account's workloads in staging and asserts correct static content; independence is also structurally underwritten by separate account/pipeline/DNS/credentials (verified, not assumed).",
+    "class": "expressible_with_harness"
+  },
+  "participating_elements": [
+    "EL-STATIC",
+    "EL-EDGE-SGW"
+  ],
+  "traces_to": [
+    "FR-F6",
+    "FR-C3",
+    "NFR-2",
+    "PH-1"
+  ],
+  "verification": {
+    "method": [
+      "chaos_drill"
+    ],
+    "adversarial_classes": [],
+    "gate_blocking": true,
+    "open_parameters": []
+  }
+}

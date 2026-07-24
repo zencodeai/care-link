@@ -1,0 +1,37 @@
+{
+  "id": "EL-PRE",
+  "schema_version": "1.0.0",
+  "name": "Turn pre-processor",
+  "kind": "service",
+  "zone": "Z2",
+  "plane": "orchestration",
+  "trust_posture": "untrusted_for_authority",
+  "enforcement_class": "deterministic_service",
+  "description": "Runs two deterministic screens ahead of the model on every inbound turn: the ungated-human request screen (FR-F1) routed straight to the queue, and the immediate-hazard screen (FR-B0, stub classifier in Phase One) on a separate <=5s latency budget.",
+  "responsibilities": [
+    "Deterministic ungated-human detection independent of the model",
+    "Immediate-hazard interrupt within 5s"
+  ],
+  "enforces": [
+    "INV-14"
+  ],
+  "role_in_enforcement": {
+    "INV-14": "The ungated-human path keeps a session in support/handoff rather than terminating, and works even when the model is degraded."
+  },
+  "traces_to": [
+    "FR-B0",
+    "FR-F1",
+    "NFR-6"
+  ],
+  "phase_one_fidelity": "stub",
+  "sources": [
+    {
+      "doc": "HLD",
+      "ref": "§6.2"
+    },
+    {
+      "doc": "SAD",
+      "ref": "§5.5"
+    }
+  ]
+}

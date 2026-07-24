@@ -1,0 +1,18 @@
+{
+  "id": "NFR-4",
+  "schema_version": "1.0.0",
+  "requirement_type": "non_functional",
+  "category": "availability_reliability",
+  "title": "Session-state RTO ≤ 5 min / RPO ≤ 1 min",
+  "modality": "SHALL",
+  "priority": "P1",
+  "statement": "Recovery Time Objective ≤ 5 minutes; Recovery Point Objective ≤ 1 minute for session state.",
+  "status": "active",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§7.1"
+  },
+  "acceptance_criteria": [],
+  "derivation_note": "No priority in FRS §7; P1 inferred (session-state resilience; GA-required, not the safety backstop). Statement has no modal verb; SHALL inferred (FRS §1.3). Confirm with Clinical Safety Committee."
+}

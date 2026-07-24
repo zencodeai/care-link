@@ -1,0 +1,41 @@
+{
+  "id": "EL-SDIR",
+  "schema_version": "1.0.0",
+  "name": "Service directory service (synthetic)",
+  "kind": "service",
+  "zone": "Z4",
+  "plane": "knowledge",
+  "trust_posture": "trusted_data",
+  "enforcement_class": "deterministic_service",
+  "description": "Sourced-truth directory with full provenance per FR-C2a and all seven FR-C2b directory states as first-class enums. Records are signed sourced-truth; recipients resolve only by stable identifier. Includes a staleness simulator for conformance testing. Never infers availability.",
+  "responsibilities": [
+    "Serve provenance-tagged sourced facts",
+    "Resolve recipients by stable identifier only (supports T-1)",
+    "Represent directory states without inventing availability"
+  ],
+  "enforces": [
+    "INV-3"
+  ],
+  "role_in_enforcement": {
+    "INV-3": "The only approved origin of service facts; provides the `sourced` items a claim must reference."
+  },
+  "traces_to": [
+    "FR-C1",
+    "FR-C2",
+    "FR-C2a",
+    "FR-C2b",
+    "NFR-20",
+    "R-9"
+  ],
+  "phase_one_fidelity": "synthetic",
+  "sources": [
+    {
+      "doc": "HLD",
+      "ref": "§6.4, §7.7"
+    },
+    {
+      "doc": "SAD",
+      "ref": "§6.4"
+    }
+  ]
+}

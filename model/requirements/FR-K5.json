@@ -1,0 +1,19 @@
+{
+  "id": "FR-K5",
+  "schema_version": "1.0.0",
+  "requirement_type": "functional",
+  "category": "monitoring_evaluation",
+  "title": "Public periodic performance and equity reporting",
+  "modality": "SHALL",
+  "priority": "P1",
+  "statement": "The system operator SHALL publish aggregate performance and equity metrics publicly at defined intervals.",
+  "status": "active",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§6.11"
+  },
+  "acceptance_criteria": [
+    "Public report published at least annually; includes FR-E5 disparity findings whether favourable or not."
+  ]
+}

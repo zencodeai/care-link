@@ -1,0 +1,22 @@
+{
+  "id": "FR-B0",
+  "schema_version": "1.0.0",
+  "requirement_type": "functional",
+  "category": "assessment_triage",
+  "title": "Immediate-hazard interrupt ahead of full assessment",
+  "modality": "SHALL",
+  "priority": "P0",
+  "statement": "At every interaction turn, the system SHALL first detect information indicating a possible medical emergency, active violence, fire, immediate environmental danger, or inability of the user to remain safely engaged. It SHALL initiate the applicable emergency guidance and human-escalation protocol without waiting for completion of the full assessment.",
+  "status": "active",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§6.2"
+  },
+  "acceptance_criteria": [
+    "Test scenarios containing an immediate hazard trigger the interrupt within 5 seconds of receipt and before non-essential assessment questions."
+  ],
+  "addresses": [
+    "OBJ-6"
+  ]
+}

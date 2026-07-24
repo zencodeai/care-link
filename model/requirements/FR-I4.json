@@ -1,0 +1,19 @@
+{
+  "id": "FR-I4",
+  "schema_version": "1.0.0",
+  "requirement_type": "functional",
+  "category": "youth_safeguarding",
+  "title": "Youth data minimization; no guardian access without basis",
+  "modality": "SHALL",
+  "priority": "P0",
+  "statement": "The system SHALL minimize collection and disclosure of youth data and SHALL not expose a youth crisis plan, location, or conversation to a guardian without a documented legal and consent basis.",
+  "status": "active",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§6.9"
+  },
+  "acceptance_criteria": [
+    "Access-control tests prevent unauthorized guardian access and log every disclosure decision and basis."
+  ]
+}

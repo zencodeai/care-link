@@ -1,0 +1,18 @@
+{
+  "id": "NFR-7",
+  "schema_version": "1.0.0",
+  "requirement_type": "non_functional",
+  "category": "performance",
+  "title": "Crisis-plan retrieval ≤ 10 s p99",
+  "modality": "SHALL",
+  "priority": "P1",
+  "statement": "Crisis plan retrieval: ≤ 10 seconds at p99 (see FR-D4).",
+  "status": "active",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§7.2"
+  },
+  "acceptance_criteria": [],
+  "derivation_note": "No priority in FRS §7; P1 inferred (retrieval budget supporting FR-D4 (P1)). Statement has no modal verb; SHALL inferred (FRS §1.3). Confirm with Clinical Safety Committee."
+}

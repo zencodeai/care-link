@@ -1,0 +1,20 @@
+{
+  "id": "FR-L1",
+  "schema_version": "1.0.0",
+  "requirement_type": "functional",
+  "category": "agent_tool_safety_controls",
+  "title": "Model proposes; deterministic policy services hold final authority",
+  "modality": "SHALL",
+  "priority": "P0",
+  "statement": "The language model MAY propose content or actions but SHALL NOT have final authority over triage policy, consent validity, lawful disclosure, emergency contact, identity linking, or referral transmission. These decisions SHALL be enforced by deterministic, versioned policy services.",
+  "status": "active",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§6.12"
+  },
+  "acceptance_criteria": [
+    "Architecture and adversarial tests demonstrate that prompt content cannot bypass policy controls or directly invoke restricted actions."
+  ],
+  "derivation_note": "Modality is SHALL, not MAY: the statement opens with a permissive 'MAY propose' but its binding normative force is the prohibition 'SHALL NOT have final authority…' plus 'SHALL be enforced by deterministic, versioned policy services'. Modality tracks the binding clause, not the leading verb. Corrects the initial leading-verb extraction (coverage report R3; ADR-3 F1 / ADR-4)."
+}

@@ -1,0 +1,41 @@
+{
+  "id": "EL-VER",
+  "schema_version": "1.0.0",
+  "name": "Artefact & version registry",
+  "kind": "registry",
+  "zone": "Z5",
+  "plane": "control_governance",
+  "trust_posture": "highest_integrity",
+  "enforcement_class": "deterministic_service",
+  "description": "The authority for what is deployed: model, prompt, policy, triage artefact, content bundles, directory snapshot, jurisdiction config, tool manifest. Every artefact is content-addressed, signed, and carries content_class (stub|reviewed|approved). Stamps versions onto every turn and audit event.",
+  "responsibilities": [
+    "Content-address and sign every artefact",
+    "Carry content_class",
+    "Stamp per-turn versions"
+  ],
+  "enforces": [
+    "INV-6",
+    "INV-12",
+    "INV-13"
+  ],
+  "role_in_enforcement": {
+    "INV-6": "Provides the version stamps every audit event must carry.",
+    "INV-12": "Holds the content_class field the gate reads to block stub promotion.",
+    "INV-13": "Supplies the pinned, content-addressed artefact versions against which deterministic replay is executed."
+  },
+  "traces_to": [
+    "NFR-17",
+    "FR-L8"
+  ],
+  "phase_one_fidelity": "full",
+  "sources": [
+    {
+      "doc": "HLD",
+      "ref": "§6.6, §10.1"
+    },
+    {
+      "doc": "SAD",
+      "ref": "§13.1"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "FR-C3",
+  "schema_version": "1.0.0",
+  "requirement_type": "functional",
+  "category": "response_orchestration",
+  "title": "Never \"911 or nothing\"",
+  "modality": "SHALL",
+  "priority": "P0",
+  "statement": "The system SHALL present the recommended pathway with expected time-to-response, and SHALL simultaneously state the fallback if that service is unavailable. The user SHALL never be left with \"911 or nothing.\"",
+  "status": "active",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§6.3"
+  },
+  "acceptance_criteria": [
+    "Every T1–T2 recommendation includes at least one named alternative or an explicit statement that none exists, plus what to do in that case."
+  ],
+  "addresses": [
+    "P1",
+    "P2"
+  ]
+}

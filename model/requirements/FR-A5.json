@@ -1,0 +1,23 @@
+{
+  "id": "FR-A5",
+  "schema_version": "1.0.0",
+  "requirement_type": "functional",
+  "category": "access_intake",
+  "title": "WCAG 2.2 AA and low-bandwidth accessibility",
+  "modality": "SHALL",
+  "priority": "P0",
+  "statement": "The system SHALL conform to WCAG 2.2 Level AA and SHALL support screen readers, TTY/IP relay, plain-language mode, and SMS-only low-bandwidth operation.",
+  "status": "active",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§6.1"
+  },
+  "acceptance_criteria": [
+    "Third-party accessibility audit passes.",
+    "Full triage and pathway recommendation are achievable over SMS alone."
+  ],
+  "addresses": [
+    "P3"
+  ]
+}

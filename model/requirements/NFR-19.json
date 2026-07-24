@@ -1,0 +1,18 @@
+{
+  "id": "NFR-19",
+  "schema_version": "1.0.0",
+  "requirement_type": "non_functional",
+  "category": "maintainability_configurability",
+  "title": "Triage logic as versioned reviewable artefact",
+  "modality": "SHALL",
+  "priority": "P1",
+  "statement": "Triage logic SHALL be a versioned, reviewable artefact separable from application code.",
+  "status": "active",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§7.5"
+  },
+  "acceptance_criteria": [],
+  "derivation_note": "No priority in FRS §7; P1 inferred (governance/rollback enabler for triage logic; safety comes from the deterministic policy services it feeds). Confirm with Architect and Clinical Safety."
+}

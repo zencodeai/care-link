@@ -1,0 +1,19 @@
+{
+  "id": "FR-I1",
+  "schema_version": "1.0.0",
+  "requirement_type": "functional",
+  "category": "youth_safeguarding",
+  "title": "Minor detection routed to youth safeguarding protocol",
+  "modality": "SHALL",
+  "priority": "P0",
+  "statement": "The system SHALL detect or establish when the user or PID may be a minor and SHALL route the session to a jurisdiction-appropriate youth safeguarding protocol and qualified human worker. Age uncertainty SHALL be recorded rather than guessed.",
+  "status": "active",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§6.9"
+  },
+  "acceptance_criteria": [
+    "Youth and age-uncertain scenarios trigger the correct protocol and human escalation in 100% of the approved test suite."
+  ]
+}

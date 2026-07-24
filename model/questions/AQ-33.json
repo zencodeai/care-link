@@ -1,0 +1,29 @@
+{
+  "id": "AQ-33",
+  "schema_version": "1.0.0",
+  "status": "open",
+  "layer": "phase_one",
+  "kind": "source_question",
+  "question": "Policy engine selection (OPA/Rego vs Cedar) and bundle signing approach",
+  "owner": "Architect + Security",
+  "needed_by": "M1",
+  "needed_by_scale": "milestone",
+  "source": {
+    "doc": "HLD",
+    "doc_version": "v0.1",
+    "ref": "§18",
+    "source_ref": "P1Q-2"
+  },
+  "opened": "2026-07-22",
+  "relates_to": [
+    "AQ-32",
+    "AQ-34",
+    "AQ-53"
+  ],
+  "affects": [
+    "EL-PDP"
+  ],
+  "blocks": [
+    "M1"
+  ]
+}

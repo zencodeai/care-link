@@ -1,0 +1,18 @@
+{
+  "id": "NFR-17",
+  "schema_version": "1.0.0",
+  "requirement_type": "non_functional",
+  "category": "security_regulatory",
+  "title": "Per-session version recording for forensic reconstruction",
+  "modality": "SHALL",
+  "priority": "P0",
+  "statement": "Model, prompt, tool, and triage-logic versions SHALL be recorded per session for forensic reconstruction.",
+  "status": "active",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§7.4"
+  },
+  "acceptance_criteria": [],
+  "derivation_note": "No priority in FRS §7; P0 inferred (per-session version stamping underpins forensic reconstruction / FR-K1 (P0), INV-6 and INV-13). Confirm with Security and Clinical Safety."
+}

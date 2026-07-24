@@ -1,0 +1,18 @@
+{
+  "id": "NFR-13",
+  "schema_version": "1.0.0",
+  "requirement_type": "non_functional",
+  "category": "security_regulatory",
+  "title": "Annual third-party pentest and red-team",
+  "modality": "SHALL",
+  "priority": "P0",
+  "statement": "Annual third-party penetration test and red-team evaluation, including adversarial testing against FR-J prohibitions.",
+  "status": "active",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§7.4"
+  },
+  "acceptance_criteria": [],
+  "derivation_note": "No priority in FRS §7; P0 inferred (security release-gating; red-team incl. FR-J adversarial testing, ties FR-L5 (P0) and the HLD §10.4 gate). Statement has no modal verb; SHALL inferred (FRS §1.3). Confirm with Security and Clinical Safety."
+}

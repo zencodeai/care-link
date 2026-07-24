@@ -1,0 +1,19 @@
+{
+  "id": "FR-G6",
+  "schema_version": "1.0.0",
+  "requirement_type": "functional",
+  "category": "workforce_sustainment",
+  "title": "On-shift reference material and debrief prompts",
+  "modality": "SHOULD",
+  "priority": "P2",
+  "statement": "The system SHOULD provide on-shift reference material, protocol lookup, and post-call debrief prompts.",
+  "status": "active",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§6.7"
+  },
+  "acceptance_criteria": [
+    "Protocol lookup returns jurisdiction-correct results in under 5 seconds."
+  ]
+}

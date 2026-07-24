@@ -1,0 +1,22 @@
+{
+  "id": "FR-C8",
+  "schema_version": "1.0.0",
+  "requirement_type": "functional",
+  "category": "response_orchestration",
+  "title": "Systemic service-gap reporting",
+  "modality": "SHOULD",
+  "priority": "P2",
+  "statement": "The system SHOULD detect and surface systemic gaps — repeated unavailability of a service, catchment holes, hours gaps — as reportable intelligence to funders and health authorities.",
+  "status": "active",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§6.3"
+  },
+  "acceptance_criteria": [
+    "Quarterly gap report produced automatically."
+  ],
+  "addresses": [
+    "P2"
+  ]
+}

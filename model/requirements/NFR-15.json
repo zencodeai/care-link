@@ -1,0 +1,18 @@
+{
+  "id": "NFR-15",
+  "schema_version": "1.0.0",
+  "requirement_type": "non_functional",
+  "category": "security_regulatory",
+  "title": "Treasury Board ADM Directive / AIA compliance (federal)",
+  "modality": "SHALL",
+  "priority": "P0",
+  "statement": "Where operated by or for a federal institution, the system SHALL comply with the Treasury Board Directive on Automated Decision-Making at the applicable impact level, including Algorithmic Impact Assessment.",
+  "status": "active",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§7.4"
+  },
+  "acceptance_criteria": [],
+  "derivation_note": "No priority in FRS §7; P0 inferred (legally mandatory within its conditional scope: federal operation triggers the TBS Directive/AIA). Confirm with Legal/Regulatory lead."
+}

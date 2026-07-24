@@ -1,0 +1,19 @@
+{
+  "id": "FR-A7",
+  "schema_version": "1.0.0",
+  "requirement_type": "functional",
+  "category": "access_intake",
+  "title": "Upfront AI/limits-of-confidentiality disclosure",
+  "modality": "SHALL",
+  "priority": "P1",
+  "statement": "The system SHALL disclose, before assessment begins, that it is an AI agent, what it can and cannot do, and the limits of confidentiality.",
+  "status": "active",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§6.1"
+  },
+  "acceptance_criteria": [
+    "Disclosure is delivered in plain language in the user's channel and language, in under 30 seconds of speech or 60 words of text, and is retrievable on request."
+  ]
+}

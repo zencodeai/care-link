@@ -1,0 +1,23 @@
+{
+  "id": "FR-B1",
+  "schema_version": "1.0.0",
+  "requirement_type": "functional",
+  "category": "assessment_triage",
+  "title": "Structured conversational risk assessment",
+  "modality": "SHALL",
+  "priority": "P0",
+  "statement": "The system SHALL conduct a structured conversational assessment covering, at minimum: imminent danger to self or others; suicidal ideation, plan, intent and access to means; substance involvement; medical emergency indicators; presence and current use or threatened use of weapons; presence of children or other dependants; PID history, diagnosis if known, known triggers, and conflicting reports.",
+  "status": "active",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§6.2"
+  },
+  "acceptance_criteria": [
+    "Required elements are captured, explicitly recorded as unknown, or deferred because FR-B0 has triggered.",
+    "A provisional tier may be assigned before completion; any missing safety-critical elements remain visible and trigger continued assessment or human review."
+  ],
+  "addresses": [
+    "P5"
+  ]
+}

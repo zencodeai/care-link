@@ -1,0 +1,34 @@
+{
+  "id": "AQ-35",
+  "schema_version": "1.0.0",
+  "status": "open",
+  "layer": "phase_one",
+  "kind": "source_question",
+  "question": "Kill-switch target time (the [target] in FR-L6) for Phase One measurement",
+  "owner": "Operations + Security",
+  "needed_by": "M5",
+  "needed_by_scale": "milestone",
+  "source": {
+    "doc": "HLD",
+    "doc_version": "v0.1",
+    "ref": "§18",
+    "source_ref": "P1Q-4"
+  },
+  "opened": "2026-07-22",
+  "depends_on": [
+    "FR-L6"
+  ],
+  "affects": [
+    "INV-9",
+    "FR-L6",
+    "EL-KILL"
+  ],
+  "blocks": [
+    "M5"
+  ],
+  "param_ref": {
+    "requirement": "FR-L6",
+    "token": "[target] minutes kill-switch/rollback time"
+  },
+  "derivation_note": "Folds the FR-L6 [target] kill/rollback-time parameter (see param_ref). Referenced by INV-9 open_parameters."
+}

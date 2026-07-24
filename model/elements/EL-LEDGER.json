@@ -1,0 +1,39 @@
+{
+  "id": "EL-LEDGER",
+  "schema_version": "1.0.0",
+  "name": "Consent ledger",
+  "kind": "ledger",
+  "zone": "Z4",
+  "plane": "data",
+  "trust_posture": "highest_integrity",
+  "enforcement_class": "deterministic_service",
+  "description": "Append-only ledger of granular, revocable, per-purpose consent with scope, recipient, fields, validity window and revocation. The authority for every consent-gated action; revocation is a new record.",
+  "responsibilities": [
+    "Append-only consent record of truth",
+    "Revocation as new record; propagation to in-flight actions is a test case (AQ-3)"
+  ],
+  "enforces": [
+    "INV-2"
+  ],
+  "role_in_enforcement": {
+    "INV-2": "The lookup target whose matching, unexpired, scoped record is required before a consent-gated action executes."
+  },
+  "traces_to": [
+    "FR-H2",
+    "FR-L3"
+  ],
+  "phase_one_fidelity": "full",
+  "interfaces": [
+    "consent_record"
+  ],
+  "sources": [
+    {
+      "doc": "HLD",
+      "ref": "§8.5, §11.2"
+    },
+    {
+      "doc": "SAD",
+      "ref": "§9.1, §10.1"
+    }
+  ]
+}

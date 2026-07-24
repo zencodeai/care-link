@@ -1,0 +1,27 @@
+{
+  "id": "FR-C6",
+  "schema_version": "1.0.0",
+  "requirement_type": "functional",
+  "category": "response_orchestration",
+  "title": "Minimized de-escalation brief when police are unavoidable",
+  "modality": "SHALL",
+  "priority": "P0",
+  "statement": "Where police involvement becomes unavoidable, the system SHALL, where consent and law permit, generate a minimized de-escalation brief stating that this is a mental health call and containing only individually consented fields such as PID name and pronouns, known triggers, sensory sensitivities, communication needs, and carer contact. Generation, transmission attempt, transmission channel, and confirmed receipt where supported SHALL be logged separately.",
+  "status": "active",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§6.3"
+  },
+  "acceptance_criteria": [
+    "Brief generation succeeds in 100% of eligible test pathways.",
+    "Transmission is attempted only through an approved channel; the system never represents generation as confirmed receipt.",
+    "Each optional field is consent-gated."
+  ],
+  "open_parameters": [
+    "Q-9"
+  ],
+  "addresses": [
+    "P1"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "FR-G1",
+  "schema_version": "1.0.0",
+  "requirement_type": "functional",
+  "category": "workforce_sustainment",
+  "title": "Absorb low-acuity contacts to protect staff capacity",
+  "modality": "SHALL",
+  "priority": "P1",
+  "statement": "The system SHALL absorb low-acuity, informational, and repeat-navigation contacts so that human staff time concentrates on high-acuity work.",
+  "status": "active",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§6.7"
+  },
+  "acceptance_criteria": [
+    "Measured shift in human-handled contact acuity mix against baseline, without increase in under-triage (FR-K3)."
+  ],
+  "addresses": [
+    "P5"
+  ]
+}

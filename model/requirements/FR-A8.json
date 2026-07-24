@@ -1,0 +1,19 @@
+{
+  "id": "FR-A8",
+  "schema_version": "1.0.0",
+  "requirement_type": "functional",
+  "category": "access_intake",
+  "title": "Low-friction session/crisis-plan resume",
+  "modality": "SHOULD",
+  "priority": "P2",
+  "statement": "The system SHOULD allow a returning user to resume a prior session or retrieve a stored crisis plan using a low-friction credential that does not require full identity verification.",
+  "status": "active",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§6.1"
+  },
+  "acceptance_criteria": [
+    "Resume succeeds within 10 seconds; anonymous sessions are never auto-linked (see FR-H2)."
+  ]
+}

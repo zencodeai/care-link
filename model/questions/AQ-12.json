@@ -1,0 +1,24 @@
+{
+  "id": "AQ-12",
+  "schema_version": "1.0.0",
+  "status": "open",
+  "layer": "product",
+  "kind": "source_question",
+  "question": "Youth safeguarding, mature-minor, parental-access, and mandatory-reporting rules per initial jurisdiction",
+  "owner": "Legal and Clinical Safety Leads",
+  "needed_by": "Before pilot",
+  "needed_by_scale": "lifecycle",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§13.3",
+    "source_ref": "Q-12"
+  },
+  "opened": "2026-07-22",
+  "affects": [
+    "FR-I3"
+  ],
+  "blocks": [
+    "pilot"
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "AQ-9",
+  "schema_version": "1.0.0",
+  "status": "open",
+  "layer": "product",
+  "kind": "source_question",
+  "question": "De-escalation brief format agreement with at least one police service (FR-C6)",
+  "owner": "Partnerships lead",
+  "needed_by": "Before pilot",
+  "needed_by_scale": "lifecycle",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§13.3",
+    "source_ref": "Q-9"
+  },
+  "opened": "2026-07-22",
+  "depends_on": [
+    "FR-C6"
+  ],
+  "relates_to": [
+    "AQ-26"
+  ],
+  "affects": [
+    "FR-C6"
+  ],
+  "blocks": [
+    "pilot"
+  ]
+}

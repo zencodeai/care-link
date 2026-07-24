@@ -1,0 +1,29 @@
+{
+  "id": "AQ-46",
+  "schema_version": "1.0.0",
+  "status": "open",
+  "layer": "parameter",
+  "kind": "derived_parameter",
+  "question": "Minutes of tolerated user silence before prompting (FR-D2)",
+  "owner": "TBD",
+  "needed_by": "TBD",
+  "needed_by_scale": "unscoped",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§6.4",
+    "source_ref": "FR-D2[param]"
+  },
+  "opened": "2026-07-22",
+  "relates_to": [
+    "AQ-45"
+  ],
+  "affects": [
+    "FR-D2"
+  ],
+  "param_ref": {
+    "requirement": "FR-D2",
+    "token": "[N] minutes of tolerated silence"
+  },
+  "derivation_note": "Bracketed [N] left unset in FRS; owner/needed_by not stated in source."
+}

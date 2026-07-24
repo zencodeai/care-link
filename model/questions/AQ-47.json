@@ -1,0 +1,32 @@
+{
+  "id": "AQ-47",
+  "schema_version": "1.0.0",
+  "status": "open",
+  "layer": "parameter",
+  "kind": "derived_parameter",
+  "question": "Acceptable disparity threshold and the authority to change it (FR-E5 / §13.2)",
+  "owner": "TBD",
+  "needed_by": "TBD",
+  "needed_by_scale": "unscoped",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§13.2",
+    "source_ref": "FR-E5[param]"
+  },
+  "opened": "2026-07-22",
+  "depends_on": [
+    "FR-E6"
+  ],
+  "affects": [
+    "FR-E5"
+  ],
+  "blocks": [
+    "pilot"
+  ],
+  "param_ref": {
+    "requirement": "FR-E5",
+    "token": "acceptable disparity threshold and change-authority (FRS §13.2)"
+  },
+  "derivation_note": "FRS §13.2 states the disparity threshold and its change-authority are an open policy decision, not a hyperparameter; owner not fixed in source (Equity Council candidate per FR-E6)."
+}

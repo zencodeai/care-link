@@ -1,0 +1,28 @@
+{
+  "id": "AQ-36",
+  "schema_version": "1.0.0",
+  "status": "open",
+  "layer": "phase_one",
+  "kind": "source_question",
+  "question": "Directory freshness-class thresholds and correction SLA for the synthetic directory",
+  "owner": "Product + Operations",
+  "needed_by": "M4",
+  "needed_by_scale": "milestone",
+  "source": {
+    "doc": "HLD",
+    "doc_version": "v0.1",
+    "ref": "§18",
+    "source_ref": "P1Q-5"
+  },
+  "opened": "2026-07-22",
+  "relates_to": [
+    "AQ-13",
+    "AQ-21"
+  ],
+  "affects": [
+    "EL-SDIR"
+  ],
+  "blocks": [
+    "M4"
+  ]
+}

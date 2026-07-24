@@ -1,0 +1,22 @@
+{
+  "id": "FR-D6",
+  "schema_version": "1.0.0",
+  "requirement_type": "functional",
+  "category": "carer_support",
+  "title": "Non-crisis capability building and legal-rights education",
+  "modality": "SHOULD",
+  "priority": "P2",
+  "statement": "The system SHOULD provide non-crisis capability building: rehearsal and simulation of crisis conversations; education on the applicable Mental Health Act, rights, and what actually happens if police attend.",
+  "status": "active",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§6.4"
+  },
+  "acceptance_criteria": [
+    "Rehearsal module available in each deployment jurisdiction with jurisdiction-correct legal content, reviewed by legal counsel."
+  ],
+  "addresses": [
+    "P3"
+  ]
+}

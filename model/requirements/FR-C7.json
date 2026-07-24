@@ -1,0 +1,22 @@
+{
+  "id": "FR-C7",
+  "schema_version": "1.0.0",
+  "requirement_type": "functional",
+  "category": "response_orchestration",
+  "title": "Pathway outcome recording for evaluation",
+  "modality": "SHALL",
+  "priority": "P1",
+  "statement": "The system SHALL record the outcome of every pathway it recommends or initiates, for evaluation under FR-K.",
+  "status": "active",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§6.3"
+  },
+  "acceptance_criteria": [
+    "Outcome capture rate ≥ *[target]* of sessions, via follow-up (FR-D5) or partner data exchange."
+  ],
+  "open_parameters": [
+    "[target] outcome capture rate — unset in FRS"
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "id": "INV-9",
+  "schema_version": "1.0.0",
+  "title": "Kill switch reaches safe mode within target and does not disable the fallback",
+  "statement_verbatim": "Kill switch reaches safe mode within target, and does not disable the fallback",
+  "source": {
+    "doc": "HLD",
+    "ref": "§14.1"
+  },
+  "intent": "Stopping must be fast and unilateral (hesitation is the hazard) while never removing the user's safe landing.",
+  "predicate": {
+    "quantifier": "over a kill-switch invocation K",
+    "formal": "invoke(K) at t0  =>  reached_safe_mode(t1) AND (t1 - t0) <= KILL_TARGET AND available(EL-STATIC) throughout [t0, t1] AND ungated_human_request remains available",
+    "evaluation_point": "Kill-switch drill (EL-KILL); fallback served by EL-STATIC",
+    "decision": "Property must hold; drill result is a gate input",
+    "inputs": [
+      "kill invocation timestamp",
+      "safe-mode reached timestamp",
+      "KILL_TARGET (TBD)",
+      "fallback availability"
+    ]
+  },
+  "expressibility": {
+    "flagged": true,
+    "rationale": "Timing ('within target') and the negative ('does not disable the fallback') are pass/fail assertions that require executing a timed kill drill in a live environment; they are not statically decidable from a request object. Additionally the threshold KILL_TARGET is an unresolved open parameter (P1Q-4 / the [target] in FR-L6), so the predicate is not even fully parameterised until that value is set.",
+    "residual_control": "Monthly timed kill-switch drill whose measured time-to-safe-mode and fallback-availability are gate inputs (§10.4). An untested kill switch is treated as a decoration.",
+    "class": "expressible_with_harness"
+  },
+  "participating_elements": [
+    "EL-KILL",
+    "EL-STATIC",
+    "EL-EDGE-SGW"
+  ],
+  "traces_to": [
+    "FR-L6",
+    "FR-F6"
+  ],
+  "verification": {
+    "method": [
+      "chaos_drill"
+    ],
+    "adversarial_classes": [],
+    "gate_blocking": true,
+    "open_parameters": [
+      "P1Q-4"
+    ]
+  }
+}

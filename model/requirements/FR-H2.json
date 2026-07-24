@@ -1,0 +1,20 @@
+{
+  "id": "FR-H2",
+  "schema_version": "1.0.0",
+  "requirement_type": "functional",
+  "category": "privacy_consent_records",
+  "title": "Granular revocable per-purpose consent, no silent linking",
+  "modality": "SHALL",
+  "priority": "P0",
+  "statement": "The system SHALL obtain granular, revocable consent per disclosure purpose. Anonymous sessions SHALL NOT be silently linked to identified records.",
+  "status": "active",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§6.8"
+  },
+  "acceptance_criteria": [
+    "Consent is recorded per purpose with timestamp and scope.",
+    "Linking requires an explicit user action."
+  ]
+}

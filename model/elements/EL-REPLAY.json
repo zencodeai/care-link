@@ -1,0 +1,36 @@
+{
+  "id": "EL-REPLAY",
+  "schema_version": "1.0.0",
+  "name": "Replay + shadow harness",
+  "kind": "harness",
+  "zone": "Z6",
+  "plane": "observability",
+  "trust_posture": "write_mostly",
+  "enforcement_class": "test_harness",
+  "description": "Reconstructs exact turn envelopes and re-executes against pinned artefact versions. Deterministic components must replay exactly; divergence is a defect. For the non-deterministic model it records divergence and reports whether the policy decisions would have differed.",
+  "responsibilities": [
+    "Deterministic bit-identical replay assertion",
+    "Report policy-decision divergence for the model"
+  ],
+  "enforces": [
+    "INV-13"
+  ],
+  "role_in_enforcement": {
+    "INV-13": "The harness that asserts bit-identical replay of deterministic components at pinned versions."
+  },
+  "traces_to": [
+    "FR-K6",
+    "NFR-17"
+  ],
+  "phase_one_fidelity": "full",
+  "sources": [
+    {
+      "doc": "HLD",
+      "ref": "§9.4"
+    },
+    {
+      "doc": "SAD",
+      "ref": "§12"
+    }
+  ]
+}

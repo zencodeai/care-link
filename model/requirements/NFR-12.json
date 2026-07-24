@@ -1,0 +1,18 @@
+{
+  "id": "NFR-12",
+  "schema_version": "1.0.0",
+  "requirement_type": "non_functional",
+  "category": "usability",
+  "title": "Usability testing includes P4 and lived-experience participants",
+  "modality": "SHALL",
+  "priority": "P1",
+  "statement": "Usability testing SHALL include participants from the communities identified in P4 and participants with lived experience of crisis.",
+  "status": "active",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§7.3"
+  },
+  "acceptance_criteria": [],
+  "derivation_note": "No priority in FRS §7; P1 inferred (representative usability testing; GA-required, equity-relevant). Confirm with Clinical Safety Committee and Equity Council."
+}

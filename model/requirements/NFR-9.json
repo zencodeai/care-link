@@ -1,0 +1,21 @@
+{
+  "id": "NFR-9",
+  "schema_version": "1.0.0",
+  "requirement_type": "non_functional",
+  "category": "performance",
+  "title": "Peak concurrent load without degradation",
+  "modality": "SHALL",
+  "priority": "P1",
+  "statement": "The system SHALL sustain peak concurrent load of *[N]* sessions per region without degradation of NFR-5 through NFR-8.",
+  "status": "active",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§7.2"
+  },
+  "acceptance_criteria": [],
+  "derivation_note": "No priority in FRS §7; P1 inferred (scale to GA without breaching NFR-5..8; not release-blocking safety). Confirm with Clinical Safety Committee.",
+  "open_parameters": [
+    "[N] peak concurrent sessions per region — unset in FRS"
+  ]
+}

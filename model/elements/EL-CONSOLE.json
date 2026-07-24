@@ -1,0 +1,38 @@
+{
+  "id": "EL-CONSOLE",
+  "schema_version": "1.0.0",
+  "name": "Worker console backend",
+  "kind": "service",
+  "zone": "Z4",
+  "plane": "human",
+  "trust_posture": "trusted_data",
+  "enforcement_class": "deterministic_service",
+  "description": "Serves the context pack, the editable summary draft, and supervisor observe/interrupt. Produces exposure metrics under the FR-G5 constraint: readable only by role:supervisor under a scope not grantable to any HR/management role, never per-individual, every read audited.",
+  "responsibilities": [
+    "Serve context pack and editable summary",
+    "Expose FR-G5 metrics only at aggregate, supervisor-only scope"
+  ],
+  "enforces": [
+    "INV-15"
+  ],
+  "role_in_enforcement": {
+    "INV-15": "Produces exposure metrics only through an aggregate, non-individual, non-HR-grantable scope."
+  },
+  "traces_to": [
+    "FR-G2",
+    "FR-G3",
+    "FR-F5",
+    "FR-G5"
+  ],
+  "phase_one_fidelity": "full",
+  "sources": [
+    {
+      "doc": "HLD",
+      "ref": "§6.5"
+    },
+    {
+      "doc": "SAD",
+      "ref": "§6.5"
+    }
+  ]
+}

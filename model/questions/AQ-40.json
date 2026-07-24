@@ -1,0 +1,30 @@
+{
+  "id": "AQ-40",
+  "schema_version": "1.0.0",
+  "status": "open",
+  "layer": "phase_one",
+  "kind": "source_question",
+  "question": "Indigenous data classification tagging design",
+  "owner": "Indigenous data governance partner",
+  "needed_by": "M3",
+  "needed_by_scale": "milestone",
+  "source": {
+    "doc": "HLD",
+    "doc_version": "v0.1",
+    "ref": "§18",
+    "source_ref": "P1Q-9"
+  },
+  "opened": "2026-07-22",
+  "depends_on": [
+    "§8.2"
+  ],
+  "relates_to": [
+    "AQ-28"
+  ],
+  "affects": [
+    "FR-E2"
+  ],
+  "blocks": [
+    "M3"
+  ]
+}

@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+# CARE-Link pre-commit gate.
+#
+# Blocks the commit unless tools/gate.py passes (schema validity, requirement
+# completeness, invariant verbatim fidelity, trace resolution, statement fidelity,
+# and question source coverage). On success it refreshes the operations digest and
+# stages it so the committed log stays current.
+#
+# Enable once per clone (see .githooks/README.md):
+#   git config core.hooksPath .githooks
+#   chmod +x .githooks/pre-commit
+set -uo pipefail
+
+repo="$(git rev-parse --show-toplevel)"
+cd "$repo" || exit 1
+
+echo "pre-commit: running model gate (tools/gate.py)..."
+if ! python3 tools/gate.py; then
+  echo
+  echo "ERROR: commit blocked - the model gate reported hard failures (see above)."
+  echo "  Fix the model node / generator (never hand-edit generated/), then commit again."
+  echo "  Emergency bypass only, with a recorded reason: git commit --no-verify"
+  exit 1
+fi
+
+# Refresh the operations digest (a derived view of git log). Skipped on the very
+# first commit, when there is no HEAD yet. The digest is one commit behind by
+# nature (CLAUDE.md §15); regenerating here keeps it current for the *next* commit.
+if git rev-parse HEAD >/dev/null 2>&1; then
+  echo "pre-commit: refreshing operations digest..."
+  if python3 tools/operations_digest.py; then
+    git add generated/traceability/operations-log.md 2>/dev/null || true
+  fi
+fi
+
+echo "pre-commit: gate passed."
+exit 0

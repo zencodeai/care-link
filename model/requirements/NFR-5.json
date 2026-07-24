@@ -1,0 +1,18 @@
+{
+  "id": "NFR-5",
+  "schema_version": "1.0.0",
+  "requirement_type": "non_functional",
+  "category": "performance",
+  "title": "First response ≤ 2 s p95",
+  "modality": "SHALL",
+  "priority": "P1",
+  "statement": "First response to user input: ≤ 2 seconds at p95.",
+  "status": "active",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§7.2"
+  },
+  "acceptance_criteria": [],
+  "derivation_note": "No priority in FRS §7; P1 inferred (responsiveness UX; GA-required, not release-blocking safety). Statement has no modal verb; SHALL inferred (FRS §1.3). Confirm with Clinical Safety Committee."
+}

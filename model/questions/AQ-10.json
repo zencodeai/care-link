@@ -1,0 +1,32 @@
+{
+  "id": "AQ-10",
+  "schema_version": "1.0.0",
+  "status": "open",
+  "layer": "product",
+  "kind": "source_question",
+  "question": "Retention periods for all data classes (§8.1)",
+  "owner": "Privacy Officer",
+  "needed_by": "Before build",
+  "needed_by_scale": "lifecycle",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§13.3",
+    "source_ref": "Q-10"
+  },
+  "opened": "2026-07-22",
+  "depends_on": [
+    "§8.1"
+  ],
+  "relates_to": [
+    "AQ-27",
+    "AQ-37",
+    "AQ-51"
+  ],
+  "affects": [
+    "FR-H7"
+  ],
+  "blocks": [
+    "build"
+  ]
+}

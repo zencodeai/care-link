@@ -1,0 +1,23 @@
+{
+  "id": "FR-F8",
+  "schema_version": "1.0.0",
+  "requirement_type": "functional",
+  "category": "human_oversight_escalation",
+  "title": "Documented operating states for human escalation",
+  "modality": "SHALL",
+  "priority": "P0",
+  "statement": "The system SHALL implement documented normal, elevated-load, severe-load, partner-unavailable, and regional-outage states for human escalation. Each state SHALL define user messaging, maximum stated wait, re-triage frequency, queue priority rules, mutual-aid routes, supervisor alerts, and fallback behaviour.",
+  "status": "active",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§6.6"
+  },
+  "acceptance_criteria": [
+    "Operational tests demonstrate correct behaviour in every state.",
+    "The system never represents a human as imminently available when partner status is unknown or unavailable."
+  ],
+  "open_parameters": [
+    "Q-14"
+  ]
+}

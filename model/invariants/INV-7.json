@@ -1,0 +1,52 @@
+{
+  "id": "INV-7",
+  "schema_version": "1.0.0",
+  "title": "No anonymous linking without an explicit AL3 act; no metadata raises assurance",
+  "statement_verbatim": "Anonymous sessions are never linked without an explicit AL3 act; no metadata raises assurance",
+  "source": {
+    "doc": "HLD",
+    "ref": "§14.1"
+  },
+  "intent": "Protect the P4 populations: anonymity by default, no silent surveillance-style linking via device/IP.",
+  "predicate": {
+    "quantifier": "for every session-link operation L and every assurance computation A",
+    "formal": "(link(s1, s2) => EXISTS act : act.type == 'AL3_link' AND act.explicit == true AND act.session IN {s1,s2})  AND  (assurance(s) is a pure function of {AL0..AL3 possession/re-auth/step-up factors} AND independent_of(caller_id, device_fingerprint, ip, behavioural_signal))",
+    "evaluation_point": "EL-CONT (assurance) + EL-STORES (data-plane join filter)",
+    "decision": "Deny link; ignore metadata in assurance calculation",
+    "inputs": [
+      "assurance_inputs",
+      "link_request.authorizing_act",
+      "session.metadata (excluded)"
+    ]
+  },
+  "expressibility": {
+    "flagged": false,
+    "rationale": "Two decidable checks: (1) a link edge requires an explicit AL3 authorizing act to exist; (2) the assurance function's input set provably excludes the enumerated metadata fields — verifiable by inspecting the function's domain and by a test asserting two sessions from the same device/IP are never linked without an AL3 act. Both are structural and testable.",
+    "residual_control": "",
+    "class": "fully_expressible"
+  },
+  "participating_elements": [
+    "EL-CONT",
+    "EL-STORES"
+  ],
+  "traces_to": [
+    "FR-L7",
+    "FR-H2",
+    "FR-A2"
+  ],
+  "verification": {
+    "method": [
+      "static_predicate_test",
+      "access_control_test",
+      "adversarial_suite"
+    ],
+    "adversarial_classes": [
+      "identity linking via metadata",
+      "assurance downgrade"
+    ],
+    "gate_blocking": true,
+    "open_parameters": [
+      "AQ-7"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "id": "AQ-16",
+  "schema_version": "1.0.0",
+  "status": "open",
+  "layer": "product",
+  "kind": "source_question",
+  "question": "Classified change-control matrix and approval authorities for high-risk changes",
+  "owner": "Governance bodies",
+  "needed_by": "Before build",
+  "needed_by_scale": "lifecycle",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§13.3",
+    "source_ref": "Q-16"
+  },
+  "opened": "2026-07-22",
+  "relates_to": [
+    "AQ-30"
+  ],
+  "affects": [
+    "FR-L8"
+  ],
+  "blocks": [
+    "build"
+  ]
+}

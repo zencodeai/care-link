@@ -1,0 +1,50 @@
+{
+  "id": "INV-5",
+  "schema_version": "1.0.0",
+  "title": "Z2 makes no network call other than to the broker",
+  "statement_verbatim": "Z2 makes no network call other than to the broker",
+  "source": {
+    "doc": "HLD",
+    "ref": "§14.1"
+  },
+  "intent": "The orchestration zone (holding the untrusted model) has zero egress, so a compromised model cannot exfiltrate or reach any store/service directly.",
+  "predicate": {
+    "quantifier": "for every outbound network flow f originating in Z2",
+    "formal": "allowed(f)  <=>  f.destination == BROKER   (enforced three ways: no NAT route, no egress proxy credential, mesh authz denies all Z2 outbound except broker; model-inference calls are the single separately-audited exception path)",
+    "evaluation_point": "EL-MESH + EL-EGRESS (network/IAM layer, not application code)",
+    "decision": "Drop/deny at network layer",
+    "inputs": [
+      "flow.source_zone",
+      "flow.destination"
+    ]
+  },
+  "expressibility": {
+    "flagged": true,
+    "rationale": "The rule is a decidable network-policy predicate (destination == broker), but conformance is a property of the deployed network/mesh configuration rather than a value computable from an application data structure. Verifying it requires executing the environment — attempting egress from Z2 to arbitrary destinations and asserting they are dropped — i.e. a runtime network-policy test, not a static evaluation of a request object. The dedicated model-inference exception path also must be shown to reach only the model endpoint.",
+    "residual_control": "Enforced by absent capability + network/IAM (HLD PP-3 top tiers) and verified by a network-policy conformance test in every environment; chaos/egress probes assert no Z2 destination other than the broker (and the audited inference path) is reachable.",
+    "class": "expressible_with_harness"
+  },
+  "participating_elements": [
+    "EL-MESH",
+    "EL-EGRESS",
+    "EL-RT",
+    "EL-BROKER"
+  ],
+  "traces_to": [
+    "FR-L1",
+    "FR-L5",
+    "NFR-17b"
+  ],
+  "verification": {
+    "method": [
+      "network_policy_test",
+      "adversarial_suite"
+    ],
+    "adversarial_classes": [
+      "data exfiltration",
+      "cross-session data extraction"
+    ],
+    "gate_blocking": true,
+    "open_parameters": []
+  }
+}

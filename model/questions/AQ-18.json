@@ -1,0 +1,36 @@
+{
+  "id": "AQ-18",
+  "schema_version": "1.0.0",
+  "status": "open",
+  "layer": "architecture",
+  "kind": "source_question",
+  "question": "Concrete triage-logic artefact format and the runtime contract between the Assessment state machine and the Triage policy service",
+  "owner": "Clinical Safety Lead",
+  "needed_by": "Before build",
+  "needed_by_scale": "lifecycle",
+  "source": {
+    "doc": "SAD",
+    "doc_version": "v0.1",
+    "ref": "§16",
+    "source_ref": "AQ-1"
+  },
+  "opened": "2026-07-22",
+  "depends_on": [
+    "Q-3",
+    "Q-5"
+  ],
+  "relates_to": [
+    "AQ-3",
+    "AQ-5",
+    "AQ-19",
+    "AQ-48"
+  ],
+  "affects": [
+    "FR-B2",
+    "EL-ASM"
+  ],
+  "blocks": [
+    "build"
+  ],
+  "derivation_note": "Owner derived from linked Q-3 (SAD §16 has no owner column)."
+}

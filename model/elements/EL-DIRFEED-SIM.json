@@ -1,0 +1,31 @@
+{
+  "id": "EL-DIRFEED-SIM",
+  "schema_version": "1.0.0",
+  "name": "Directory feed simulator",
+  "kind": "test_double",
+  "zone": "EXT",
+  "plane": "external",
+  "trust_posture": "isolated",
+  "enforcement_class": "test_harness",
+  "description": "Serves directory feeds including deliberately poisoned records (fabricated services, instruction-bearing description fields, homoglyph phone numbers) for §7.7 sourced-truth integrity testing.",
+  "responsibilities": [
+    "Inject poisoned records for conformance testing"
+  ],
+  "enforces": [
+    "INV-3"
+  ],
+  "role_in_enforcement": {
+    "INV-3": "Drives the adversarial test that no user-visible output cites a poisoned/quarantined record."
+  },
+  "traces_to": [
+    "FR-L5",
+    "R-9"
+  ],
+  "phase_one_fidelity": "simulated",
+  "sources": [
+    {
+      "doc": "HLD",
+      "ref": "§6.7, §7.7"
+    }
+  ]
+}

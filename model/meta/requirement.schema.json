@@ -1,0 +1,201 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://care-link/model/meta/requirement.schema.json",
+  "title": "CARE-Link Requirement",
+  "description": "Meta-schema for a single requirement node in model/requirements/. Requirements are DERIVED and curated from docs/source/ (CARE-LINK-FRS-001 v1.1 §6-7); every instance must trace upstream to a source location, and per CLAUDE.md §2 any edit must trace to a source change. IDs are stable and immutable (CLAUDE.md §13); a superseded requirement is marked status: withdrawn, never deleted or renumbered (FRS §1.3). Downstream linkage (which invariants enforce a requirement, which elements satisfy it) is intentionally NOT stored here: it is derived from the `traces_to` arrays on invariant and element nodes, so it cannot rot out of sync (CLAUDE.md §8).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "schema_version",
+    "requirement_type",
+    "category",
+    "title",
+    "modality",
+    "priority",
+    "statement",
+    "status",
+    "source"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^(FR-[A-L][0-9]+[a-z]?|NFR-[0-9]+[a-z]?)$",
+      "description": "Stable, immutable identifier. Functional: FR-<group letter><number>[suffix] (e.g. FR-A1, FR-B0, FR-C2a). Non-functional: NFR-<number>[suffix] (e.g. NFR-1, NFR-17b). Never reused or renumbered (CLAUDE.md §13)."
+    },
+    "schema_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "description": "Version of THIS meta-schema the instance validates against (CLAUDE.md §13). Currently 1.0.0."
+    },
+    "requirement_type": {
+      "type": "string",
+      "enum": ["functional", "non_functional"],
+      "description": "functional = FRS §6 (FR-*); non_functional = FRS §7 (NFR-*)."
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "access_intake",
+        "assessment_triage",
+        "response_orchestration",
+        "carer_support",
+        "cultural_safety_bias",
+        "human_oversight_escalation",
+        "workforce_sustainment",
+        "privacy_consent_records",
+        "youth_safeguarding",
+        "prohibitions",
+        "monitoring_evaluation",
+        "agent_tool_safety_controls",
+        "availability_reliability",
+        "performance",
+        "usability",
+        "security_regulatory",
+        "maintainability_configurability"
+      ],
+      "description": "FRS sub-section. The first twelve are the FR-A..FR-L functional groups (FRS §6.1-6.12); the last five are the NFR groups (FRS §7.1-7.5)."
+    },
+    "title": {
+      "type": "string",
+      "minLength": 4,
+      "description": "Short human-readable label (not present verbatim in the FRS; curated during extraction)."
+    },
+    "modality": {
+      "type": "string",
+      "enum": ["SHALL", "SHOULD", "MAY"],
+      "description": "Requirement strength per FRS §1.3. SHALL = mandatory; SHOULD = strongly recommended (deviation needs Clinical Safety Committee sign-off); MAY = optional/roadmap. Must match the leading modal verb of `statement`."
+    },
+    "priority": {
+      "type": "string",
+      "enum": ["P0", "P1", "P2", "P3"],
+      "description": "FRS §1.3 priority. P0 = safety-critical or legally mandatory (blocks any release); P1 = core to objective (required for GA); P2 = important (within 12 months of GA); P3 = desirable/roadmap. The FRS assigns priorities to FR-* explicitly; for NFR-* (which carry no priority column) the extractor MUST record the priority it inferred and cite the basis in `derivation_note` rather than inventing a safety weighting (CLAUDE.md §12 'helpful defaults on safety parameters')."
+    },
+    "statement": {
+      "type": "string",
+      "minLength": 15,
+      "description": "The normative requirement text, verbatim from the FRS 'Requirement' cell where one exists."
+    },
+    "acceptance_criteria": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "The FRS 'Acceptance criteria' cell, split into discrete testable clauses. FR-J prohibitions and most NFRs have none in the FRS; leave empty and rely on the linked invariant/adversarial test. An empty array asserts 'none stated in source', which is distinct from an open TBD."
+    },
+    "open_parameters": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Bracketed [TBD]/[target]/[N] values left unresolved in the FRS for this requirement, and/or the Q-*/AQ-*/P1Q-* open questions that must close them. Per CLAUDE.md §12 these stay open in the model; do not invent thresholds, retention periods, or latency targets."
+    },
+    "addresses": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^(P[1-5]|OBJ-[1-6])$"
+      },
+      "uniqueItems": true,
+      "description": "Problem statements (P1-P5, FRS §2.1) and objectives (OBJ-1..OBJ-6, FRS §2.2) this requirement serves. Consumed by the problem->objective->requirement traceability generator (FRS §12.1-12.2)."
+    },
+    "status": {
+      "type": "string",
+      "enum": ["active", "withdrawn"],
+      "description": "Lifecycle. A superseded requirement is marked withdrawn (FRS §1.3), never removed or renumbered."
+    },
+    "withdrawal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["reason", "date"],
+      "properties": {
+        "superseded_by": {
+          "type": "string",
+          "pattern": "^(FR-[A-L][0-9]+[a-z]?|NFR-[0-9]+[a-z]?)$",
+          "description": "The requirement ID that replaces this one, if any."
+        },
+        "reason": { "type": "string" },
+        "date": { "type": "string", "format": "date" },
+        "decision_ref": {
+          "type": "string",
+          "pattern": "^ADR-[0-9]+$",
+          "description": "The decision record in decisions/ authorising the withdrawal (CLAUDE.md §13: closing/withdrawing is a decision record, not a silent edit)."
+        }
+      },
+      "description": "Present only when status == withdrawn."
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["doc", "doc_version", "ref"],
+      "properties": {
+        "doc": {
+          "type": "string",
+          "enum": ["FRS", "SAD", "HLD"],
+          "description": "Upstream document in docs/source/. Requirements derive from the FRS; SAD/HLD are permitted only where a requirement is introduced downstream and must then be reconciled to the FRS."
+        },
+        "doc_version": {
+          "type": "string",
+          "description": "Version of the source document the extraction was made from, e.g. 'v1.1'. Lets a source bump surface requirements needing re-derivation."
+        },
+        "ref": {
+          "type": "string",
+          "description": "Section, table, or row reference, e.g. '§6.12' or '§7.1 NFR-1'."
+        }
+      },
+      "description": "Mandatory upstream provenance. A requirement with no source is a defect (CLAUDE.md §2)."
+    },
+    "derivation_note": {
+      "type": "string",
+      "description": "How the node was derived from source when it is not a verbatim lift: inferred priority basis for NFRs, split of a compound FRS row into multiple nodes, or reconciliation of a source conflict. Conflicting sources must be recorded as a conflicting-sources state with both attributed, never silently resolved (CLAUDE.md §12)."
+    },
+    "notes": {
+      "type": "string",
+      "description": "Any additional curation notes."
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "requirement_type": { "const": "functional" } } },
+      "then": {
+        "properties": {
+          "category": {
+            "enum": [
+              "access_intake",
+              "assessment_triage",
+              "response_orchestration",
+              "carer_support",
+              "cultural_safety_bias",
+              "human_oversight_escalation",
+              "workforce_sustainment",
+              "privacy_consent_records",
+              "youth_safeguarding",
+              "prohibitions",
+              "monitoring_evaluation",
+              "agent_tool_safety_controls"
+            ]
+          },
+          "id": { "pattern": "^FR-[A-L][0-9]+[a-z]?$" }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "requirement_type": { "const": "non_functional" } } },
+      "then": {
+        "properties": {
+          "category": {
+            "enum": [
+              "availability_reliability",
+              "performance",
+              "usability",
+              "security_regulatory",
+              "maintainability_configurability"
+            ]
+          },
+          "id": { "pattern": "^NFR-[0-9]+[a-z]?$" }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "status": { "const": "withdrawn" } } },
+      "then": { "required": ["withdrawal"] },
+      "else": { "not": { "required": ["withdrawal"] } }
+    }
+  ]
+}

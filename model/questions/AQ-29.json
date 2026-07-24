@@ -1,0 +1,32 @@
+{
+  "id": "AQ-29",
+  "schema_version": "1.0.0",
+  "status": "open",
+  "layer": "architecture",
+  "kind": "source_question",
+  "question": "SaMD classification and its effect on the change-control and validation architecture",
+  "owner": "Regulatory lead",
+  "needed_by": "Before build",
+  "needed_by_scale": "lifecycle",
+  "source": {
+    "doc": "SAD",
+    "doc_version": "v0.1",
+    "ref": "§16",
+    "source_ref": "AQ-12"
+  },
+  "opened": "2026-07-22",
+  "depends_on": [
+    "Q-7",
+    "NFR-14"
+  ],
+  "relates_to": [
+    "AQ-7"
+  ],
+  "affects": [
+    "NFR-14"
+  ],
+  "blocks": [
+    "build"
+  ],
+  "derivation_note": "Owner derived from linked Q-7."
+}

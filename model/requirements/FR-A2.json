@@ -1,0 +1,23 @@
+{
+  "id": "FR-A2",
+  "schema_version": "1.0.0",
+  "requirement_type": "functional",
+  "category": "access_intake",
+  "title": "Fully anonymous, account-free operation",
+  "modality": "SHALL",
+  "priority": "P0",
+  "statement": "The system SHALL be fully functional without account creation, identity verification, or payment.",
+  "status": "active",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§6.1"
+  },
+  "acceptance_criteria": [
+    "All crisis-path functions are reachable in an anonymous session.",
+    "No function required for OBJ-1 is gated behind sign-in."
+  ],
+  "addresses": [
+    "P4"
+  ]
+}

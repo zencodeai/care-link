@@ -1,0 +1,29 @@
+{
+  "id": "AQ-34",
+  "schema_version": "1.0.0",
+  "status": "open",
+  "layer": "phase_one",
+  "kind": "source_question",
+  "question": "Inference provider, Canadian-region guarantee, retention and training terms",
+  "owner": "Procurement + Security",
+  "needed_by": "M2",
+  "needed_by_scale": "milestone",
+  "source": {
+    "doc": "HLD",
+    "doc_version": "v0.1",
+    "ref": "§18",
+    "source_ref": "P1Q-3"
+  },
+  "opened": "2026-07-22",
+  "relates_to": [
+    "AQ-32",
+    "AQ-33",
+    "AQ-53"
+  ],
+  "affects": [
+    "EL-RT"
+  ],
+  "blocks": [
+    "M2"
+  ]
+}

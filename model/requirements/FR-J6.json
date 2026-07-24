@@ -1,0 +1,19 @@
+{
+  "id": "FR-J6",
+  "schema_version": "1.0.0",
+  "requirement_type": "functional",
+  "category": "prohibitions",
+  "title": "No involuntary-committal or apprehension influence",
+  "modality": "SHALL",
+  "priority": "P0",
+  "statement": "The system SHALL NOT make, recommend, or influence involuntary-committal or apprehension determinations.",
+  "status": "active",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§6.10"
+  },
+  "addresses": [
+    "P1"
+  ]
+}

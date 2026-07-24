@@ -1,0 +1,18 @@
+{
+  "id": "NFR-17a",
+  "schema_version": "1.0.0",
+  "requirement_type": "non_functional",
+  "category": "security_regulatory",
+  "title": "Safety case, hazard log, and threat models before pilot",
+  "modality": "SHALL",
+  "priority": "P0",
+  "statement": "A documented clinical safety case, hazard log, privacy threat model, cybersecurity threat model, and misuse-case analysis SHALL be approved before pilot and maintained through change control.",
+  "status": "active",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§7.4"
+  },
+  "acceptance_criteria": [],
+  "derivation_note": "No priority in FRS §7; P0 inferred (safety-critical and release-gating: must be approved before pilot). Confirm with Clinical Safety, Privacy and Security."
+}

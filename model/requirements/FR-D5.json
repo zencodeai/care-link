@@ -1,0 +1,22 @@
+{
+  "id": "FR-D5",
+  "schema_version": "1.0.0",
+  "requirement_type": "functional",
+  "category": "carer_support",
+  "title": "Post-crisis follow-up within 24–72 hours",
+  "modality": "SHALL",
+  "priority": "P1",
+  "statement": "The system SHALL offer post-crisis follow-up to the carer within 24–72 hours, covering debrief, validation, and navigation to next steps (primary care, psychiatry referral, case management, respite, income and housing supports).",
+  "status": "active",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§6.4"
+  },
+  "acceptance_criteria": [
+    "Follow-up offered in ≥ 95% of eligible sessions where contact is consented."
+  ],
+  "addresses": [
+    "P3"
+  ]
+}

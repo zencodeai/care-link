@@ -1,0 +1,23 @@
+{
+  "id": "FR-A4",
+  "schema_version": "1.0.0",
+  "requirement_type": "functional",
+  "category": "access_intake",
+  "title": "English/French parity plus interpretation coverage",
+  "modality": "SHALL",
+  "priority": "P0",
+  "statement": "The system SHALL provide functionally equivalent service in English and French, and SHALL support interpretation or translation for at least the ten highest-demand non-official languages per deployment region, plus Indigenous languages where local services exist.",
+  "status": "active",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§6.1"
+  },
+  "acceptance_criteria": [
+    "Independent review confirms no material capability gap between EN and FR.",
+    "Language coverage list is configurable per region."
+  ],
+  "addresses": [
+    "P4"
+  ]
+}

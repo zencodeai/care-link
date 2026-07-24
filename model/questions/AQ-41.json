@@ -1,0 +1,27 @@
+{
+  "id": "AQ-41",
+  "schema_version": "1.0.0",
+  "status": "open",
+  "layer": "phase_one",
+  "kind": "source_question",
+  "question": "Which two synthetic jurisdictions, and whether they shadow real jurisdictional structures",
+  "owner": "Product + Legal",
+  "needed_by": "M4",
+  "needed_by_scale": "milestone",
+  "source": {
+    "doc": "HLD",
+    "doc_version": "v0.1",
+    "ref": "§18",
+    "source_ref": "P1Q-10"
+  },
+  "opened": "2026-07-22",
+  "relates_to": [
+    "AQ-2"
+  ],
+  "affects": [
+    "EL-JCFG"
+  ],
+  "blocks": [
+    "M4"
+  ]
+}

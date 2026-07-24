@@ -1,0 +1,30 @@
+{
+  "id": "AQ-52",
+  "schema_version": "1.0.0",
+  "status": "open",
+  "layer": "parameter",
+  "kind": "derived_parameter",
+  "question": "Hours to initiate mandatory post-incident review (FR-K4)",
+  "owner": "TBD",
+  "needed_by": "TBD",
+  "needed_by_scale": "unscoped",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§6.11",
+    "source_ref": "FR-K4[param]"
+  },
+  "opened": "2026-07-22",
+  "relates_to": [
+    "AQ-4",
+    "AQ-44"
+  ],
+  "affects": [
+    "FR-K4"
+  ],
+  "param_ref": {
+    "requirement": "FR-K4",
+    "token": "[N] hours to initiate post-incident review"
+  },
+  "derivation_note": "Bracketed [N] hours left unset in FRS; owner/needed_by not stated in source."
+}

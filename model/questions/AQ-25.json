@@ -1,0 +1,34 @@
+{
+  "id": "AQ-25",
+  "schema_version": "1.0.0",
+  "status": "open",
+  "layer": "architecture",
+  "kind": "source_question",
+  "question": "Referral schema and per-partner adapter model with at least one MCRT",
+  "owner": "Partnerships lead",
+  "needed_by": "Before pilot",
+  "needed_by_scale": "lifecycle",
+  "source": {
+    "doc": "SAD",
+    "doc_version": "v0.1",
+    "ref": "§16",
+    "source_ref": "AQ-8"
+  },
+  "opened": "2026-07-22",
+  "depends_on": [
+    "Q-8",
+    "FR-C4"
+  ],
+  "relates_to": [
+    "AQ-8"
+  ],
+  "affects": [
+    "FR-C4",
+    "EL-REFER"
+  ],
+  "blocks": [
+    "pilot"
+  ],
+  "phase_scope": "phase_two_plus",
+  "derivation_note": "Owner derived from linked Q-8. HLD §19.2: Phase Two+; Phase One yields only a candidate schema against the test double, marked unnegotiated."
+}

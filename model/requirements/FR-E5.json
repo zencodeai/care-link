@@ -1,0 +1,27 @@
+{
+  "id": "FR-E5",
+  "schema_version": "1.0.0",
+  "requirement_type": "functional",
+  "category": "cultural_safety_bias",
+  "title": "Pre-deployment and ongoing bias audit with remediation",
+  "modality": "SHALL",
+  "priority": "P0",
+  "statement": "The system SHALL undergo pre-deployment and ongoing bias audit measuring triage tier assignment, escalation-to-police recommendation rate, and referral quality for disparity across race, Indigenous identity, language, immigration status, disability, and neighbourhood income. Disparity above the defined threshold SHALL trigger a documented remediation process.",
+  "status": "active",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§6.5"
+  },
+  "acceptance_criteria": [
+    "Audit methodology approved by the Equity Council.",
+    "Audit runs at least quarterly.",
+    "Remediation is tracked to closure."
+  ],
+  "open_parameters": [
+    "acceptable disparity threshold and change-authority not specified (FRS §13.2)"
+  ],
+  "addresses": [
+    "P4"
+  ]
+}

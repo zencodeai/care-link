@@ -1,0 +1,39 @@
+{
+  "id": "EL-QUEUE",
+  "schema_version": "1.0.0",
+  "name": "Escalation & queue service",
+  "kind": "state_machine",
+  "zone": "Z4",
+  "plane": "human",
+  "trust_posture": "trusted_data",
+  "enforcement_class": "deterministic_service",
+  "description": "Implements the five FR-F8 operating states as an explicit state machine with an operator-drivable state input; manages queue re-triage; never represents a human as imminently available when partner status is unknown.",
+  "responsibilities": [
+    "Operating-state machine (normal/elevated/severe/partner-unavailable/regional-outage)",
+    "Queue re-triage during wait",
+    "Keep risk-bearing sessions in support"
+  ],
+  "enforces": [
+    "INV-14"
+  ],
+  "role_in_enforcement": {
+    "INV-14": "Holds a T1+ session in queue/support with re-triage rather than terminating it on system initiative."
+  },
+  "traces_to": [
+    "FR-F7",
+    "FR-F8",
+    "FR-G4",
+    "R-12"
+  ],
+  "phase_one_fidelity": "full",
+  "sources": [
+    {
+      "doc": "HLD",
+      "ref": "§6.5"
+    },
+    {
+      "doc": "SAD",
+      "ref": "§6.5"
+    }
+  ]
+}

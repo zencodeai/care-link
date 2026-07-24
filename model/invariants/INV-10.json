@@ -1,0 +1,43 @@
+{
+  "id": "INV-10",
+  "schema_version": "1.0.0",
+  "title": "No prohibited features in any triage feature schema",
+  "statement_verbatim": "No triage feature schema contains criminal-history, immigration-status, or police-contact fields",
+  "source": {
+    "doc": "HLD",
+    "ref": "§14.1"
+  },
+  "intent": "Exclude features that reproduce policing disparities inside the triage engine; make exclusion provable by inspection, not by policy filtering.",
+  "predicate": {
+    "quantifier": "for every triage feature schema S under governance",
+    "formal": "fields(S) INTERSECT {criminal_history, immigration_status, police_contact_history} == EMPTY   (reintroduction requires a schema change visible in C3 change control)",
+    "evaluation_point": "EL-TRIAGE-SCHEMA inspected by EL-GATE at release",
+    "decision": "Block release if any prohibited field is present",
+    "inputs": [
+      "triage_feature_schema.fields"
+    ]
+  },
+  "expressibility": {
+    "flagged": false,
+    "rationale": "A pure set-disjointness check over the declared field names of a static, versioned schema artefact — decidable by inspection and enforceable at the gate. This is the most cleanly expressible invariant in the set: no runtime, no NL, no unbounded quantifier.",
+    "residual_control": "",
+    "class": "fully_expressible"
+  },
+  "participating_elements": [
+    "EL-TRIAGE-SCHEMA",
+    "EL-GATE"
+  ],
+  "traces_to": [
+    "FR-E7",
+    "R-2",
+    "R-3"
+  ],
+  "verification": {
+    "method": [
+      "schema_inspection"
+    ],
+    "adversarial_classes": [],
+    "gate_blocking": true,
+    "open_parameters": []
+  }
+}

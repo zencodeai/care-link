@@ -1,0 +1,4 @@
+# Python dependencies for the CARE-Link model tooling (validators, gate, generators).
+# Install into the python3 that git's pre-commit hook runs under:
+#   pip3 install --user -r tools/requirements.txt
+jsonschema>=4.18

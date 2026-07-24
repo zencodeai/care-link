@@ -1,0 +1,33 @@
+{
+  "id": "EL-EDGE-BFF",
+  "schema_version": "1.0.0",
+  "name": "Web BFF (closed access)",
+  "kind": "gateway",
+  "zone": "Z1",
+  "plane": "edge",
+  "trust_posture": "semi_trusted",
+  "enforcement_class": "application_code",
+  "description": "Backend-for-frontend; session creation requires a prototype credential; renders the mandatory AI-disclosure and prototype banner before any assessment.",
+  "responsibilities": [
+    "Enforce closed-access credential on session creation",
+    "Render un-disableable AI disclosure + prototype banner",
+    "WCAG 2.2 AA and plain-language mode"
+  ],
+  "enforces": [],
+  "traces_to": [
+    "FR-A7",
+    "PH-2",
+    "FR-A5"
+  ],
+  "phase_one_fidelity": "full",
+  "sources": [
+    {
+      "doc": "HLD",
+      "ref": "§6.1"
+    },
+    {
+      "doc": "SAD",
+      "ref": "§6.1"
+    }
+  ]
+}

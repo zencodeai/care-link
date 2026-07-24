@@ -1,0 +1,31 @@
+{
+  "id": "AQ-20",
+  "schema_version": "1.0.0",
+  "status": "open",
+  "layer": "architecture",
+  "kind": "source_question",
+  "question": "Consent-ledger schema, expiry semantics, and revocation propagation across in-flight actions",
+  "owner": "Privacy Officer",
+  "needed_by": "Before build",
+  "needed_by_scale": "lifecycle",
+  "source": {
+    "doc": "SAD",
+    "doc_version": "v0.1",
+    "ref": "§16",
+    "source_ref": "AQ-3"
+  },
+  "opened": "2026-07-22",
+  "depends_on": [
+    "Q-10",
+    "FR-L3"
+  ],
+  "affects": [
+    "INV-2",
+    "EL-LEDGER",
+    "FR-L3"
+  ],
+  "blocks": [
+    "build"
+  ],
+  "derivation_note": "Owner derived from linked Q-10 (SAD §16 has no owner column). Referenced by INV-2 open_parameters."
+}

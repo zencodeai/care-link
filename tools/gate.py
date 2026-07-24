@@ -1,0 +1,75 @@
+#!/usr/bin/env python3
+"""Release/pre-commit gate: run every model check and fail on any hard inconsistency.
+
+Aggregates the existing validators plus the coverage audit into one exit code, so a
+single command decides whether the model is releasable (PP-2: every claim is a test).
+
+Hard checks (block): schema validity of every node; requirement/invariant/question
+cross-reference integrity; requirement completeness vs source; invariant verbatim
+fidelity; trace resolution; statement fidelity; question source coverage.
+
+Soft checks (warn only): FR modality encoding (R3) — a documented judgement call.
+
+Usage: python3 tools/gate.py   ->   exit 0 (pass) / 1 (blocked)
+"""
+import subprocess, sys, json, glob, pathlib, re
+
+# Dependency preflight: fail fast with one clean message (not a traceback) so the
+# pre-commit hook tells the user exactly what to install, before running anything.
+try:
+    import jsonschema  # noqa: F401  (used here and by the validators this gate runs)
+except ImportError:
+    sys.exit(
+        "ERROR: missing dependency 'jsonschema' (>=4.18).\n"
+        "  Install it for this python3:  pip3 install --user -r tools/requirements.txt\n"
+        "  (or: pip3 install --user 'jsonschema>=4.18')\n"
+        "  Then re-run the commit."
+    )
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+HARD = {"R1", "R2", "R4", "I1", "I2", "I3", "Q1"}   # coverage summary rows that block
+SOFT = {"R3"}
+
+def run(script):
+    r = subprocess.run([sys.executable, str(ROOT / "tools" / script)],
+                       capture_output=True, text=True)
+    return r.returncode, r.stdout + r.stderr
+
+fail, warn = [], []
+
+# 1. registry + questions validators (exit 0 required)
+for s in ("validate_registry.py", "validate_questions.py"):
+    code, out = run(s)
+    tag = "PASS" if code == 0 else "FAIL"
+    print(f"[{tag}] {s}")
+    if code != 0:
+        fail.append(s)
+        print("\n".join("      " + l for l in out.strip().splitlines()[-6:]))
+
+# 2. requirements validate against schema
+from jsonschema import Draft202012Validator as _D
+_V = _D(json.load(open(ROOT / "model/meta/requirement.schema.json")))
+bad = [pathlib.Path(f).name for f in glob.glob(str(ROOT / "model/requirements/*.json"))
+       if list(_V.iter_errors(json.load(open(f))))]
+print(f"[{'PASS' if not bad else 'FAIL'}] requirements schema ({len(bad)} invalid)")
+if bad: fail.append(f"requirements schema: {bad}")
+
+# 3. coverage audit -> parse summary table
+code, out = run("coverage_report.py")
+report = (ROOT / "generated/traceability/coverage-report.md").read_text()
+summary = dict(re.findall(r"\|\s*(R\d|I\d|Q\d)[^|]*\|\s*\*\*(PASS|REVIEW)\*\*\s*\|", report))
+for cid, res in sorted(summary.items()):
+    hard = cid in HARD
+    ok = res == "PASS"
+    tag = "PASS" if ok else ("FAIL" if hard else "WARN")
+    print(f"[{tag}] coverage {cid} = {res}")
+    if not ok:
+        (fail if hard else warn).append(f"coverage {cid}")
+
+print("-" * 60)
+if warn:
+    print(f"WARNINGS (non-blocking): {warn}")
+if fail:
+    print(f"GATE BLOCKED — {len(fail)} hard failure(s): {fail}")
+    sys.exit(1)
+print("GATE PASSED — all hard checks green" + (f" ({len(warn)} warning(s))" if warn else ""))

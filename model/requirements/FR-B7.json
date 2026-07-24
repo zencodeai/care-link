@@ -1,0 +1,22 @@
+{
+  "id": "FR-B7",
+  "schema_version": "1.0.0",
+  "requirement_type": "functional",
+  "category": "assessment_triage",
+  "title": "Escalate on low confidence rather than guess",
+  "modality": "SHALL",
+  "priority": "P1",
+  "statement": "The system SHALL flag low confidence explicitly and SHALL escalate to a human rather than guess (see FR-F2).",
+  "status": "active",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§6.2"
+  },
+  "acceptance_criteria": [
+    "Confidence below the configured threshold produces escalation, not a recommendation."
+  ],
+  "open_parameters": [
+    "Q-5"
+  ]
+}

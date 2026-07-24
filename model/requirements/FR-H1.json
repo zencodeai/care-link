@@ -1,0 +1,19 @@
+{
+  "id": "FR-H1",
+  "schema_version": "1.0.0",
+  "requirement_type": "functional",
+  "category": "privacy_consent_records",
+  "title": "PIPEDA/provincial privacy law/OCAP® compliance",
+  "modality": "SHALL",
+  "priority": "P0",
+  "statement": "The system SHALL comply with PIPEDA, applicable provincial health privacy legislation (including PHIPA, HIA, and Quebec Law 25), and OCAP® principles for Indigenous data.",
+  "status": "active",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§6.8"
+  },
+  "acceptance_criteria": [
+    "Privacy Impact Assessment completed and approved per jurisdiction before deployment."
+  ]
+}

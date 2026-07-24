@@ -1,0 +1,23 @@
+{
+  "id": "FR-L7",
+  "schema_version": "1.0.0",
+  "requirement_type": "functional",
+  "category": "agent_tool_safety_controls",
+  "title": "Explicit expiring continuation; no metadata-based identity linking",
+  "modality": "SHALL",
+  "priority": "P1",
+  "statement": "Cross-channel continuation SHALL use an explicit, expiring continuation mechanism. Caller ID, device fingerprint, IP address, or similar metadata SHALL NOT silently establish identity or link anonymous sessions.",
+  "status": "active",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§6.12"
+  },
+  "acceptance_criteria": [
+    "Session continuity works with user action; tests confirm anonymous sessions cannot be silently linked.",
+    "Assurance levels are defined separately for resuming a session, viewing or editing a crisis plan, sharing data, and export/deletion."
+  ],
+  "open_parameters": [
+    "Q-15"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "id": "AQ-11",
+  "schema_version": "1.0.0",
+  "status": "open",
+  "layer": "product",
+  "kind": "source_question",
+  "question": "Whether the system operates under any existing crisis line's licence and governance, or standalone",
+  "owner": "Sponsor",
+  "needed_by": "Before build",
+  "needed_by_scale": "lifecycle",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§13.3",
+    "source_ref": "Q-11"
+  },
+  "opened": "2026-07-22",
+  "relates_to": [
+    "AQ-1"
+  ],
+  "blocks": [
+    "build"
+  ]
+}

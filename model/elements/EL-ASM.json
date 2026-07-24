@@ -1,0 +1,39 @@
+{
+  "id": "EL-ASM",
+  "schema_version": "1.0.0",
+  "name": "Assessment state machine",
+  "kind": "state_machine",
+  "zone": "Z2",
+  "plane": "orchestration",
+  "trust_posture": "untrusted_for_authority",
+  "enforcement_class": "deterministic_service",
+  "description": "Deterministic tracker of captured / explicitly-unknown / deferred safety elements; holds the provisional tier and drives re-assessment triggers. Deliberately outside the model so drift past a missing safety element is a state-machine bug, not a prompt-adherence failure.",
+  "responsibilities": [
+    "Track safety-critical elements and provisional tier deterministically",
+    "Drive re-assessment triggers"
+  ],
+  "enforces": [
+    "INV-13",
+    "INV-14"
+  ],
+  "role_in_enforcement": {
+    "INV-13": "As a deterministic component it must replay bit-identically at pinned versions.",
+    "INV-14": "Holds the committed tier that determines whether a session is at T1+ and thus non-terminable on system initiative."
+  },
+  "traces_to": [
+    "FR-B1",
+    "FR-B5",
+    "NFR-17a"
+  ],
+  "phase_one_fidelity": "full",
+  "sources": [
+    {
+      "doc": "HLD",
+      "ref": "§6.2"
+    },
+    {
+      "doc": "SAD",
+      "ref": "§6.2"
+    }
+  ]
+}

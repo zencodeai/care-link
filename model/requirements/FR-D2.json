@@ -1,0 +1,25 @@
+{
+  "id": "FR-D2",
+  "schema_version": "1.0.0",
+  "requirement_type": "functional",
+  "category": "carer_support",
+  "title": "Continuous accompaniment through the event",
+  "modality": "SHALL",
+  "priority": "P0",
+  "statement": "The system SHALL support continuous accompaniment (\"stay on the line\") through the event, tolerating silence and prompting periodically without pressure.",
+  "status": "active",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§6.4"
+  },
+  "acceptance_criteria": [
+    "Session persists through ≥ *[N]* minutes of user silence without termination or escalation-by-timeout."
+  ],
+  "open_parameters": [
+    "[N] minutes of tolerated silence — unset in FRS"
+  ],
+  "addresses": [
+    "P3"
+  ]
+}

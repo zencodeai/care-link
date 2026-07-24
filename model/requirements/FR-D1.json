@@ -1,0 +1,27 @@
+{
+  "id": "FR-D1",
+  "schema_version": "1.0.0",
+  "requirement_type": "functional",
+  "category": "carer_support",
+  "title": "Real-time de-escalation coaching",
+  "modality": "SHALL",
+  "priority": "P0",
+  "statement": "The system SHALL deliver real-time de-escalation coaching in short, concrete, actionable steps suited to a person under acute stress — covering tone, positioning, phrasing, what not to say, and reduction of environmental stimulation.",
+  "status": "active",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§6.4"
+  },
+  "acceptance_criteria": [
+    "Guidance units are ≤ *[N]* words, one action each.",
+    "Content clinician-authored and versioned.",
+    "Usability-tested under simulated stress."
+  ],
+  "open_parameters": [
+    "[N] max words per guidance unit — unset in FRS"
+  ],
+  "addresses": [
+    "P3"
+  ]
+}

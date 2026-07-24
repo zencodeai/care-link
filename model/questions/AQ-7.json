@@ -1,0 +1,30 @@
+{
+  "id": "AQ-7",
+  "schema_version": "1.0.0",
+  "status": "open",
+  "layer": "product",
+  "kind": "source_question",
+  "question": "SaMD classification determination (NFR-14)",
+  "owner": "Regulatory lead",
+  "needed_by": "Before build",
+  "needed_by_scale": "lifecycle",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§13.3",
+    "source_ref": "Q-7"
+  },
+  "opened": "2026-07-22",
+  "depends_on": [
+    "NFR-14"
+  ],
+  "relates_to": [
+    "AQ-29"
+  ],
+  "affects": [
+    "NFR-14"
+  ],
+  "blocks": [
+    "build"
+  ]
+}

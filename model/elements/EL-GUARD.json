@@ -1,0 +1,38 @@
+{
+  "id": "EL-GUARD",
+  "schema_version": "1.0.0",
+  "name": "Emergency-action guard",
+  "kind": "guard",
+  "zone": "Z3",
+  "plane": "safety_core",
+  "trust_posture": "trusted_authority",
+  "enforcement_class": "deterministic_service",
+  "description": "For any request whose target resolves to an emergency service, returns DENY unconditionally when actor.type != human_worker; there is no configuration value, feature flag, or policy-bundle field that changes this in Phase One. Human-worker emergency contact requires a recorded authorization.",
+  "responsibilities": [
+    "Unconditional DENY of machine-initiated emergency contact",
+    "Require recorded human authorization for human-worker emergency contact",
+    "Emit a security-severity audit event on emergency-target requests"
+  ],
+  "enforces": [
+    "INV-1"
+  ],
+  "role_in_enforcement": {
+    "INV-1": "The decision function with no PERMIT branch reachable by a machine actor."
+  },
+  "traces_to": [
+    "FR-F4",
+    "R-11",
+    "PH-5"
+  ],
+  "phase_one_fidelity": "full",
+  "sources": [
+    {
+      "doc": "HLD",
+      "ref": "§7.5, §4.2 item 3"
+    },
+    {
+      "doc": "SAD",
+      "ref": "§5.4"
+    }
+  ]
+}

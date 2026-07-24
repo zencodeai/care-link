@@ -1,0 +1,20 @@
+{
+  "id": "FR-F6",
+  "schema_version": "1.0.0",
+  "requirement_type": "functional",
+  "category": "human_oversight_escalation",
+  "title": "Safe degradation to static pre-approved crisis contacts",
+  "modality": "SHALL",
+  "priority": "P0",
+  "statement": "The system SHALL degrade safely: on model failure, tool failure, or connectivity loss it SHALL present static, pre-approved crisis contacts rather than nothing.",
+  "status": "active",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§6.6"
+  },
+  "acceptance_criteria": [
+    "Fallback content is served from an independent path that does not depend on the model or the service directory.",
+    "Verified by chaos testing."
+  ]
+}

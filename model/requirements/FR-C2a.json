@@ -1,0 +1,24 @@
+{
+  "id": "FR-C2a",
+  "schema_version": "1.0.0",
+  "requirement_type": "functional",
+  "category": "response_orchestration",
+  "title": "Directory field provenance and freshness classes",
+  "modality": "SHALL",
+  "priority": "P0",
+  "statement": "Each service-directory field SHALL identify its authoritative source, verification owner, verification method, last-verified time, freshness class, and correction pathway. Structural, operational, near-real-time, and event-specific data SHALL have separate freshness rules.",
+  "status": "active",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§6.3"
+  },
+  "acceptance_criteria": [
+    "Records lacking required provenance or exceeding the applicable freshness threshold are not represented as current.",
+    "Critical inaccuracies can be suspended within *[target]* minutes of confirmation."
+  ],
+  "open_parameters": [
+    "[target] minutes to suspend a confirmed critical inaccuracy — unset in FRS",
+    "Q-13"
+  ]
+}

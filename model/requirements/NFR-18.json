@@ -1,0 +1,18 @@
+{
+  "id": "NFR-18",
+  "schema_version": "1.0.0",
+  "requirement_type": "non_functional",
+  "category": "maintainability_configurability",
+  "title": "Per-jurisdiction configurability without code deploy",
+  "modality": "SHALL",
+  "priority": "P1",
+  "statement": "Jurisdictional rules, service directories, consent language, and legal content SHALL be configurable per province/territory without code deployment.",
+  "status": "active",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§7.5"
+  },
+  "acceptance_criteria": [],
+  "derivation_note": "No priority in FRS §7; P1 inferred (jurisdiction-as-configuration enabler; GA-required, not release-blocking safety). Confirm with Architect and Product."
+}

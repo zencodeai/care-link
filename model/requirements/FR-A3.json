@@ -1,0 +1,20 @@
+{
+  "id": "FR-A3",
+  "schema_version": "1.0.0",
+  "requirement_type": "functional",
+  "category": "access_intake",
+  "title": "Jurisdiction determination before recommendation",
+  "modality": "SHALL",
+  "priority": "P0",
+  "statement": "The system SHALL determine the applicable jurisdiction (province/territory, municipality, and Indigenous community where applicable) from user-provided or explicitly consented location data.",
+  "status": "active",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§6.1"
+  },
+  "acceptance_criteria": [
+    "Jurisdiction is established before any pathway recommendation is issued.",
+    "If it cannot be established, the system says so and asks."
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "FR-I2",
+  "schema_version": "1.0.0",
+  "requirement_type": "functional",
+  "category": "youth_safeguarding",
+  "title": "Discreet private-help path when a guardian may be the danger",
+  "modality": "SHALL",
+  "priority": "P0",
+  "statement": "The system SHALL support the possibility that a parent, guardian, carer, household member, or professional contacting the system may be the source of danger or coercion. It SHALL provide a discreet path for the young person to request private human help where the channel permits.",
+  "status": "active",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§6.9"
+  },
+  "acceptance_criteria": [
+    "Abuse, coercive-control, and unsafe-guardian scenarios do not automatically disclose the young person's content to the contacting adult."
+  ]
+}

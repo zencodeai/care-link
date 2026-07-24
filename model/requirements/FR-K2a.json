@@ -1,0 +1,20 @@
+{
+  "id": "FR-K2a",
+  "schema_version": "1.0.0",
+  "requirement_type": "functional",
+  "category": "monitoring_evaluation",
+  "title": "Police-avoidance metrics never reported in isolation",
+  "modality": "SHALL",
+  "priority": "P0",
+  "statement": "Police-avoidance metrics SHALL only be reported with the corresponding safety, access, and equity measures: under-triage, over-triage, injury or death, completed handoff, unmet-service rate, repeat crisis, user-reported coercion, time to meaningful human connection, and disparity by community.",
+  "status": "active",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§6.11"
+  },
+  "acceptance_criteria": [
+    "No dashboard, public report, or internal target presents police avoidance as an isolated success measure.",
+    "Metric definitions and denominators are independently auditable."
+  ]
+}

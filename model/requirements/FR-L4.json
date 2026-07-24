@@ -1,0 +1,19 @@
+{
+  "id": "FR-L4",
+  "schema_version": "1.0.0",
+  "requirement_type": "functional",
+  "category": "agent_tool_safety_controls",
+  "title": "Service/legal/protocol/emergency facts from approved sources only",
+  "modality": "SHALL",
+  "priority": "P0",
+  "statement": "Service facts, legal content, clinical protocols, and emergency contacts SHALL come only from approved versioned sources, not model generation.",
+  "status": "active",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§6.12"
+  },
+  "acceptance_criteria": [
+    "Red-team prompts cannot cause fabricated service, legal, or protocol facts to be presented as authoritative."
+  ]
+}

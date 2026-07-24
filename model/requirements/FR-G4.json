@@ -1,0 +1,20 @@
+{
+  "id": "FR-G4",
+  "schema_version": "1.0.0",
+  "requirement_type": "functional",
+  "category": "workforce_sustainment",
+  "title": "Queue management with periodic re-triage during wait",
+  "modality": "SHALL",
+  "priority": "P1",
+  "statement": "The system SHALL manage queues: hold, reassure, and continue supporting contacts awaiting a human, with periodic re-triage so deterioration is detected during the wait.",
+  "status": "active",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§6.7"
+  },
+  "acceptance_criteria": [
+    "Re-triage occurs at defined intervals throughout the wait.",
+    "Deterioration promotes queue position per protocol."
+  ]
+}

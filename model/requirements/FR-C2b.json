@@ -1,0 +1,19 @@
+{
+  "id": "FR-C2b",
+  "schema_version": "1.0.0",
+  "requirement_type": "functional",
+  "category": "response_orchestration",
+  "title": "Directory operating states without invented availability",
+  "modality": "SHALL",
+  "priority": "P0",
+  "statement": "The system SHALL support normal operations, temporary closure, regional outage, holiday-hours, severe-weather, API failure, and conflicting-source states without inventing service availability.",
+  "status": "active",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§6.3"
+  },
+  "acceptance_criteria": [
+    "Test cases for every directory state produce accurate user-visible qualification and an approved fallback."
+  ]
+}

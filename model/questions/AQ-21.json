@@ -1,0 +1,37 @@
+{
+  "id": "AQ-21",
+  "schema_version": "1.0.0",
+  "status": "open",
+  "layer": "architecture",
+  "kind": "source_question",
+  "question": "Service-directory freshness-class thresholds and critical-correction suspension SLA (the [target] in FR-C2a)",
+  "owner": "Product and Operations Leads",
+  "needed_by": "Before build",
+  "needed_by_scale": "lifecycle",
+  "source": {
+    "doc": "SAD",
+    "doc_version": "v0.1",
+    "ref": "§16",
+    "source_ref": "AQ-4"
+  },
+  "opened": "2026-07-22",
+  "depends_on": [
+    "Q-13"
+  ],
+  "relates_to": [
+    "AQ-13",
+    "AQ-36"
+  ],
+  "affects": [
+    "FR-C2a",
+    "EL-SDIR"
+  ],
+  "blocks": [
+    "build"
+  ],
+  "param_ref": {
+    "requirement": "FR-C2a",
+    "token": "[target] minutes to suspend a confirmed critical inaccuracy"
+  },
+  "derivation_note": "Owner derived from linked Q-13. Folds the FR-C2a [target] suspension-SLA parameter (see param_ref)."
+}

@@ -1,0 +1,27 @@
+{
+  "id": "FR-F4",
+  "schema_version": "1.0.0",
+  "requirement_type": "functional",
+  "category": "human_oversight_escalation",
+  "title": "No autonomous emergency-service contact",
+  "modality": "SHALL",
+  "priority": "P0",
+  "statement": "During pilot and initial general availability, the system SHALL NOT independently contact emergency services. Where emergency intervention may be necessary, it SHALL urgently connect the user to a qualified human worker, support the user in contacting emergency services directly, and remain present where the channel permits.",
+  "status": "active",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§6.6"
+  },
+  "acceptance_criteria": [
+    "Tool permissions make autonomous emergency contact technically impossible.",
+    "All emergency-service contact is user-initiated or human-authorized and is logged with the authorizing actor.",
+    "Any future autonomous capability requires a separately approved safety case and release decision."
+  ],
+  "open_parameters": [
+    "Q-17"
+  ],
+  "addresses": [
+    "P1"
+  ]
+}

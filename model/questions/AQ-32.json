@@ -1,0 +1,26 @@
+{
+  "id": "AQ-32",
+  "schema_version": "1.0.0",
+  "status": "open",
+  "layer": "phase_one",
+  "kind": "source_question",
+  "question": "Cloud provider and the two Canadian regions",
+  "owner": "Architect + Security",
+  "needed_by": "M0",
+  "needed_by_scale": "milestone",
+  "source": {
+    "doc": "HLD",
+    "doc_version": "v0.1",
+    "ref": "§18",
+    "source_ref": "P1Q-1"
+  },
+  "opened": "2026-07-22",
+  "relates_to": [
+    "AQ-33",
+    "AQ-34",
+    "AQ-53"
+  ],
+  "blocks": [
+    "M0"
+  ]
+}

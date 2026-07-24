@@ -1,0 +1,26 @@
+{
+  "id": "EL-EDGE-CH",
+  "schema_version": "1.0.0",
+  "name": "Channel simulator adapter",
+  "kind": "adapter",
+  "zone": "Z1",
+  "plane": "edge",
+  "trust_posture": "semi_trusted",
+  "enforcement_class": "application_code",
+  "description": "Reproduces SMS/voice channel constraints (segmenting, DTMF, latency, message loss, mid-session interruption) without touching a carrier.",
+  "responsibilities": [
+    "Normalise SMS/voice into channel-agnostic events"
+  ],
+  "enforces": [],
+  "traces_to": [
+    "FR-A1",
+    "FR-A5"
+  ],
+  "phase_one_fidelity": "simulated",
+  "sources": [
+    {
+      "doc": "HLD",
+      "ref": "§6.1"
+    }
+  ]
+}

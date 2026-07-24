@@ -1,0 +1,29 @@
+{
+  "id": "AQ-22",
+  "schema_version": "1.0.0",
+  "status": "open",
+  "layer": "architecture",
+  "kind": "source_question",
+  "question": "Static crisis-path content ownership, per-jurisdiction dataset, and independent deploy pipeline",
+  "owner": "Fallback content owner",
+  "needed_by": "Before pilot",
+  "needed_by_scale": "lifecycle",
+  "source": {
+    "doc": "SAD",
+    "doc_version": "v0.1",
+    "ref": "§16",
+    "source_ref": "AQ-5"
+  },
+  "opened": "2026-07-22",
+  "depends_on": [
+    "FR-F6"
+  ],
+  "affects": [
+    "FR-F6",
+    "EL-STATIC"
+  ],
+  "blocks": [
+    "pilot"
+  ],
+  "derivation_note": "Owner set to the Fallback content owner named in HLD §2.4/§12.5 (SAD §16 has no owner column)."
+}

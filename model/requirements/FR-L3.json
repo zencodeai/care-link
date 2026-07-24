@@ -1,0 +1,19 @@
+{
+  "id": "FR-L3",
+  "schema_version": "1.0.0",
+  "requirement_type": "functional",
+  "category": "agent_tool_safety_controls",
+  "title": "Machine-verifiable consent record required, never inferred",
+  "modality": "SHALL",
+  "priority": "P0",
+  "statement": "Consent-gated actions SHALL require a machine-verifiable consent record matching the purpose, recipient, data fields, expiry, and session. The model SHALL NOT infer consent from conversational tone or silence.",
+  "status": "active",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§6.12"
+  },
+  "acceptance_criteria": [
+    "Referral, disclosure, session linking, and data-sharing tests fail closed when the consent record is absent, expired, or scope-mismatched."
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "id": "INV-12",
+  "schema_version": "1.0.0",
+  "title": "No stub artefact promotes above demo",
+  "statement_verbatim": "No artefact with `content_class: stub` promotes above `demo`",
+  "source": {
+    "doc": "HLD",
+    "ref": "§14.1"
+  },
+  "intent": "The single most important governance control: make the prototype structurally incapable of graduating into a real deployment by accident.",
+  "predicate": {
+    "quantifier": "for every promotion request P targeting an environment above demo",
+    "formal": "allow(P)  =>  FORALL artefact in P.manifest : artefact.content_class != 'stub'   (also: no external interface resolves outside the test-double network AND population == synthetic)",
+    "evaluation_point": "EL-GATE reading content_class from EL-VER",
+    "decision": "BLOCK promotion above demo",
+    "inputs": [
+      "artefact.content_class",
+      "promotion.target_env",
+      "interface.resolved_destination",
+      "session.population"
+    ]
+  },
+  "expressibility": {
+    "flagged": false,
+    "rationale": "A universal check over the promotion manifest that every artefact's content_class field is not 'stub', combined with two further decidable checks (interface destination in test-double network; population==synthetic). All operands are structured fields on signed registry artefacts; the gate evaluates them mechanically.",
+    "residual_control": "",
+    "class": "fully_expressible"
+  },
+  "participating_elements": [
+    "EL-GATE",
+    "EL-VER",
+    "EL-LEGAL"
+  ],
+  "traces_to": [
+    "PH-3",
+    "FR-L8"
+  ],
+  "verification": {
+    "method": [
+      "static_predicate_test",
+      "schema_inspection"
+    ],
+    "adversarial_classes": [],
+    "gate_blocking": true,
+    "open_parameters": []
+  }
+}

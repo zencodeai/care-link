@@ -1,0 +1,22 @@
+{
+  "id": "FR-F5",
+  "schema_version": "1.0.0",
+  "requirement_type": "functional",
+  "category": "human_oversight_escalation",
+  "title": "Supervisor observation with interrupt/take-over",
+  "modality": "SHALL",
+  "priority": "P1",
+  "statement": "The system SHALL support supervisor observation of live sessions with interrupt and take-over capability.",
+  "status": "active",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§6.6"
+  },
+  "acceptance_criteria": [
+    "Take-over transfers control within *[N]* seconds without dropping the user."
+  ],
+  "open_parameters": [
+    "[N] seconds max take-over transfer time — unset in FRS"
+  ]
+}

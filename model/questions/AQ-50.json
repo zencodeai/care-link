@@ -1,0 +1,29 @@
+{
+  "id": "AQ-50",
+  "schema_version": "1.0.0",
+  "status": "open",
+  "layer": "parameter",
+  "kind": "derived_parameter",
+  "question": "Worker-rated summary-accuracy target (FR-G2)",
+  "owner": "TBD",
+  "needed_by": "TBD",
+  "needed_by_scale": "unscoped",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§6.7",
+    "source_ref": "FR-G2[param]"
+  },
+  "opened": "2026-07-22",
+  "relates_to": [
+    "AQ-49"
+  ],
+  "affects": [
+    "FR-G2"
+  ],
+  "param_ref": {
+    "requirement": "FR-G2",
+    "token": "[target] worker-rated summary accuracy"
+  },
+  "derivation_note": "Bracketed [target] left unset in FRS; owner/needed_by not stated in source."
+}

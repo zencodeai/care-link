@@ -1,0 +1,33 @@
+{
+  "id": "AQ-30",
+  "schema_version": "1.0.0",
+  "status": "open",
+  "layer": "architecture",
+  "kind": "source_question",
+  "question": "Classified change-control matrix wired to the release-gating pipeline",
+  "owner": "Governance bodies",
+  "needed_by": "Before build",
+  "needed_by_scale": "lifecycle",
+  "source": {
+    "doc": "SAD",
+    "doc_version": "v0.1",
+    "ref": "§16",
+    "source_ref": "AQ-13"
+  },
+  "opened": "2026-07-22",
+  "depends_on": [
+    "Q-16",
+    "FR-L8"
+  ],
+  "relates_to": [
+    "AQ-16"
+  ],
+  "affects": [
+    "FR-L8",
+    "EL-GATE"
+  ],
+  "blocks": [
+    "build"
+  ],
+  "derivation_note": "Owner derived from linked Q-16."
+}

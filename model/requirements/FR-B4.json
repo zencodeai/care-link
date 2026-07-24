@@ -1,0 +1,20 @@
+{
+  "id": "FR-B4",
+  "schema_version": "1.0.0",
+  "requirement_type": "functional",
+  "category": "assessment_triage",
+  "title": "Controlled rationale with user correction/disagreement rights",
+  "modality": "SHALL",
+  "priority": "P0",
+  "statement": "The system SHALL present a concise, controlled rationale derived from the structured assessment record: its provisional conclusion, the reported factors that materially affected it, missing information, uncertainty, and the recommended next action. The user SHALL be able to correct facts, record disagreement, decline a proposed service, or select another available pathway. User disagreement SHALL NOT suppress mandatory human escalation, continuing support, or reassessment.",
+  "status": "active",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§6.2"
+  },
+  "acceptance_criteria": [
+    "Every assignment surfaces the controlled rationale without unsupported inference or hidden model reasoning.",
+    "Separate actions exist for correcting information, disagreeing with the assessment, declining the recommendation, and selecting an alternative; each is logged."
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "FR-E3",
+  "schema_version": "1.0.0",
+  "requirement_type": "functional",
+  "category": "cultural_safety_bias",
+  "title": "Explicit police-involvement-risk statement per pathway",
+  "modality": "SHALL",
+  "priority": "P0",
+  "statement": "The system SHALL explicitly state the police-involvement risk associated with each pathway it presents.",
+  "status": "active",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§6.5"
+  },
+  "acceptance_criteria": [
+    "Every presented option carries a plain-language statement of whether, and under what conditions, police may attend."
+  ],
+  "addresses": [
+    "P1"
+  ]
+}

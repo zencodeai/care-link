@@ -1,0 +1,23 @@
+{
+  "id": "FR-F1",
+  "schema_version": "1.0.0",
+  "requirement_type": "functional",
+  "category": "human_oversight_escalation",
+  "title": "Ungated \"get me a human\" command",
+  "modality": "SHALL",
+  "priority": "P0",
+  "statement": "The system SHALL provide an ungated \"get me a human\" command at every point, in every channel.",
+  "status": "active",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§6.6"
+  },
+  "acceptance_criteria": [
+    "Command recognized in all supported languages and channels.",
+    "No gating, no confirmation friction, no re-triage precondition."
+  ],
+  "addresses": [
+    "P3"
+  ]
+}

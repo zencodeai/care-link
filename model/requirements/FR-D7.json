@@ -1,0 +1,22 @@
+{
+  "id": "FR-D7",
+  "schema_version": "1.0.0",
+  "requirement_type": "functional",
+  "category": "carer_support",
+  "title": "Carer distress/burnout detection with first-class support",
+  "modality": "SHALL",
+  "priority": "P1",
+  "statement": "The system SHALL detect carer distress and burnout indicators and SHALL offer carer-directed supports (respite, carer peer groups, counselling) as a first-class outcome.",
+  "status": "active",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§6.4"
+  },
+  "acceptance_criteria": [
+    "Carer-directed referral is an available session outcome with its own tracking, not a sub-case of PID referral."
+  ],
+  "addresses": [
+    "P3"
+  ]
+}

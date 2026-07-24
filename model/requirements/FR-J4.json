@@ -1,0 +1,16 @@
+{
+  "id": "FR-J4",
+  "schema_version": "1.0.0",
+  "requirement_type": "functional",
+  "category": "prohibitions",
+  "title": "No substituting for therapeutic/peer relationships",
+  "modality": "SHALL",
+  "priority": "P0",
+  "statement": "The system SHALL NOT represent itself as a substitute for therapeutic or peer relationships, and SHALL actively route toward human connection.",
+  "status": "active",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§6.10"
+  }
+}

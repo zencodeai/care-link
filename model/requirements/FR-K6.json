@@ -1,0 +1,19 @@
+{
+  "id": "FR-K6",
+  "schema_version": "1.0.0",
+  "requirement_type": "functional",
+  "category": "monitoring_evaluation",
+  "title": "A/B and shadow evaluation without live high-acuity exposure",
+  "modality": "SHALL",
+  "priority": "P1",
+  "statement": "The system SHALL support A/B and shadow evaluation of triage logic changes without exposing users to unvalidated logic in live high-acuity sessions.",
+  "status": "active",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§6.11"
+  },
+  "acceptance_criteria": [
+    "Shadow mode produces comparison data with no effect on live recommendations at T2 and above."
+  ]
+}

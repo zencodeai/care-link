@@ -1,0 +1,19 @@
+{
+  "id": "FR-K1",
+  "schema_version": "1.0.0",
+  "requirement_type": "functional",
+  "category": "monitoring_evaluation",
+  "title": "Full session logging supporting independent audit",
+  "modality": "SHALL",
+  "priority": "P0",
+  "statement": "The system SHALL log every session with tier assigned, pathway recommended, pathway actually taken, and outcome, in a form supporting independent audit.",
+  "status": "active",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§6.11"
+  },
+  "acceptance_criteria": [
+    "Audit dataset schema approved by the Clinical Safety Committee; independent auditor able to reproduce reported metrics."
+  ]
+}

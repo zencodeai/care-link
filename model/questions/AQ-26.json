@@ -1,0 +1,34 @@
+{
+  "id": "AQ-26",
+  "schema_version": "1.0.0",
+  "status": "open",
+  "layer": "architecture",
+  "kind": "source_question",
+  "question": "De-escalation brief format and confirmed-receipt handling per police service",
+  "owner": "Partnerships lead",
+  "needed_by": "Before pilot",
+  "needed_by_scale": "lifecycle",
+  "source": {
+    "doc": "SAD",
+    "doc_version": "v0.1",
+    "ref": "§16",
+    "source_ref": "AQ-9"
+  },
+  "opened": "2026-07-22",
+  "depends_on": [
+    "Q-9",
+    "FR-C6"
+  ],
+  "relates_to": [
+    "AQ-9"
+  ],
+  "affects": [
+    "FR-C6",
+    "EL-REFER"
+  ],
+  "blocks": [
+    "pilot"
+  ],
+  "phase_scope": "phase_two_plus",
+  "derivation_note": "Owner derived from linked Q-9. HLD §19.2: Phase Two+; Phase One yields only a candidate against the test double."
+}

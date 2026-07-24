@@ -1,0 +1,35 @@
+{
+  "id": "AQ-48",
+  "schema_version": "1.0.0",
+  "status": "open",
+  "layer": "parameter",
+  "kind": "derived_parameter",
+  "question": "Complexity/duration escalation-limit values (FR-F2)",
+  "owner": "TBD",
+  "needed_by": "TBD",
+  "needed_by_scale": "unscoped",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§6.6",
+    "source_ref": "FR-F2[param]"
+  },
+  "opened": "2026-07-22",
+  "depends_on": [
+    "Q-5"
+  ],
+  "relates_to": [
+    "AQ-3",
+    "AQ-5",
+    "AQ-18",
+    "AQ-19"
+  ],
+  "affects": [
+    "FR-F2"
+  ],
+  "param_ref": {
+    "requirement": "FR-F2",
+    "token": "complexity/duration escalation-limit values"
+  },
+  "derivation_note": "FR-F2 defines complexity/duration escalation limits but leaves the values unset; relates to the confidence-threshold question Q-5."
+}

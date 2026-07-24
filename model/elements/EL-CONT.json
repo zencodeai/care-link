@@ -1,0 +1,38 @@
+{
+  "id": "EL-CONT",
+  "schema_version": "1.0.0",
+  "name": "Continuation-token & assurance-level service",
+  "kind": "service",
+  "zone": "Z4",
+  "plane": "data",
+  "trust_posture": "highest_integrity",
+  "enforcement_class": "deterministic_service",
+  "description": "Issues explicit, expiring continuation tokens and computes assurance levels AL0-AL3. No metadata (caller ID, device fingerprint, IP, behavioural signal) may raise assurance; linking anonymous to identified records requires an explicit AL3 act.",
+  "responsibilities": [
+    "Explicit expiring continuation tokens",
+    "Assurance computation that excludes all metadata",
+    "Require AL3 act for anonymous->identified linking"
+  ],
+  "enforces": [
+    "INV-7"
+  ],
+  "role_in_enforcement": {
+    "INV-7": "The component that both forbids metadata-raised assurance and gates linking behind an explicit AL3 act."
+  },
+  "traces_to": [
+    "FR-A1",
+    "FR-A8",
+    "FR-L7"
+  ],
+  "phase_one_fidelity": "full",
+  "sources": [
+    {
+      "doc": "HLD",
+      "ref": "§8.4"
+    },
+    {
+      "doc": "SAD",
+      "ref": "§10.2"
+    }
+  ]
+}

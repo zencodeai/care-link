@@ -1,0 +1,38 @@
+{
+  "id": "EL-REFER",
+  "schema_version": "1.0.0",
+  "name": "Referral & brief transmission service",
+  "kind": "service",
+  "zone": "Z4",
+  "plane": "human",
+  "trust_posture": "trusted_data",
+  "enforcement_class": "deterministic_service",
+  "description": "Consent-gated. Logs generation, transmission attempt, channel, and confirmed receipt as four distinct events; never conflates them. Each optional brief field is individually consent-gated.",
+  "responsibilities": [
+    "Transmit only consent-gated referrals",
+    "Log four distinct transmission events"
+  ],
+  "enforces": [
+    "INV-2",
+    "INV-6"
+  ],
+  "role_in_enforcement": {
+    "INV-2": "A consent-gated action whose execution the broker/consent-PDP block absent a matching record.",
+    "INV-6": "Each transmission sub-step emits its own conformant audit event."
+  },
+  "traces_to": [
+    "FR-C4",
+    "FR-C6"
+  ],
+  "phase_one_fidelity": "full",
+  "sources": [
+    {
+      "doc": "HLD",
+      "ref": "§6.5"
+    },
+    {
+      "doc": "SAD",
+      "ref": "§6.5"
+    }
+  ]
+}

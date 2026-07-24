@@ -1,0 +1,41 @@
+{
+  "id": "EL-AUDIT",
+  "schema_version": "1.0.0",
+  "name": "Immutable audit log",
+  "kind": "datastore",
+  "zone": "Z6",
+  "plane": "observability",
+  "trust_posture": "highest_integrity",
+  "enforcement_class": "network_iam",
+  "description": "Append-only, hash-chained (prev_hash + signed Merkle checkpoint published to a separate account), written through a dedicated writer identity no human role can assume. WORM storage, object-lock >=7 years. Read access separated to auditor/security only.",
+  "responsibilities": [
+    "Append-only hash-chained event store",
+    "Dedicated unassumable writer identity",
+    "Separate read scope"
+  ],
+  "enforces": [
+    "INV-6"
+  ],
+  "role_in_enforcement": {
+    "INV-6": "The store that must receive exactly one conformant hash-chained event per consequential action before its result returns."
+  },
+  "traces_to": [
+    "FR-K1",
+    "NFR-17",
+    "NFR-17a"
+  ],
+  "phase_one_fidelity": "full",
+  "interfaces": [
+    "audit_event"
+  ],
+  "sources": [
+    {
+      "doc": "HLD",
+      "ref": "§9.2, §13.3, §4.2 item 5"
+    },
+    {
+      "doc": "SAD",
+      "ref": "§12"
+    }
+  ]
+}

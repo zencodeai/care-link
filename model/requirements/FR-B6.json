@@ -1,0 +1,20 @@
+{
+  "id": "FR-B6",
+  "schema_version": "1.0.0",
+  "requirement_type": "functional",
+  "category": "assessment_triage",
+  "title": "No tier/score presented as clinical determination",
+  "modality": "SHALL",
+  "priority": "P0",
+  "statement": "The system SHALL NOT present any tier, score, or assessment as a clinical determination. All output SHALL be labelled as decision support.",
+  "status": "active",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§6.2"
+  },
+  "acceptance_criteria": [
+    "No user-visible or referral-visible artefact uses diagnostic or determinative language.",
+    "Reviewed by Clinical Safety Lead."
+  ]
+}

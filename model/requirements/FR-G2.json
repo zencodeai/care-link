@@ -1,0 +1,23 @@
+{
+  "id": "FR-G2",
+  "schema_version": "1.0.0",
+  "requirement_type": "functional",
+  "category": "workforce_sustainment",
+  "title": "Auto-generated session summaries and referral docs",
+  "modality": "SHALL",
+  "priority": "P1",
+  "statement": "The system SHALL auto-generate session summaries and referral documentation for the receiving human worker.",
+  "status": "active",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§6.7"
+  },
+  "acceptance_criteria": [
+    "Worker-rated accuracy ≥ *[target]*.",
+    "Worker edits summary rather than authoring it."
+  ],
+  "open_parameters": [
+    "[target] worker-rated summary accuracy — unset in FRS"
+  ]
+}

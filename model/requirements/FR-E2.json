@@ -1,0 +1,22 @@
+{
+  "id": "FR-E2",
+  "schema_version": "1.0.0",
+  "requirement_type": "functional",
+  "category": "cultural_safety_bias",
+  "title": "Indigenous-led service prioritization with distinct governance",
+  "modality": "SHALL",
+  "priority": "P0",
+  "statement": "Where a user identifies an Indigenous service preference, or agrees to culturally matched options, the system SHALL prioritize locally appropriate Indigenous-led services where available. The user SHALL remain able to select another service without reduced access or additional friction. Governance SHALL distinguish First Nations, Inuit, Métis, urban Indigenous, and Nation- or community-specific requirements.",
+  "status": "active",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§6.5"
+  },
+  "acceptance_criteria": [
+    "Verified per deployment region with the applicable Indigenous governance partners; tests confirm that declining matched routing does not alter tier, access, or queue priority."
+  ],
+  "addresses": [
+    "P4"
+  ]
+}

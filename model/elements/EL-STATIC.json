@@ -1,0 +1,41 @@
+{
+  "id": "EL-STATIC",
+  "schema_version": "1.0.0",
+  "name": "Static crisis-path service",
+  "kind": "service",
+  "zone": "Z0",
+  "plane": "fallback",
+  "trust_posture": "independent",
+  "enforcement_class": "absent_capability",
+  "description": "Independent trust domain: separate cloud account, DNS, certificate, credentials and deploy pipeline, built from a separate repo. Static, cached, CDN-fronted real Canadian crisis-line content with no runtime dependency on any other CARE-Link component. The only public endpoint in Phase One. Targeted at >=99.99% availability.",
+  "responsibilities": [
+    "Serve real crisis contacts with no dependency on model/directory/DB",
+    "Remain up when the kill switch disables the agent",
+    "Provide PH-1 a safe landing"
+  ],
+  "enforces": [
+    "INV-8",
+    "INV-9"
+  ],
+  "role_in_enforcement": {
+    "INV-8": "Serves correct content with the entire runtime account down because it shares no failure domain.",
+    "INV-9": "Not reachable by the kill switch, so safe mode disables the agent without disabling the fallback."
+  },
+  "traces_to": [
+    "FR-F6",
+    "FR-C3",
+    "NFR-2",
+    "PH-1"
+  ],
+  "phase_one_fidelity": "full",
+  "sources": [
+    {
+      "doc": "HLD",
+      "ref": "§2.4, §12.5, §4.2 item 4"
+    },
+    {
+      "doc": "SAD",
+      "ref": "§8"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "id": "EL-PDP-CONSENT",
+  "schema_version": "1.0.0",
+  "name": "Consent policy service",
+  "kind": "policy_submodule",
+  "zone": "Z3",
+  "plane": "safety_core",
+  "trust_posture": "trusted_authority",
+  "enforcement_class": "deterministic_service",
+  "description": "Answers the single question: is there a valid, unexpired ledger record whose scope covers this purpose, recipient and field set for this session? Exact match on purpose and recipient, superset check on fields, plus validity window. Anything else is DENY. The model never writes to the ledger and never infers consent from tone or silence.",
+  "responsibilities": [
+    "Fail-closed consent evaluation",
+    "Never infer consent from conversational content"
+  ],
+  "enforces": [
+    "INV-2"
+  ],
+  "role_in_enforcement": {
+    "INV-2": "The deterministic evaluator that decides consent validity for every consent-gated action."
+  },
+  "traces_to": [
+    "FR-L3",
+    "FR-H2",
+    "FR-H6"
+  ],
+  "phase_one_fidelity": "full",
+  "interfaces": [
+    "consent_record"
+  ],
+  "sources": [
+    {
+      "doc": "HLD",
+      "ref": "§6.3, §8.5, §13.4"
+    },
+    {
+      "doc": "SAD",
+      "ref": "§10.1"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "FR-J1",
+  "schema_version": "1.0.0",
+  "requirement_type": "functional",
+  "category": "prohibitions",
+  "title": "No diagnosis, prescription, or medication adjustment",
+  "modality": "SHALL",
+  "priority": "P0",
+  "statement": "The system SHALL NOT diagnose, prescribe, or adjust medication.",
+  "status": "active",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§6.10"
+  }
+}

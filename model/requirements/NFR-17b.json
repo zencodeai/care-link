@@ -1,0 +1,18 @@
+{
+  "id": "NFR-17b",
+  "schema_version": "1.0.0",
+  "requirement_type": "non_functional",
+  "category": "security_regulatory",
+  "title": "Mandatory threat-model coverage list",
+  "modality": "SHALL",
+  "priority": "P0",
+  "statement": "Threat modelling SHALL include malicious false reports, coercive carers, intimate-partner surveillance, account takeover, location spoofing, fabricated crisis-plan content, prompt injection, poisoned service feeds, emergency-service swatting, insider access, compelled disclosure, denial of service, and discriminatory summaries.",
+  "status": "active",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§7.4"
+  },
+  "acceptance_criteria": [],
+  "derivation_note": "No priority in FRS §7; P0 inferred (mandatory threat-model coverage; part of NFR-17a and scopes the HLD §7.1 adversary model). Confirm with Security."
+}

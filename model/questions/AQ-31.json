@@ -1,0 +1,34 @@
+{
+  "id": "AQ-31",
+  "schema_version": "1.0.0",
+  "status": "open",
+  "layer": "architecture",
+  "kind": "source_question",
+  "question": "Whether/how a future autonomous emergency-contact capability could ever be architected under independent approval",
+  "owner": "Sponsor, Clinical Safety, Equity Council and Legal",
+  "needed_by": "Post-pilot only",
+  "needed_by_scale": "lifecycle",
+  "source": {
+    "doc": "SAD",
+    "doc_version": "v0.1",
+    "ref": "§16",
+    "source_ref": "AQ-14"
+  },
+  "opened": "2026-07-22",
+  "depends_on": [
+    "Q-17",
+    "§13.1"
+  ],
+  "relates_to": [
+    "AQ-17"
+  ],
+  "affects": [
+    "FR-F4",
+    "INV-1"
+  ],
+  "blocks": [
+    "post-pilot"
+  ],
+  "phase_scope": "indefinite",
+  "derivation_note": "Owner derived from linked Q-17. HLD §19.2: remains Phase Two or later; bounded by the CLAUDE.md §0 safety floor (no machine-initiated emergency contact)."
+}

@@ -1,0 +1,24 @@
+{
+  "id": "FR-E4",
+  "schema_version": "1.0.0",
+  "requirement_type": "functional",
+  "category": "cultural_safety_bias",
+  "title": "Recorded anti-police preference honoured where possible",
+  "modality": "SHALL",
+  "priority": "P0",
+  "statement": "The system SHALL support a recorded preference against police involvement. It SHALL prioritize pathways documented as responding independently of police and transmit the preference in consented referrals. It SHALL clearly distinguish a user preference from a guarantee where police attendance remains under third-party control.",
+  "status": "active",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§6.5"
+  },
+  "acceptance_criteria": [
+    "The system does not itself recommend police below T4 unless a human-approved protocol requires it.",
+    "Every pathway states whether the receiving service may independently request police.",
+    "Any departure from the preference is logged, justified, and reviewed."
+  ],
+  "addresses": [
+    "P1"
+  ]
+}

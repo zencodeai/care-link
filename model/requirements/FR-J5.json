@@ -1,0 +1,16 @@
+{
+  "id": "FR-J5",
+  "schema_version": "1.0.0",
+  "requirement_type": "functional",
+  "category": "prohibitions",
+  "title": "No engagement-maximizing / dependency-forming patterns",
+  "modality": "SHALL",
+  "priority": "P0",
+  "statement": "The system SHALL NOT employ engagement-maximizing patterns, including streaks, dependency-forming rapport, retention nudges, or artificial scarcity.",
+  "status": "active",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§6.10"
+  }
+}

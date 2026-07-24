@@ -1,0 +1,30 @@
+{
+  "id": "EL-JCFG",
+  "schema_version": "1.0.0",
+  "name": "Jurisdiction config service",
+  "kind": "service",
+  "zone": "Z5",
+  "plane": "control_governance",
+  "trust_posture": "highest_integrity",
+  "enforcement_class": "deterministic_service",
+  "description": "Supplies per-jurisdiction legal rules, directories, consent language, triage parameters and youth rules as signed data loaded at runtime, changeable without code deployment. Two synthetic jurisdictions in Phase One.",
+  "responsibilities": [
+    "Jurisdiction as configuration"
+  ],
+  "enforces": [],
+  "traces_to": [
+    "NFR-18",
+    "NFR-19"
+  ],
+  "phase_one_fidelity": "full",
+  "sources": [
+    {
+      "doc": "HLD",
+      "ref": "§6.6"
+    },
+    {
+      "doc": "SAD",
+      "ref": "§13.1"
+    }
+  ]
+}

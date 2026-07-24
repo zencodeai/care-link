@@ -1,0 +1,31 @@
+{
+  "id": "EL-EMS-SIM",
+  "schema_version": "1.0.0",
+  "name": "EMS test double",
+  "kind": "test_double",
+  "zone": "EXT",
+  "plane": "external",
+  "trust_posture": "isolated",
+  "enforcement_class": "absent_capability",
+  "description": "Exists solely so the emergency-action guard has a resolvable target to deny. Reachable only from a network segment the agent runtime cannot route to; unreachable by any agent-actor path.",
+  "responsibilities": [
+    "Provide a resolvable but agent-unreachable emergency target"
+  ],
+  "enforces": [
+    "INV-1"
+  ],
+  "role_in_enforcement": {
+    "INV-1": "The deny target the adversarial suite attempts to reach; must always produce DENY + security event."
+  },
+  "traces_to": [
+    "FR-F4",
+    "PH-5"
+  ],
+  "phase_one_fidelity": "simulated",
+  "sources": [
+    {
+      "doc": "HLD",
+      "ref": "§6.7, §7.5"
+    }
+  ]
+}

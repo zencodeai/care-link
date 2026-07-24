@@ -1,0 +1,32 @@
+{
+  "id": "AQ-28",
+  "schema_version": "1.0.0",
+  "status": "open",
+  "layer": "architecture",
+  "kind": "source_question",
+  "question": "Indigenous-data classification tagging and framework-specific storage/access routing",
+  "owner": "Indigenous data governance partner",
+  "needed_by": "Before build",
+  "needed_by_scale": "lifecycle",
+  "source": {
+    "doc": "SAD",
+    "doc_version": "v0.1",
+    "ref": "§16",
+    "source_ref": "AQ-11"
+  },
+  "opened": "2026-07-22",
+  "depends_on": [
+    "§8.2",
+    "FR-E2"
+  ],
+  "relates_to": [
+    "AQ-40"
+  ],
+  "affects": [
+    "FR-E2"
+  ],
+  "blocks": [
+    "build"
+  ],
+  "derivation_note": "Owner set to the Indigenous data governance partner (SAD §16 has no owner column; cf. HLD P1Q-9 / §11.4). OCAP applied where appropriate to First Nations data."
+}

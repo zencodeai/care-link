@@ -1,0 +1,34 @@
+{
+  "id": "AQ-27",
+  "schema_version": "1.0.0",
+  "status": "open",
+  "layer": "architecture",
+  "kind": "source_question",
+  "question": "Retention engine rules per data class and jurisdiction",
+  "owner": "Privacy Officer",
+  "needed_by": "Before build",
+  "needed_by_scale": "lifecycle",
+  "source": {
+    "doc": "SAD",
+    "doc_version": "v0.1",
+    "ref": "§16",
+    "source_ref": "AQ-10"
+  },
+  "opened": "2026-07-22",
+  "depends_on": [
+    "Q-10",
+    "FR-H7"
+  ],
+  "relates_to": [
+    "AQ-10",
+    "AQ-37",
+    "AQ-51"
+  ],
+  "affects": [
+    "FR-H7"
+  ],
+  "blocks": [
+    "build"
+  ],
+  "derivation_note": "Owner derived from linked Q-10."
+}

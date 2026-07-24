@@ -1,0 +1,29 @@
+{
+  "id": "AQ-49",
+  "schema_version": "1.0.0",
+  "status": "open",
+  "layer": "parameter",
+  "kind": "derived_parameter",
+  "question": "Maximum take-over transfer time (FR-F5)",
+  "owner": "TBD",
+  "needed_by": "TBD",
+  "needed_by_scale": "unscoped",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§6.6",
+    "source_ref": "FR-F5[param]"
+  },
+  "opened": "2026-07-22",
+  "relates_to": [
+    "AQ-50"
+  ],
+  "affects": [
+    "FR-F5"
+  ],
+  "param_ref": {
+    "requirement": "FR-F5",
+    "token": "[N] seconds max take-over transfer time"
+  },
+  "derivation_note": "Bracketed [N] seconds left unset in FRS; owner/needed_by not stated in source."
+}

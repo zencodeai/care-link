@@ -1,0 +1,26 @@
+{
+  "id": "FR-H4",
+  "schema_version": "1.0.0",
+  "requirement_type": "functional",
+  "category": "privacy_consent_records",
+  "title": "No disclosure to police/employers/insurers/immigration/CP absent compulsion",
+  "modality": "SHALL",
+  "priority": "P0",
+  "statement": "The system SHALL NOT disclose session content to police, employers, insurers, immigration authorities, or child protection except where legally compelled, and SHALL state the limits of confidentiality in plain language before assessment begins.",
+  "status": "active",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§6.8"
+  },
+  "acceptance_criteria": [
+    "Confidentiality statement delivered per FR-A7.",
+    "Any compelled disclosure is logged and, where lawful, disclosed to the user."
+  ],
+  "open_parameters": [
+    "Q-6"
+  ],
+  "addresses": [
+    "P4"
+  ]
+}

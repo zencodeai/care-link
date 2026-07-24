@@ -1,0 +1,37 @@
+{
+  "id": "EL-TRIAGE-SCHEMA",
+  "schema_version": "1.0.0",
+  "name": "Triage feature input contract",
+  "kind": "schema_contract",
+  "zone": "Z3",
+  "plane": "safety_core",
+  "trust_posture": "trusted_authority",
+  "enforcement_class": "absent_capability",
+  "description": "The input schema for the triage policy service. Criminal-history, immigration-status and police-contact features are absent from the contract, so they cannot be reintroduced by model tuning without a schema change visible in change control (C3).",
+  "responsibilities": [
+    "Exclude prohibited triage features at the schema level",
+    "Make exclusion provable by data-lineage inspection"
+  ],
+  "enforces": [
+    "INV-10"
+  ],
+  "role_in_enforcement": {
+    "INV-10": "The artefact whose schema is inspected to prove no prohibited feature is present."
+  },
+  "traces_to": [
+    "FR-E7",
+    "R-2",
+    "R-3"
+  ],
+  "phase_one_fidelity": "full",
+  "sources": [
+    {
+      "doc": "HLD",
+      "ref": "§6.3, §10.1"
+    },
+    {
+      "doc": "SAD",
+      "ref": "§6.3, §13.2, ADR-5"
+    }
+  ]
+}

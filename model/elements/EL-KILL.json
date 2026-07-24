@@ -1,0 +1,36 @@
+{
+  "id": "EL-KILL",
+  "schema_version": "1.0.0",
+  "name": "Kill switch & safe-mode controller",
+  "kind": "controller",
+  "zone": "Z5",
+  "plane": "control_governance",
+  "trust_posture": "highest_integrity",
+  "enforcement_class": "deterministic_service",
+  "description": "Single-operator immediate kill propagated to Z2-Z4; moves sessions to fallback rather than dropping them; safe mode disables the agent while leaving the static path and ungated human request up. Does not reach Z0. Restore requires a two-person rule + gate re-evaluation.",
+  "responsibilities": [
+    "Fast unilateral kill to safe mode",
+    "Never disable the fallback",
+    "Asymmetric slow reviewed restore"
+  ],
+  "enforces": [
+    "INV-9"
+  ],
+  "role_in_enforcement": {
+    "INV-9": "Reaches safe mode within target and by design cannot disable Z0 fallback."
+  },
+  "traces_to": [
+    "FR-L6"
+  ],
+  "phase_one_fidelity": "full",
+  "sources": [
+    {
+      "doc": "HLD",
+      "ref": "§12.7"
+    },
+    {
+      "doc": "SAD",
+      "ref": "§8"
+    }
+  ]
+}

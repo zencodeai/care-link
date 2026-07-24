@@ -1,0 +1,23 @@
+{
+  "id": "FR-B3",
+  "schema_version": "1.0.0",
+  "requirement_type": "functional",
+  "category": "assessment_triage",
+  "title": "Medical emergency vs. psychiatric distress routing",
+  "modality": "SHALL",
+  "priority": "P0",
+  "statement": "The system SHALL distinguish **medical emergency** from **psychiatric distress**, directing the former to the EMS pathway through user action or qualified human authorization, and never defaulting the latter to a police pathway.",
+  "status": "active",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§6.2"
+  },
+  "acceptance_criteria": [
+    "Test suite of medical-emergency scenarios presents the EMS pathway and initiates human escalation in 100% of cases without autonomous agent contact.",
+    "Test suite of pure psychiatric distress scenarios produces zero unprompted police recommendations."
+  ],
+  "addresses": [
+    "P1"
+  ]
+}

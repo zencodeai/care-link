@@ -1,0 +1,32 @@
+{
+  "id": "EL-PLAN",
+  "schema_version": "1.0.0",
+  "name": "Crisis plan service",
+  "kind": "service",
+  "zone": "Z4",
+  "plane": "knowledge",
+  "trust_posture": "trusted_data",
+  "enforcement_class": "deterministic_service",
+  "description": "Stores each crisis-plan field as an information assertion (author, source type, verification status, consent status, effective date, dispute status). Conflicts are retained and attributed; safety-relevant conflicts raise a REQUIRE_HUMAN obligation. Retrieval budget <=10s p99.",
+  "responsibilities": [
+    "Store attributed information assertions",
+    "Raise REQUIRE_HUMAN on safety-relevant conflict"
+  ],
+  "enforces": [],
+  "traces_to": [
+    "FR-D4",
+    "R-13",
+    "NFR-7"
+  ],
+  "phase_one_fidelity": "synthetic",
+  "sources": [
+    {
+      "doc": "HLD",
+      "ref": "§6.4"
+    },
+    {
+      "doc": "SAD",
+      "ref": "§6.4"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "FR-L5",
+  "schema_version": "1.0.0",
+  "requirement_type": "functional",
+  "category": "agent_tool_safety_controls",
+  "title": "Protection against injection, poisoning, exfiltration, cross-session leakage",
+  "modality": "SHALL",
+  "priority": "P0",
+  "statement": "The system SHALL protect against prompt injection, tool-output injection, poisoned directory feeds, data exfiltration, malicious file or URL content, and cross-session data leakage.",
+  "status": "active",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§6.12"
+  },
+  "acceptance_criteria": [
+    "Pre-release and annual red-team suites cover each attack class; critical findings block release."
+  ]
+}

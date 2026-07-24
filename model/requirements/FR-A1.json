@@ -1,0 +1,22 @@
+{
+  "id": "FR-A1",
+  "schema_version": "1.0.0",
+  "requirement_type": "functional",
+  "category": "access_intake",
+  "title": "Multi-channel access with mid-session continuity",
+  "modality": "SHALL",
+  "priority": "P1",
+  "statement": "The system SHALL accept contact via voice, SMS, web chat, and mobile application, and SHALL preserve session state when a user changes channel mid-session.",
+  "status": "active",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§6.1"
+  },
+  "acceptance_criteria": [
+    "A session begun on SMS and continued in-app retains assessment state, crisis plan context, and conversation history without the user repeating information."
+  ],
+  "addresses": [
+    "P2"
+  ]
+}

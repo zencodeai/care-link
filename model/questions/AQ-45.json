@@ -1,0 +1,29 @@
+{
+  "id": "AQ-45",
+  "schema_version": "1.0.0",
+  "status": "open",
+  "layer": "parameter",
+  "kind": "derived_parameter",
+  "question": "Maximum words per de-escalation guidance unit (FR-D1)",
+  "owner": "TBD",
+  "needed_by": "TBD",
+  "needed_by_scale": "unscoped",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§6.4",
+    "source_ref": "FR-D1[param]"
+  },
+  "opened": "2026-07-22",
+  "relates_to": [
+    "AQ-46"
+  ],
+  "affects": [
+    "FR-D1"
+  ],
+  "param_ref": {
+    "requirement": "FR-D1",
+    "token": "[N] max words per guidance unit"
+  },
+  "derivation_note": "Bracketed [N] left unset in FRS; owner/needed_by not stated in source."
+}

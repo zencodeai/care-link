@@ -1,0 +1,35 @@
+{
+  "id": "EL-CAPTOK",
+  "schema_version": "1.0.0",
+  "name": "Capability token issuer",
+  "kind": "infra_control",
+  "zone": "Z3",
+  "plane": "safety_core",
+  "trust_posture": "trusted_authority",
+  "enforcement_class": "deterministic_service",
+  "description": "Issues a per-session, short-lived capability token (tool allow-list, per-tool budget, expiry, jurisdiction binding, tier ceiling) derived from role/jurisdiction/tier/channel. Tokens are resolved by the broker from session identity and never travel to Z2, preventing theft via injection. No dynamic tool registration exists.",
+  "responsibilities": [
+    "Derive per-session tool allow-list",
+    "Keep tokens out of Z2"
+  ],
+  "enforces": [
+    "INV-1",
+    "INV-4"
+  ],
+  "role_in_enforcement": {
+    "INV-4": "Defines the allow-list the broker enforces; a tool absent from the token cannot execute.",
+    "INV-1": "No token ever grants an emergency-contact tool because no such tool exists in the signed manifest (absent capability)."
+  },
+  "traces_to": [
+    "FR-L2",
+    "FR-L5",
+    "FR-F4"
+  ],
+  "phase_one_fidelity": "full",
+  "sources": [
+    {
+      "doc": "HLD",
+      "ref": "§7.4"
+    }
+  ]
+}

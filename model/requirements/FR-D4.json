@@ -1,0 +1,24 @@
+{
+  "id": "FR-D4",
+  "schema_version": "1.0.0",
+  "requirement_type": "functional",
+  "category": "carer_support",
+  "title": "Consented per-PID crisis plan with attributed fields",
+  "modality": "SHALL",
+  "priority": "P1",
+  "statement": "The system SHALL maintain, with consent, a crisis plan per PID containing: early warning signs, previously effective strategies, preferred responders, medications and prescriber, advance wishes regarding hospitalization and police, emergency contacts, and substitute decision-maker. Every field SHALL retain author, date, consent status, verification status, and disputed status. It SHALL be retrievable in under 10 seconds during a crisis.",
+  "status": "active",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§6.4"
+  },
+  "acceptance_criteria": [
+    "Retrieval latency measured under load.",
+    "PID-authored preferences govern where legally and clinically applicable.",
+    "Conflicting factual reports remain attributed rather than silently resolved; safety-relevant conflicts trigger human review."
+  ],
+  "addresses": [
+    "P3"
+  ]
+}

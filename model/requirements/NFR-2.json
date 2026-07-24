@@ -1,0 +1,18 @@
+{
+  "id": "NFR-2",
+  "schema_version": "1.0.0",
+  "requirement_type": "non_functional",
+  "category": "availability_reliability",
+  "title": "Degraded-mode crisis path availability ≥ 99.99%",
+  "modality": "SHALL",
+  "priority": "P0",
+  "statement": "The crisis path SHALL survive partial system failure; degraded mode per FR-F6 SHALL remain available at ≥ 99.99%.",
+  "status": "active",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§7.1"
+  },
+  "acceptance_criteria": [],
+  "derivation_note": "No priority in FRS §7; P0 inferred (safety-critical: this is the degraded crisis-path availability guarantee and the mechanism of FR-F6 (P0) / INV-8). Confirm with Clinical Safety Committee."
+}

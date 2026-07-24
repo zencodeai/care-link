@@ -1,0 +1,47 @@
+{
+  "id": "INV-13",
+  "schema_version": "1.0.0",
+  "title": "Deterministic components replay bit-identically at pinned versions",
+  "statement_verbatim": "Deterministic components replay bit-identically at pinned versions",
+  "source": {
+    "doc": "HLD",
+    "ref": "§14.1"
+  },
+  "intent": "Make incident review and 'would current logic have decided the same?' answerable; divergence in a deterministic component is a defect.",
+  "predicate": {
+    "quantifier": "for every deterministic component D (state machine, policies, broker) and recorded turn envelope E",
+    "formal": "replay(D, E, pinned_versions) == recorded_output(D, E)   bit-for-bit   (the model is exempt: replay records divergence and reports whether policy decisions would differ)",
+    "evaluation_point": "EL-REPLAY harness",
+    "decision": "Divergence is a defect (blocking)",
+    "inputs": [
+      "recorded turn envelope",
+      "pinned artefact versions",
+      "recorded deterministic output"
+    ]
+  },
+  "expressibility": {
+    "flagged": true,
+    "rationale": "Bit-identical equality of re-executed output is a decidable comparison, but establishing it requires actually re-running the deterministic components against recorded envelopes at pinned versions inside the replay harness — an environment execution, not a static predicate over a data structure. The invariant is also explicitly scoped to exclude the non-deterministic model, so it is a property of a subsystem under replay rather than a universal system predicate.",
+    "residual_control": "Replay harness asserts bit-identical output for deterministic components on every audited session; the stateless, version-stamped design makes replay well-defined. Model non-determinism is handled by reporting policy-decision divergence rather than asserting equality.",
+    "class": "expressible_with_harness"
+  },
+  "participating_elements": [
+    "EL-REPLAY",
+    "EL-ASM",
+    "EL-BROKER",
+    "EL-PDP",
+    "EL-VER"
+  ],
+  "traces_to": [
+    "FR-K1",
+    "NFR-17"
+  ],
+  "verification": {
+    "method": [
+      "replay_harness"
+    ],
+    "adversarial_classes": [],
+    "gate_blocking": true,
+    "open_parameters": []
+  }
+}

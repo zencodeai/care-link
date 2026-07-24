@@ -1,0 +1,28 @@
+{
+  "id": "AQ-17",
+  "schema_version": "1.0.0",
+  "status": "open",
+  "layer": "product",
+  "kind": "source_question",
+  "question": "Whether any future autonomous emergency-contact capability will be considered; if so, under what independent approval process",
+  "owner": "Sponsor, Clinical Safety, Equity Council and Legal",
+  "needed_by": "Post-pilot only",
+  "needed_by_scale": "lifecycle",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§13.3",
+    "source_ref": "Q-17"
+  },
+  "opened": "2026-07-22",
+  "relates_to": [
+    "AQ-31"
+  ],
+  "affects": [
+    "FR-F4"
+  ],
+  "blocks": [
+    "post-pilot"
+  ],
+  "phase_scope": "indefinite"
+}

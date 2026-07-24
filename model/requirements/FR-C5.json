@@ -1,0 +1,23 @@
+{
+  "id": "FR-C5",
+  "schema_version": "1.0.0",
+  "requirement_type": "functional",
+  "category": "response_orchestration",
+  "title": "Warm transfer with confirmed handoff",
+  "modality": "SHALL",
+  "priority": "P0",
+  "statement": "The system SHALL perform a warm transfer to a human service rather than supplying a phone number, wherever the receiving service supports it; SHALL confirm the handoff succeeded; and SHALL remain in session if it fails.",
+  "status": "active",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§6.3"
+  },
+  "acceptance_criteria": [
+    "Handoff outcome is recorded for 100% of transfers.",
+    "Failed transfers return the user to an active supported session, not a dead end."
+  ],
+  "addresses": [
+    "P2"
+  ]
+}

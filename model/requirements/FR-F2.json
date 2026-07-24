@@ -1,0 +1,27 @@
+{
+  "id": "FR-F2",
+  "schema_version": "1.0.0",
+  "requirement_type": "functional",
+  "category": "human_oversight_escalation",
+  "title": "Automatic escalation on defined trigger conditions",
+  "modality": "SHALL",
+  "priority": "P0",
+  "statement": "The system SHALL automatically escalate to a human crisis worker when any of the following holds: tier ≥ T2; suicidal intent with plan is expressed; agent confidence is below threshold; the user is a minor; or defined complexity or duration limits are exceeded.",
+  "status": "active",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§6.6"
+  },
+  "acceptance_criteria": [
+    "100% of triggering conditions produce escalation in the test suite.",
+    "Escalation latency measured and reported."
+  ],
+  "open_parameters": [
+    "Q-5",
+    "complexity/duration escalation-limit values not specified in FRS"
+  ],
+  "addresses": [
+    "OBJ-6"
+  ]
+}

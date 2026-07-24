@@ -1,0 +1,31 @@
+{
+  "id": "AQ-53",
+  "schema_version": "1.0.0",
+  "status": "open",
+  "layer": "parameter",
+  "kind": "derived_parameter",
+  "question": "Peak concurrent sessions per region sustained without degradation (NFR-9)",
+  "owner": "TBD",
+  "needed_by": "TBD",
+  "needed_by_scale": "unscoped",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§7.2",
+    "source_ref": "NFR-9[param]"
+  },
+  "opened": "2026-07-22",
+  "relates_to": [
+    "AQ-32",
+    "AQ-33",
+    "AQ-34"
+  ],
+  "affects": [
+    "NFR-9"
+  ],
+  "param_ref": {
+    "requirement": "NFR-9",
+    "token": "[N] peak concurrent sessions per region"
+  },
+  "derivation_note": "Bracketed [N] left unset in FRS; owner/needed_by not stated in source."
+}

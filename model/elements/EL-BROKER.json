@@ -1,0 +1,59 @@
+{
+  "id": "EL-BROKER",
+  "schema_version": "1.0.0",
+  "name": "Tool broker / policy enforcement point (PEP)",
+  "kind": "broker",
+  "zone": "Z3",
+  "plane": "safety_core",
+  "trust_posture": "trusted_authority",
+  "enforcement_class": "deterministic_service",
+  "description": "The sole ingress from Z2 and sole policy enforcement point. Authenticates workload identity, schema-validates requests, verifies the session capability token, evaluates context provenance/taint rules, calls the PDP, executes with its own scoped credential, re-labels downstream responses as untrusted, and emits the audit event before returning any result.",
+  "responsibilities": [
+    "Allow-list + schema validation of tools and parameters (FR-L2)",
+    "Enforce taint rules T-1..T-5 (§7.3)",
+    "Resolve capability token from session identity (never from Z2)",
+    "Reject envelope if any response claim lacks a sourced_item_id (T-4)",
+    "Emit exactly one conformant audit event before returning result",
+    "Re-taint downstream results as untrusted before returning to Z2"
+  ],
+  "enforces": [
+    "INV-1",
+    "INV-2",
+    "INV-3",
+    "INV-4",
+    "INV-5",
+    "INV-6",
+    "INV-13"
+  ],
+  "role_in_enforcement": {
+    "INV-1": "Routes emergency-target requests to the guard; the guard has no PERMIT branch for machine actors.",
+    "INV-2": "Calls the consent PDP submodule and refuses consent-gated actions without a matching ledger record.",
+    "INV-3": "Rejects any proposal whose user-visible claim lacks a sourced reference fetched this session (T-4).",
+    "INV-4": "Denies any tool not present in the session capability token and raises a security event (T-5).",
+    "INV-5": "Is the single permitted destination for Z2 outbound; all runtime->core traffic terminates here over mTLS.",
+    "INV-6": "Emits the single hash-chained audit event for every consequential action before the result is returned.",
+    "INV-13": "As a deterministic component the broker's decisions must replay bit-identically at pinned versions."
+  },
+  "traces_to": [
+    "FR-L1",
+    "FR-L2",
+    "FR-L5",
+    "FR-B6",
+    "FR-J6"
+  ],
+  "phase_one_fidelity": "full",
+  "interfaces": [
+    "proposal_envelope",
+    "broker_decision"
+  ],
+  "sources": [
+    {
+      "doc": "HLD",
+      "ref": "§6.3, §4.2 item 2"
+    },
+    {
+      "doc": "SAD",
+      "ref": "§5.1, §6.3"
+    }
+  ]
+}

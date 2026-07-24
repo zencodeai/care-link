@@ -1,0 +1,22 @@
+{
+  "id": "FR-H5",
+  "schema_version": "1.0.0",
+  "requirement_type": "functional",
+  "category": "privacy_consent_records",
+  "title": "User-initiated deletion and export",
+  "modality": "SHALL",
+  "priority": "P1",
+  "statement": "The system SHALL support user-initiated deletion and export of their data.",
+  "status": "active",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§6.8"
+  },
+  "acceptance_criteria": [
+    "Deletion completes within *[N]* days across all stores and backups; export in a machine-readable format."
+  ],
+  "open_parameters": [
+    "[N] days to complete deletion — unset in FRS"
+  ]
+}

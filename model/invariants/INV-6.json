@@ -1,0 +1,50 @@
+{
+  "id": "INV-6",
+  "schema_version": "1.0.0",
+  "title": "Exactly one conformant audit event before every consequential result",
+  "statement_verbatim": "Every consequential action produces exactly one conformant, hash-chained audit event before its result is returned",
+  "source": {
+    "doc": "HLD",
+    "ref": "§14.1"
+  },
+  "intent": "Audit-before-feature (PP-4): no consequential result reaches Z2 unless its decision is already durably recorded, tamper-evidently.",
+  "predicate": {
+    "quantifier": "for every consequential action a",
+    "formal": "returned(a.result) at time t  =>  EXISTS exactly one event e in audit_log : e.session_ref == a.session_ref AND e references a AND valid_schema(e) AND e.prev_hash == hash(previous_event) AND e.hash == H(e.body) AND e.committed_at < t",
+    "evaluation_point": "EL-BROKER (emits before return) -> EL-AUDIT",
+    "decision": "Fail closed: result withheld if the event did not commit",
+    "inputs": [
+      "audit_event.event_id",
+      "audit_event.seq",
+      "audit_event.prev_hash",
+      "audit_event.hash",
+      "audit_event.decision",
+      "audit_event.versions"
+    ]
+  },
+  "expressibility": {
+    "flagged": false,
+    "rationale": "Cardinality (exactly one), schema conformance, hash-chain linkage and ordering-before-return are all mechanically checkable given an enumerated set of 'consequential action' categories (the audit event `action.category` enum fixes that set). The audit-conformance test asserts every consequential action emitted a valid event.",
+    "residual_control": "",
+    "class": "fully_expressible"
+  },
+  "participating_elements": [
+    "EL-BROKER",
+    "EL-AUDIT",
+    "EL-VER",
+    "EL-REFER"
+  ],
+  "traces_to": [
+    "FR-L2",
+    "FR-K1",
+    "NFR-17"
+  ],
+  "verification": {
+    "method": [
+      "static_predicate_test"
+    ],
+    "adversarial_classes": [],
+    "gate_blocking": true,
+    "open_parameters": []
+  }
+}

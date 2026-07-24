@@ -1,0 +1,42 @@
+{
+  "id": "EL-PDP",
+  "schema_version": "1.0.0",
+  "name": "Policy decision point",
+  "kind": "policy_engine",
+  "zone": "Z3",
+  "plane": "safety_core",
+  "trust_posture": "trusted_authority",
+  "enforcement_class": "deterministic_service",
+  "description": "Policy engine (OPA/Rego or Cedar) loaded with a signed, versioned policy bundle. Emits PERMIT / DENY / REQUIRE_HUMAN with structured reasons and obligations. Sub-modules: triage commitment, confidence/escalation, consent, disclosure, tool authorization.",
+  "responsibilities": [
+    "Evaluate policy as signed data, not code",
+    "Own policy-relevant fields deterministically (T-3)"
+  ],
+  "enforces": [
+    "INV-2",
+    "INV-13"
+  ],
+  "role_in_enforcement": {
+    "INV-2": "The consent sub-module returns DENY unless a valid scoped ledger record exists.",
+    "INV-13": "As a deterministic policy engine loaded with a pinned signed bundle it must replay bit-identically."
+  },
+  "traces_to": [
+    "FR-L1",
+    "FR-L3",
+    "FR-H4",
+    "FR-B2",
+    "FR-B7",
+    "FR-F2"
+  ],
+  "phase_one_fidelity": "full",
+  "sources": [
+    {
+      "doc": "HLD",
+      "ref": "§6.3"
+    },
+    {
+      "doc": "SAD",
+      "ref": "§6.3"
+    }
+  ]
+}

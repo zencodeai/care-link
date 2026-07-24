@@ -1,0 +1,35 @@
+{
+  "id": "AQ-5",
+  "schema_version": "1.0.0",
+  "status": "open",
+  "layer": "product",
+  "kind": "source_question",
+  "question": "Confidence threshold for FR-B7 / FR-F2 escalation",
+  "owner": "Clinical Safety Committee",
+  "needed_by": "Before build",
+  "needed_by_scale": "lifecycle",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§13.3",
+    "source_ref": "Q-5"
+  },
+  "opened": "2026-07-22",
+  "depends_on": [
+    "FR-B7",
+    "FR-F2"
+  ],
+  "relates_to": [
+    "AQ-3",
+    "AQ-18",
+    "AQ-19",
+    "AQ-48"
+  ],
+  "affects": [
+    "FR-B7",
+    "FR-F2"
+  ],
+  "blocks": [
+    "build"
+  ]
+}

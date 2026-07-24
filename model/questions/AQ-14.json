@@ -1,0 +1,27 @@
+{
+  "id": "AQ-14",
+  "schema_version": "1.0.0",
+  "status": "open",
+  "layer": "product",
+  "kind": "source_question",
+  "question": "Human escalation overload states, mutual-aid partners, and maximum wait representations",
+  "owner": "Operations lead",
+  "needed_by": "Before pilot",
+  "needed_by_scale": "lifecycle",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§13.3",
+    "source_ref": "Q-14"
+  },
+  "opened": "2026-07-22",
+  "relates_to": [
+    "AQ-23"
+  ],
+  "affects": [
+    "FR-F8"
+  ],
+  "blocks": [
+    "pilot"
+  ]
+}

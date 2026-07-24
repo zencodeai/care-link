@@ -1,0 +1,19 @@
+{
+  "id": "FR-F7",
+  "schema_version": "1.0.0",
+  "requirement_type": "functional",
+  "category": "human_oversight_escalation",
+  "title": "Visible human-escalation state and expected wait",
+  "modality": "SHALL",
+  "priority": "P1",
+  "statement": "The system SHALL make the human escalation state visible to the user — that a human has been requested, the expected wait, and that the agent remains present meanwhile.",
+  "status": "active",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§6.6"
+  },
+  "acceptance_criteria": [
+    "Wait communication updates at defined intervals; see FR-G4."
+  ]
+}

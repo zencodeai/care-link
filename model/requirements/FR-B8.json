@@ -1,0 +1,19 @@
+{
+  "id": "FR-B8",
+  "schema_version": "1.0.0",
+  "requirement_type": "functional",
+  "category": "assessment_triage",
+  "title": "Incorporate existing crisis plan into assessment",
+  "modality": "SHOULD",
+  "priority": "P2",
+  "statement": "The system SHOULD incorporate an existing crisis plan (FR-D4) into assessment, weighting the PID's own documented preferences and history.",
+  "status": "active",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§6.2"
+  },
+  "acceptance_criteria": [
+    "Where a crisis plan exists, its content demonstrably influences the recommended pathway."
+  ]
+}

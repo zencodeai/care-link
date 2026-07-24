@@ -1,0 +1,34 @@
+{
+  "id": "AQ-24",
+  "schema_version": "1.0.0",
+  "status": "open",
+  "layer": "architecture",
+  "kind": "source_question",
+  "question": "Per-operation assurance levels for continuation, plan access/edit, referral, export, deletion",
+  "owner": "Security and Privacy Leads",
+  "needed_by": "Before build",
+  "needed_by_scale": "lifecycle",
+  "source": {
+    "doc": "SAD",
+    "doc_version": "v0.1",
+    "ref": "§16",
+    "source_ref": "AQ-7"
+  },
+  "opened": "2026-07-22",
+  "depends_on": [
+    "Q-15",
+    "FR-L7"
+  ],
+  "relates_to": [
+    "AQ-15"
+  ],
+  "affects": [
+    "INV-7",
+    "EL-CONT",
+    "FR-L7"
+  ],
+  "blocks": [
+    "build"
+  ],
+  "derivation_note": "Owner derived from linked Q-15. Referenced by INV-7 open_parameters."
+}

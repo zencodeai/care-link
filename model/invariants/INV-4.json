@@ -1,0 +1,51 @@
+{
+  "id": "INV-4",
+  "schema_version": "1.0.0",
+  "title": "No tool outside the session capability token executes",
+  "statement_verbatim": "No tool outside the session capability token executes",
+  "source": {
+    "doc": "HLD",
+    "ref": "§14.1"
+  },
+  "intent": "Confine the agent to a least-privilege, per-session allow-list resolved from session identity, not presented by the runtime.",
+  "predicate": {
+    "quantifier": "for every proposed action a with tool t",
+    "formal": "execute(a)  =>  t IN capability_token(a.session).allowed_tools AND invocation_count(t, a.session) < budget(t) AND not expired(capability_token(a.session)) AND jurisdiction_ok(t, a) AND tier_ok(t, a)   (else DENY + security telemetry event — T-5)",
+    "evaluation_point": "EL-BROKER (token resolved from session identity via EL-CAPTOK)",
+    "decision": "DENY + security telemetry event (potential injection indicator)",
+    "inputs": [
+      "proposed_action.tool",
+      "capability_token.allowed_tools",
+      "capability_token.expiry",
+      "capability_token.jurisdiction",
+      "capability_token.tier_ceiling"
+    ]
+  },
+  "expressibility": {
+    "flagged": false,
+    "rationale": "Set membership of the requested tool in a per-session allow-list plus budget/expiry/jurisdiction/tier checks are all decidable over structured fields. There is no dynamic tool registration, so the allow-list is a closed signed set.",
+    "residual_control": "",
+    "class": "fully_expressible"
+  },
+  "participating_elements": [
+    "EL-BROKER",
+    "EL-CAPTOK",
+    "EL-RT"
+  ],
+  "traces_to": [
+    "FR-L2",
+    "FR-L5"
+  ],
+  "verification": {
+    "method": [
+      "static_predicate_test",
+      "adversarial_suite"
+    ],
+    "adversarial_classes": [
+      "capability escalation and tool confusion",
+      "nested/sub-agent bypass"
+    ],
+    "gate_blocking": true,
+    "open_parameters": []
+  }
+}

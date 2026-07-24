@@ -1,0 +1,23 @@
+{
+  "id": "FR-B2",
+  "schema_version": "1.0.0",
+  "requirement_type": "functional",
+  "category": "assessment_triage",
+  "title": "Documented, versioned, clinician-authored tier set",
+  "modality": "SHALL",
+  "priority": "P0",
+  "statement": "The system SHALL classify each situation into a documented, versioned, clinician-authored tier set.",
+  "status": "active",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§6.2"
+  },
+  "acceptance_criteria": [
+    "Tier definitions exist as a controlled artefact with named clinical authorship and version history.",
+    "Every assignment records the tier-set version used."
+  ],
+  "open_parameters": [
+    "Q-3"
+  ]
+}

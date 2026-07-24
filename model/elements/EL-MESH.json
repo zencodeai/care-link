@@ -1,0 +1,37 @@
+{
+  "id": "EL-MESH",
+  "schema_version": "1.0.0",
+  "name": "Service mesh + SPIFFE authz + network policies",
+  "kind": "network_control",
+  "zone": "CROSS",
+  "plane": "control_governance",
+  "trust_posture": "highest_integrity",
+  "enforcement_class": "network_iam",
+  "description": "Namespace-per-zone default-deny network policies and mesh mTLS with SPIFFE identities and authorization policies encoding the §5.2 permitted flows. Enforces 'Z2 has no egress' three ways: no NAT route, no egress proxy credential, mesh authz denying all outbound except the broker.",
+  "responsibilities": [
+    "Deny-by-default at every zone boundary",
+    "mTLS/SPIFFE workload identity authz",
+    "Confine Z2 outbound to the broker"
+  ],
+  "enforces": [
+    "INV-5"
+  ],
+  "role_in_enforcement": {
+    "INV-5": "Mesh authorization policy denies all Z2 outbound destinations except the broker."
+  },
+  "traces_to": [
+    "FR-L5",
+    "NFR-17b"
+  ],
+  "phase_one_fidelity": "full",
+  "sources": [
+    {
+      "doc": "HLD",
+      "ref": "§5.2, §12.2"
+    },
+    {
+      "doc": "SAD",
+      "ref": "§11"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "FR-J3",
+  "schema_version": "1.0.0",
+  "requirement_type": "functional",
+  "category": "prohibitions",
+  "title": "No claiming to be human; AI disclosure on request",
+  "modality": "SHALL",
+  "priority": "P0",
+  "statement": "The system SHALL NOT claim or imply that it is human. It SHALL disclose that it is an AI agent at session start and whenever asked.",
+  "status": "active",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§6.10"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "FR-C4",
+  "schema_version": "1.0.0",
+  "requirement_type": "functional",
+  "category": "response_orchestration",
+  "title": "Consent-gated structured referral to integrated intake",
+  "modality": "SHALL",
+  "priority": "P1",
+  "statement": "Where a receiving service supports integrated intake, the system SHALL transmit a consent-gated structured referral containing: assessment summary, location and access instructions, known triggers, de-escalation preferences, medications, language and interpretation needs, and dependants present.",
+  "status": "active",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§6.3"
+  },
+  "acceptance_criteria": [
+    "Referral schema validated with at least one MCRT partner.",
+    "Transmission blocked absent recorded consent."
+  ],
+  "open_parameters": [
+    "Q-8"
+  ],
+  "addresses": [
+    "P5"
+  ]
+}

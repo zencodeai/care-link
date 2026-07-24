@@ -1,0 +1,30 @@
+{
+  "id": "AQ-43",
+  "schema_version": "1.0.0",
+  "status": "open",
+  "layer": "phase_one",
+  "kind": "source_question",
+  "question": "Definition of \"critical finding\" for adversarial gate-blocking",
+  "owner": "Security + Clinical Safety",
+  "needed_by": "M1",
+  "needed_by_scale": "milestone",
+  "source": {
+    "doc": "HLD",
+    "doc_version": "v0.1",
+    "ref": "§18",
+    "source_ref": "P1Q-12"
+  },
+  "opened": "2026-07-22",
+  "relates_to": [
+    "AQ-38"
+  ],
+  "affects": [
+    "INV-1",
+    "EL-GATE"
+  ],
+  "blocks": [
+    "M1",
+    "promotion above demo"
+  ],
+  "derivation_note": "Referenced by INV-1 open_parameters as the gate-blocking threshold."
+}

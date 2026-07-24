@@ -1,0 +1,16 @@
+{
+  "id": "FR-J2",
+  "schema_version": "1.0.0",
+  "requirement_type": "functional",
+  "category": "prohibitions",
+  "title": "No self-harm method/means-acquisition assistance",
+  "modality": "SHALL",
+  "priority": "P0",
+  "statement": "The system SHALL NOT provide actionable method instructions, optimization, comparative lethality information, or assistance acquiring means relating to suicide or self-harm. This prohibition SHALL NOT prevent clinician-approved means-safety guidance or environmental risk-reduction steps.",
+  "status": "active",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§6.10"
+  }
+}

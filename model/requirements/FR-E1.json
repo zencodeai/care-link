@@ -1,0 +1,23 @@
+{
+  "id": "FR-E1",
+  "schema_version": "1.0.0",
+  "requirement_type": "functional",
+  "category": "cultural_safety_bias",
+  "title": "Optional identity/community preference disclosure",
+  "modality": "SHALL",
+  "priority": "P0",
+  "statement": "The system SHALL allow users to state identity and community preferences (including Black, Indigenous, racialized, newcomer, 2SLGBTQI+, disabled, and faith-based) and SHALL prioritize matched services and responders where they exist. Disclosure SHALL never be required to receive service.",
+  "status": "active",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§6.5"
+  },
+  "acceptance_criteria": [
+    "Skipping identity questions has no effect on access, tier, or pathway quality.",
+    "Verified by test."
+  ],
+  "addresses": [
+    "P4"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "NFR-6",
+  "schema_version": "1.0.0",
+  "requirement_type": "non_functional",
+  "category": "performance",
+  "title": "Safety-step and hazard-recognition latency budgets",
+  "modality": "SHALL",
+  "priority": "P0",
+  "statement": "First actionable safety step or question: ≤ 5 seconds from session start at p95. Immediate-hazard recognition: ≤ 5 seconds from receipt of relevant information. Initial provisional acuity: ≤ 90 seconds at p95 where interaction conditions permit. Full assessment duration SHALL be monitored by channel and acuity but SHALL NOT be rushed to meet a universal maximum.",
+  "status": "active",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§7.2"
+  },
+  "acceptance_criteria": [],
+  "derivation_note": "No priority in FRS §7; P0 inferred (immediate-hazard recognition latency is safety-critical and is the timing budget for FR-B0 (P0) / INV-14 support). Confirm with Clinical Safety Committee."
+}

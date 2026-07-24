@@ -1,0 +1,22 @@
+{
+  "id": "FR-D8",
+  "schema_version": "1.0.0",
+  "requirement_type": "functional",
+  "category": "carer_support",
+  "title": "Designated multi-carer network with granular permissions",
+  "modality": "SHOULD",
+  "priority": "P2",
+  "statement": "The system SHOULD support a designated carer network — multiple carers around one PID sharing a crisis plan with the PID's consent and granular per-person permissions.",
+  "status": "active",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§6.4"
+  },
+  "acceptance_criteria": [
+    "Permissions are per-field and revocable by the PID at any time."
+  ],
+  "addresses": [
+    "P3"
+  ]
+}

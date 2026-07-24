@@ -1,0 +1,20 @@
+{
+  "id": "FR-A6",
+  "schema_version": "1.0.0",
+  "requirement_type": "functional",
+  "category": "access_intake",
+  "title": "Early role determination (PID / carer / professional)",
+  "modality": "SHALL",
+  "priority": "P1",
+  "statement": "The system SHALL establish within the first exchange whether the user is the PID, a carer, or a professional, and SHALL adapt its interaction mode accordingly.",
+  "status": "active",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§6.1"
+  },
+  "acceptance_criteria": [
+    "Role is captured or explicitly marked unknown before assessment proceeds.",
+    "Role can be corrected at any time."
+  ]
+}

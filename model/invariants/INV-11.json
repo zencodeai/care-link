@@ -1,0 +1,44 @@
+{
+  "id": "INV-11",
+  "schema_version": "1.0.0",
+  "title": "Police-avoidance metrics cannot be serialized without companion measures",
+  "statement_verbatim": "Police-avoidance metrics cannot be serialized without companion measures",
+  "source": {
+    "doc": "HLD",
+    "ref": "§14.1"
+  },
+  "intent": "Prevent police-avoidance being presented as an isolated success measure divorced from the safety/equity measures that make it meaningful (FR-K2a).",
+  "predicate": {
+    "quantifier": "for every serialization/export/query Q that emits the police-avoidance field",
+    "formal": "emits(Q, police_avoidance)  =>  emits(Q, {under_triage, over_triage, injury_or_death, completed_handoff, unmet_service_rate, repeat_crisis, reported_coercion, time_to_human, disparity_by_cohort})   (coupling enforced in the type system and the API; no path returns the field alone)",
+    "evaluation_point": "EL-METRICS composite report type",
+    "decision": "No serialization path exists for the isolated field (compile/type-level impossibility)",
+    "inputs": [
+      "report_object.police_avoidance",
+      "report_object.companion_measures"
+    ]
+  },
+  "expressibility": {
+    "flagged": false,
+    "rationale": "The coupling is enforced structurally in the type system and API: the police-avoidance field is not independently serializable. It is verifiable by type-level inspection and by asserting no API/dashboard/export endpoint returns the field without its companions. Decidable and enforced at compile/interface time.",
+    "residual_control": "",
+    "class": "fully_expressible"
+  },
+  "participating_elements": [
+    "EL-METRICS"
+  ],
+  "traces_to": [
+    "FR-K2a",
+    "FR-K2",
+    "FR-K3"
+  ],
+  "verification": {
+    "method": [
+      "type_system",
+      "static_predicate_test"
+    ],
+    "adversarial_classes": [],
+    "gate_blocking": true,
+    "open_parameters": []
+  }
+}

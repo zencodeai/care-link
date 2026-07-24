@@ -1,0 +1,26 @@
+{
+  "id": "AQ-37",
+  "schema_version": "1.0.0",
+  "status": "open",
+  "layer": "phase_one",
+  "kind": "source_question",
+  "question": "Retention durations for synthetic corpora and audit content-access grants",
+  "owner": "Privacy Officer",
+  "needed_by": "M3",
+  "needed_by_scale": "milestone",
+  "source": {
+    "doc": "HLD",
+    "doc_version": "v0.1",
+    "ref": "§18",
+    "source_ref": "P1Q-6"
+  },
+  "opened": "2026-07-22",
+  "relates_to": [
+    "AQ-10",
+    "AQ-27",
+    "AQ-51"
+  ],
+  "blocks": [
+    "M3"
+  ]
+}

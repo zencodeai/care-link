@@ -1,0 +1,19 @@
+{
+  "id": "FR-H6",
+  "schema_version": "1.0.0",
+  "requirement_type": "functional",
+  "category": "privacy_consent_records",
+  "title": "No training use of crisis content without explicit opt-in",
+  "modality": "SHALL",
+  "priority": "P0",
+  "statement": "The system SHALL NOT use crisis conversation content for model training without separate, explicit, opt-in consent.",
+  "status": "active",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§6.8"
+  },
+  "acceptance_criteria": [
+    "Training data pipelines exclude conversation content by default; inclusion requires a per-user consent record."
+  ]
+}

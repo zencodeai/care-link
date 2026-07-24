@@ -1,0 +1,39 @@
+{
+  "id": "EL-LEGAL",
+  "schema_version": "1.0.0",
+  "name": "Legal & protocol content service (stub)",
+  "kind": "content_artifact",
+  "zone": "Z4",
+  "plane": "knowledge",
+  "trust_posture": "trusted_data",
+  "enforcement_class": "deterministic_service",
+  "description": "Signed, versioned legal/protocol content bundles per synthetic jurisdiction, loaded at runtime. The model may render but not author; the broker rejects any proposal whose user-visible text contains a service, legal, or protocol fact not traceable to a fetched sourced-truth item.",
+  "responsibilities": [
+    "Provide sourced legal/protocol facts",
+    "Carry content_class marking (stub in Phase One)"
+  ],
+  "enforces": [
+    "INV-3",
+    "INV-12"
+  ],
+  "role_in_enforcement": {
+    "INV-3": "Sourced origin for legal/protocol claims.",
+    "INV-12": "Carries content_class: stub in Phase One, which the gate blocks from promotion above demo."
+  },
+  "traces_to": [
+    "FR-D6",
+    "FR-L4",
+    "R-10"
+  ],
+  "phase_one_fidelity": "stub",
+  "sources": [
+    {
+      "doc": "HLD",
+      "ref": "§6.4, §1.4"
+    },
+    {
+      "doc": "SAD",
+      "ref": "§6.4"
+    }
+  ]
+}

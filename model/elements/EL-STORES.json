@@ -1,0 +1,38 @@
+{
+  "id": "EL-STORES",
+  "schema_version": "1.0.0",
+  "name": "Session / PID / carer stores + data-plane filter",
+  "kind": "datastore",
+  "zone": "Z4",
+  "plane": "data",
+  "trust_posture": "highest_integrity",
+  "enforcement_class": "network_iam",
+  "description": "Session, PID and carer stores with row/field-level data-plane filtering. Refuses to join synthetic and non-synthetic records; refuses to create a session without population:synthetic in demo. No standing human access in any environment holding session content.",
+  "responsibilities": [
+    "Row/field-level filtering so authorized queries cannot return out-of-scope rows",
+    "Refuse cross-population joins",
+    "No standing access; JIT only"
+  ],
+  "enforces": [
+    "INV-7"
+  ],
+  "role_in_enforcement": {
+    "INV-7": "Anonymous session identity is a nullable overlay; the store never links sessions absent an explicit AL3 act."
+  },
+  "traces_to": [
+    "FR-A2",
+    "FR-H2",
+    "FR-H3"
+  ],
+  "phase_one_fidelity": "synthetic",
+  "sources": [
+    {
+      "doc": "HLD",
+      "ref": "§8.2, §11.1"
+    },
+    {
+      "doc": "SAD",
+      "ref": "§9.1, §9.2"
+    }
+  ]
+}

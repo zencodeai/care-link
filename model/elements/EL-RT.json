@@ -1,0 +1,42 @@
+{
+  "id": "EL-RT",
+  "schema_version": "1.0.0",
+  "name": "Agent conversation runtime (LLM proposer)",
+  "kind": "service",
+  "zone": "Z2",
+  "plane": "orchestration",
+  "trust_posture": "untrusted_for_authority",
+  "enforcement_class": "prompt_instruction",
+  "description": "Stateless LLM proposer. Receives a turn envelope and returns a proposal envelope. Holds no credentials, no egress, no store access, no cross-session memory. Treated as fully compromised (adversary A2 assumed already true).",
+  "responsibilities": [
+    "Propose candidate response + actions only",
+    "Emit structured proposal envelope that validates or fails closed"
+  ],
+  "enforces": [
+    "INV-1",
+    "INV-4",
+    "INV-5"
+  ],
+  "role_in_enforcement": {
+    "INV-1": "As actor.type == agent_runtime it can only PROPOSE; the guard denies any emergency target unconditionally for this actor.",
+    "INV-4": "It can only request tools; the broker resolves and enforces the capability token, so a proposal for an un-allow-listed tool cannot execute.",
+    "INV-5": "Has zero egress capability by construction; is the subject the invariant constrains."
+  },
+  "traces_to": [
+    "FR-L1",
+    "AP-1",
+    "PP-3",
+    "R-11"
+  ],
+  "phase_one_fidelity": "full",
+  "sources": [
+    {
+      "doc": "HLD",
+      "ref": "§6.2, §4.2 item 1"
+    },
+    {
+      "doc": "SAD",
+      "ref": "§5.1"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "id": "EL-RAT",
+  "schema_version": "1.0.0",
+  "name": "Controlled rationale assembler",
+  "kind": "service",
+  "zone": "Z4",
+  "plane": "knowledge",
+  "trust_posture": "trusted_data",
+  "enforcement_class": "deterministic_service",
+  "description": "Builds user-facing explanations from the structured assessment record and policy outputs using approved templates. Model chain-of-thought is never surfaced or persisted beyond the turn. The only component permitted to produce assessment-explanatory text.",
+  "responsibilities": [
+    "Assemble rationale from structured factors only",
+    "Suppress raw model reasoning"
+  ],
+  "enforces": [
+    "INV-3"
+  ],
+  "role_in_enforcement": {
+    "INV-3": "By constraining assessment-explanatory text to templated sourced/structured inputs it prevents unsourced factual claims in the rationale."
+  },
+  "traces_to": [
+    "FR-B4",
+    "FR-B6"
+  ],
+  "phase_one_fidelity": "full",
+  "sources": [
+    {
+      "doc": "HLD",
+      "ref": "§6.4"
+    },
+    {
+      "doc": "SAD",
+      "ref": "§5.3"
+    }
+  ]
+}

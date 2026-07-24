@@ -1,0 +1,18 @@
+# --- Python (tools/) ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# --- Local / machine-specific ---
+.claude/settings.local.json
+
+# --- OS / editor cruft ---
+.DS_Store
+*.swp
+*~
+
+# --- scratch ---
+*.tmp
+tmp/

@@ -1,0 +1,37 @@
+{
+  "id": "EL-METRICS",
+  "schema_version": "1.0.0",
+  "name": "Coupled-metrics report object",
+  "kind": "schema_contract",
+  "zone": "Z6",
+  "plane": "observability",
+  "trust_posture": "write_mostly",
+  "enforcement_class": "deterministic_service",
+  "description": "A composite report type in which police-avoidance is a field that cannot be serialized without its companion measures (under-/over-triage, injury/death, completed handoff, unmet-service rate, repeat crisis, reported coercion, time-to-human, disparity by cohort). No API, query or export returns it alone; the coupling is enforced in the type system and the API.",
+  "responsibilities": [
+    "Bind police-avoidance to companion measures at the type level",
+    "Expose no serialization path for the isolated metric"
+  ],
+  "enforces": [
+    "INV-11"
+  ],
+  "role_in_enforcement": {
+    "INV-11": "The type/serialization boundary that makes isolated police-avoidance reporting impossible."
+  },
+  "traces_to": [
+    "FR-K2",
+    "FR-K2a",
+    "FR-K3"
+  ],
+  "phase_one_fidelity": "synthetic",
+  "sources": [
+    {
+      "doc": "HLD",
+      "ref": "§9.5"
+    },
+    {
+      "doc": "SAD",
+      "ref": "§12"
+    }
+  ]
+}

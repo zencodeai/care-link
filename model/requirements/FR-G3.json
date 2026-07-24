@@ -1,0 +1,19 @@
+{
+  "id": "FR-G3",
+  "schema_version": "1.0.0",
+  "requirement_type": "functional",
+  "category": "workforce_sustainment",
+  "title": "Context pack on transfer so the caller need not retell",
+  "modality": "SHALL",
+  "priority": "P0",
+  "statement": "On transfer, the system SHALL provide the worker a context pack — history, prior contacts where consented, crisis plan, language needs — so the caller does not retell their story.",
+  "status": "active",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§6.7"
+  },
+  "acceptance_criteria": [
+    "Context pack available to the worker before or at the moment of connection in ≥ 95% of transfers."
+  ]
+}

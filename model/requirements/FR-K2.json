@@ -1,0 +1,23 @@
+{
+  "id": "FR-K2",
+  "schema_version": "1.0.0",
+  "requirement_type": "functional",
+  "category": "monitoring_evaluation",
+  "title": "Core objective measures reported quarterly",
+  "modality": "SHALL",
+  "priority": "P0",
+  "statement": "The system SHALL report its core objective measures: proportion of engaged crises resolved without police attendance, and rate of injury or death in encounters where the system was involved.",
+  "status": "active",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§6.11"
+  },
+  "acceptance_criteria": [
+    "Reported at least quarterly to the Clinical Safety Committee and publicly per FR-K5."
+  ],
+  "addresses": [
+    "P1",
+    "OBJ-1"
+  ]
+}
