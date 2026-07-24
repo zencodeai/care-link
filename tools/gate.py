@@ -54,6 +54,19 @@ bad = [pathlib.Path(f).name for f in glob.glob(str(ROOT / "model/requirements/*.
 print(f"[{'PASS' if not bad else 'FAIL'}] requirements schema ({len(bad)} invalid)")
 if bad: fail.append(f"requirements schema: {bad}")
 
+# 2b. generated INV-5 test from the authority graph (§3): regenerate, then run it
+code, out = run("gen_inv5_test.py")
+if code != 0:
+    print("[FAIL] gen_inv5_test.py"); fail.append("gen_inv5_test.py")
+else:
+    r = subprocess.run([sys.executable, str(ROOT / "generated/tests/test_inv5.py")],
+                       capture_output=True, text=True)
+    ok = r.returncode == 0
+    print(f"[{'PASS' if ok else 'FAIL'}] generated INV-5 test")
+    if not ok:
+        fail.append("INV-5 test")
+        print("\n".join("      " + l for l in r.stdout.strip().splitlines()))
+
 # 3. coverage audit -> parse summary table
 code, out = run("coverage_report.py")
 report = (ROOT / "generated/traceability/coverage-report.md").read_text()

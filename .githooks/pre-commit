@@ -25,9 +25,10 @@ fi
 
 # Refresh generated diagrams from the model (CLAUDE.md §13: generated, never hand-drawn).
 echo "pre-commit: refreshing generated diagrams..."
-if python3 tools/build_diagrams.py >/dev/null; then
-  git add generated/diagrams 2>/dev/null || true
-fi
+python3 tools/build_diagrams.py >/dev/null || true
+# The gate above regenerated coverage, authority-graph, and the INV-5 test; stage every
+# derived artefact so generated/ can't be committed stale.
+git add generated 2>/dev/null || true
 
 # Refresh the operations digest (a derived view of git log). Skipped on the very
 # first commit, when there is no HEAD yet. The digest is one commit behind by
