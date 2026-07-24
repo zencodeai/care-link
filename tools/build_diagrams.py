@@ -72,38 +72,122 @@ def grouped_diagram(key, order, title, only_classed=False, styles=None):
             L.append(f"  class {','.join(sorted(ids))} {cls};")
     return "\n".join(L) + "\n"
 
-# 1. authority graph — grouped by authority_class, only classed nodes
-(OUT / "authority-graph.mermaid").write_text(grouped_diagram(
+# Build each diagram string once; write the .mermaid file and reuse it in the wrapper.
+auth = grouped_diagram(
     "authority_class",
     ["proposer", "enforcer", "disposer", "sourced_truth", "human_authority", "fallback", "control", "observer"],
     "Authority graph (CLAUDE.md §3): nodes by authority_class, edges = consumes",
-    only_classed=True, styles=CLASS_STYLE))
-
-# 2. zones — all nodes grouped by zone
-(OUT / "zones.mermaid").write_text(grouped_diagram(
+    only_classed=True, styles=CLASS_STYLE)
+zones = grouped_diagram(
     "zone", ["Z0", "Z1", "Z2", "Z3", "Z4", "Z5", "Z6", "EXT", "CROSS"],
-    "Trust zones (HLD §5): nodes by zone, edges = consumes", styles=CLASS_STYLE))
-
-# 3. planes — all nodes grouped by plane
-(OUT / "planes.mermaid").write_text(grouped_diagram(
+    "Trust zones (HLD §5): nodes by zone, edges = consumes", styles=CLASS_STYLE)
+planes = grouped_diagram(
     "plane",
     ["edge", "orchestration", "safety_core", "knowledge", "human", "data",
      "fallback", "observability", "control_governance", "external"],
-    "Architectural planes (SAD §4): nodes by plane, edges = consumes", styles=CLASS_STYLE))
+    "Architectural planes (SAD §4): nodes by plane, edges = consumes", styles=CLASS_STYLE)
+
+(OUT / "authority-graph.mermaid").write_text(auth)
+(OUT / "zones.mermaid").write_text(zones)
+(OUT / "planes.mermaid").write_text(planes)
 
 by_cls = collections.Counter(e.get("authority_class") for e in elems.values() if e.get("authority_class"))
-(OUT / "README.md").write_text(
-    "# Generated diagrams\n\n"
-    "Mermaid diagrams **generated** from `model/elements/` by `tools/build_diagrams.py` "
-    "(CLAUDE.md §13: diagrams are generated, never hand-drawn). Regenerate to refresh; "
-    "do not edit by hand.\n\n"
-    "- `authority-graph.mermaid` — the §3 authority graph: nodes by `authority_class`, "
-    "edges = `consumes` (the typecheck, visualized).\n"
-    "- `zones.mermaid` — elements by trust zone (HLD §5).\n"
-    "- `planes.mermaid` — elements by architectural plane (SAD §4).\n\n"
-    f"Authority classes: {dict(sorted(by_cls.items()))}. "
-    f"{len(elems)} elements total; {sum(by_cls.values())} authority-classed.\n")
+unclassed = sorted(i for i, e in elems.items() if not e.get("authority_class"))
+dist = ", ".join(f"{k} {v}" for k, v in sorted(by_cls.items()))
 
-print(f"wrote {len(list(OUT.glob('*.mermaid')))} diagrams + README to {OUT.relative_to(ROOT)}")
+AUTH_EXPL = f"""The authority graph is the model's **typecheck made visible** (CLAUDE.md §3). Every
+authority-bearing element carries an `authority_class` — its role in the trust
+architecture — and a `consumes` list of directed edges to the elements it acts on. The
+diagram groups nodes by class (colour-coded) and draws those edges. An architecture that
+violates the legal edge graph is an error, not a warning.
+
+**The eight authority classes**
+
+- **proposer** (red) — computes and requests actions but holds no authority; the
+  untrusted language runtime lives here. May reach only the enforcer.
+- **enforcer** (blue) — the enforcement point / PEP: the sole choke point between a
+  proposer and the authority domain; routes proposals to disposers and executes
+  permitted actions with its own credentials. Never originates a decision.
+- **disposer** (teal) — the decision point: holds final authority over a decision and
+  returns PERMIT / DENY / REQUIRE_HUMAN; never executes or routes (split from `enforcer`
+  per ADR-7).
+- **sourced_truth** (green) — returns facts with provenance and freshness; never
+  originates a service, legal, or protocol fact.
+- **human_authority** (purple) — acts only on a named, authenticated human's
+  authorization.
+- **fallback** (orange) — serves pre-approved static content and depends on nothing else.
+- **control** (grey) — governs deployment and disablement of runtime planes; may reach
+  every runtime class except fallback.
+- **observer** (light) — receives events; never influences a decision path.
+
+**How to read the edges** (the §3 legal graph)
+
+- `proposer → enforcer` **only** — the language runtime (EL-RT / EL-PRE / EL-ASM) reaches
+  only the broker. This is INV-5 ("Z2 makes no network call other than to the broker"),
+  and `generated/tests/test_inv5.py` asserts exactly this shape.
+- `enforcer → disposer, sourced_truth, human_authority, observer` — the broker fans out:
+  to disposers for decisions (guard / PDP / consent / capability), to sourced-truth for
+  facts, to the human-path services, and to the audit observer.
+- `disposer → sourced_truth, observer` — a decision may fetch facts and must log.
+- `control → proposer, enforcer, disposer, sourced_truth, human_authority` but **never
+  fallback** — the kill switch and registry reach the whole runtime, but the forbidden
+  `control → fallback` edge ("kill must not silence help") is rejected by the typecheck,
+  so the fallback stays reachable when everything else is killed.
+- `fallback → (nothing)` — EL-STATIC depends on nothing, which is what lets it survive
+  total runtime failure (INV-8).
+- `anything → observer` — every node logs to EL-AUDIT.
+
+**Distribution:** {dist}. Eight passive nodes ({', '.join(unclassed)}) hold no authority
+role and are intentionally unclassed (ADR-5 Finding A); they do not appear here."""
+
+ZONES_EXPL = """Trust zones (HLD §5) partition the system by **trust posture**, with deny-by-default at
+every boundary:
+
+- **Z0 Fallback** — independent trust domain (separate account/pipeline); the static
+  crisis path.
+- **Z1 Edge** — terminates user input; performs no authorization.
+- **Z2 Orchestration** — **untrusted for authority**; treated as fully compromised. The
+  language runtime lives here and (per the authority graph) can reach only the broker.
+- **Z3 Safety core** — the deterministic authority domain (broker/PEP + disposers).
+- **Z4 Knowledge / human / data** — reachable only via the broker or an authenticated
+  console.
+- **Z5 Control & governance** — highest-integrity; two-person rules.
+- **Z6 Audit & observability** — write-mostly; integrity-critical.
+- **EXT** — isolated test-double network; **CROSS** — controls that span zones (network
+  mesh / egress).
+
+Node colours carry the authority class over from the first diagram, so you can see the
+untrusted proposers sitting in Z2 and the enforcer/disposer authority core in Z3."""
+
+PLANES_EXPL = """Architectural planes (SAD §4) are the **container / layer view** — where a component
+sits architecturally, independent of its authority role. The primary trust boundary of
+the whole system is between the **orchestration** plane (where the model runs) and the
+**safety_core** (where authority lives). Node colours again show authority class, so this
+diagram doubles as a map of which planes hold which authority roles."""
+
+def block(title, expl, mermaid):
+    return f"## {title}\n\n{expl}\n\n```mermaid\n{mermaid.strip()}\n```\n"
+
+md = (
+    "# CARE-Link — Architecture & Authority Diagrams\n\n"
+    "**Generated** from `model/elements/` by `tools/build_diagrams.py` (CLAUDE.md §13: "
+    "diagrams are generated, never hand-drawn). Do not edit by hand — regenerate to "
+    "refresh. Rendered by any mermaid-capable Markdown reader (GitHub, GitLab, VS Code "
+    "with a mermaid extension, Obsidian, …). The raw diagrams are also available as the "
+    "sibling `*.mermaid` files.\n\n"
+    f"Model snapshot: **{len(elems)} elements**, **{sum(by_cls.values())} authority-classed** "
+    "across 8 classes. Every edge shown is a declared `consumes` edge; the set is the "
+    "authority typecheck (`tools/validate_authority.py`).\n\n"
+    "---\n\n"
+    + block("1. Authority graph — the §3 typecheck", AUTH_EXPL, auth)
+    + "\n---\n\n"
+    + block("2. Trust zones (HLD §5)", ZONES_EXPL, zones)
+    + "\n---\n\n"
+    + block("3. Architectural planes (SAD §4)", PLANES_EXPL, planes)
+)
+(OUT / "README.md").write_text(md)
+
+print(f"wrote 3 diagrams + README wrapper to {OUT.relative_to(ROOT)}")
 for f in sorted(OUT.glob("*.mermaid")):
     print(f"  {f.name}: {len(f.read_text().splitlines())} lines")
+print(f"  README.md: {len(md.splitlines())} lines (embeds all 3 diagrams)")
