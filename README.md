@@ -20,14 +20,15 @@ agreement** — read it before changing anything; where the two differ, `CLAUDE.
 | Path | Holds | Authored / Generated |
 |---|---|---|
 | `docs/source/` | Upstream FRS / SAD / HLD (precedence: FRS → SAD → HLD) | **Read-only source** |
-| `model/meta/` | JSON Schemas for the model itself (element, invariant, requirement, question, contract, data_class) | Hand-authored (governed) |
+| `model/meta/` | JSON Schemas for the model itself (element, invariant, requirement, question, contract, data_class, policy, binding) | Hand-authored (governed) |
 | `model/requirements/` | 114 requirement nodes (92 FR + 22 NFR), traced to source | Derived + curated |
 | `model/invariants/` | INV-1…INV-16 — the safety floor, each with a formal predicate + tests | Governed |
 | `model/elements/` | 37 architectural elements, authority-typed with `consumes` edges | Hand-authored (via generator) |
 | `model/contracts/` | 5 interface contracts (HLD §13), versioned | Hand-authored |
 | `model/data/` | 10 data classes (FRS §8): sensitivity, purpose, retention, prohibited fields | Hand-authored |
 | `model/questions/` | 53-node Open Questions register (Q / AQ / P1Q + parameters) | Hand-authored |
-| `model/policies/`, `model/bindings/` | Policy content (governed, stub) / technology bindings (blocked on P1Q-1/2) | Not yet built |
+| `model/policies/` | 5 PDP policy nodes (triage, escalation, consent, disclosure, tool-auth) — governed, stub content (§1.4) | Hand-authored (governed) |
+| `model/bindings/` | 8 technology bindings, unbound until P1Q-1/2/3 close (the only technology-aware layer, §4) | Hand-authored |
 | `decisions/` | ADRs and change-class records (append-only) + templates | Append-only |
 | `tools/` | Generators, validators, the gate | Hand-authored |
 | `generated/` | Machine-only outputs (coverage, traceability, diagrams, INV-5 test, operations log) | **Generated — never hand-edit** |
@@ -86,6 +87,8 @@ failure.
 | `validate_authority.py` | §3 authority-graph typecheck (legal edges) |
 | `validate_contracts.py` | Interface contracts |
 | `validate_data.py` | Data classes (incl. the INV-10 prohibited-field floor) |
+| `validate_policies.py` | Policy nodes (schema + policy↔invariant reciprocity) |
+| `validate_bindings.py` | Bindings + the §4 technology-free guard (no tech names outside `model/bindings/`) |
 | `gen_inv5_test.py` → `generated/tests/test_inv5.py` | Generates + the gate runs the INV-5 test from the graph |
 | `coverage_report.py` | Source-vs-model consistency + coverage |
 | `build_registry.py` / `build_questions.py` / `extract_nfr_requirements.py` | Generators for the model nodes |

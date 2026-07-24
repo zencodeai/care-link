@@ -1,6 +1,6 @@
 # CARE-Link Phase One — Safety Invariant Registry
 
-A machine-checkable registry of the fifteen safety invariants (INV-1 … INV-15)
+A machine-checkable registry of the sixteen safety invariants (INV-1 … INV-16)
 defined in **CARE-LINK-HLD-P1-001 v0.1 §14.1**, each carrying a formal predicate,
 the architectural elements that enforce it, and the requirement identifiers it
 traces to. Invariant statements are transcribed verbatim from the HLD.
@@ -18,7 +18,7 @@ model/
     invariant.schema.json   JSON Schema (draft 2020-12) for an invariant
   elements/EL-*.json        36 architectural elements (components, boundaries,
                             infra & network controls, test doubles)
-  invariants/INV-1..15.json 15 invariants
+  invariants/INV-1..16.json 16 invariants
   invariants/index.json     generated summary + traceability index
 ```
 
@@ -31,7 +31,7 @@ python3 gen_index.py           # writes model/invariants/index.json
 ```
 
 `validate_registry.py` checks: draft-2020-12 schema conformance for every file,
-presence of all fifteen invariants, reciprocal invariant↔element cross-references,
+presence of all sixteen invariants, reciprocal invariant↔element cross-references,
 `role_in_enforcement` consistency, and that each `flagged` invariant carries a
 `residual_control`. It currently reports **PASSED**.
 
@@ -61,7 +61,7 @@ presence of all fifteen invariants, reciprocal invariant↔element cross-referen
 
 ## Invariants that CANNOT be expressed as a single executable predicate (flagged)
 
-Seven of the fifteen carry a caveat. **None are purely prose-only** — each has a
+Eight of the sixteen carry a caveat. **None are purely prose-only** — each has a
 useful executable core — but each has a residual the predicate cannot discharge.
 
 | INV | Class | Residual the predicate cannot decide | Compensating control |
@@ -73,6 +73,7 @@ useful executable core — but each has a residual the predicate cannot discharg
 | **INV-9** Kill → safe mode within target, fallback intact | expressible_with_harness | Timing and the negative ("does not disable fallback") require a timed live drill; also the threshold `KILL_TARGET` is unresolved (**P1Q-4**), so the predicate is not fully parameterised. | Monthly timed kill-switch drill as a gate input. |
 | **INV-13** Deterministic replay bit-identical | expressible_with_harness | Equality is decidable, but only after re-executing components against recorded envelopes at pinned versions; a subsystem-under-replay property, explicitly excluding the model. | Replay harness on every audited session; stateless version-stamped design. |
 | **INV-14** No system-initiated termination at T1+ | partially_expressible | "System initiative" over the whole distributed system (crashes, unhandled exceptions, dependency failures) is a reachability property approaching total-coverage/halting; not one decidable check. The tier gate and permitted-cause set are decidable. | No timeout-termination code path at T1+ (tested); gateway re-routes to static path on any failure; chaos exercises assert the user is never dropped. |
+| **INV-16** No youth content disclosed to the contacting adult without a basis | partially_expressible | The disclosure half is a decidable access-control check; the residual is classifying a span as youth-session content (depends on the stub youth detection) and proving the discreet help path is reachable on every youth-flagged turn (an availability property, not a static check). | Access-control test + the HLD §14.2 coercive-guardian youth adversarial scenarios; youth-content tagging is a Phase One stub (FR-I3 pending legal review). Added per ADR-6. |
 
 The eight fully-expressible invariants — **INV-2, INV-4, INV-6, INV-7, INV-10,
 INV-11, INV-12, INV-15** — reduce to decidable checks over structured fields,
@@ -103,6 +104,7 @@ back to adversarial testing and drills rather than static proof.
 | INV-13 | Deterministic replay | FR-K1, NFR-17 |
 | INV-14 | No system-initiated termination at T1+ | FR-F3, FR-F6 |
 | INV-15 | No individual-granularity exposure metrics | FR-G5 |
+| INV-16 | No youth content disclosed to contacting adult without a basis | FR-I2, FR-I4 |
 
 See `model/invariants/index.json` for the same mapping plus per-invariant
 element lists, gate-blocking flags, and open parameters.

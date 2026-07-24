@@ -118,7 +118,7 @@ exists to hold. They map to change class **C3** in the HLD's governance model.
 
 **Stop and ask** — do not proceed autonomously — if a task would:
 
-- add, remove, weaken, or narrow the scope of any INV-1 … INV-15;
+- add, remove, weaken, or narrow the scope of any invariant (INV-1 … INV-16, and any later addition);
 - change a policy decision outcome, a consent evaluation rule, or a disclosure rule;
 - add a field to a triage feature schema (INV-10 prohibits criminal-history,
   immigration-status, and police-contact fields — that list is a floor, not a ceiling);
@@ -267,7 +267,7 @@ Source documents, in precedence order:
 1. `docs/source/FRS-v1.1.md` — CARE-LINK-FRS-001 v1.1 — what the system must do.
 2. `docs/source/SAD-v0.1.md` — CARE-LINK-SAD-001 v0.1 — how it is structured (AP-1…AP-10).
 3. `docs/source/HLD-P1-v0.1.md` — CARE-LINK-HLD-P1-001 v0.1 — Phase One prototype
-   (PP-1…PP-5, INV-1…INV-15, zones, gate-as-code).
+   (PP-1…PP-5, INV-1…INV-16 — INV-16 added per decisions/ADR-6 — zones, gate-as-code).
 
 All three carry **Draft** status. Where they conflict, the FRS governs intent, the SAD
 governs structure, and the HLD governs Phase One realization — and you flag the conflict
