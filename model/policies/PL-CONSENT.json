@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0.0",
+  "content_class": "stub",
+  "status": "active",
+  "id": "PL-CONSENT",
+  "name": "consent",
+  "title": "Consent evaluation",
+  "decision_point": "consent (HLD §6.3)",
+  "decision_values": [
+    "PERMIT",
+    "DENY"
+  ],
+  "inputs": [
+    {
+      "name": "requested_purpose"
+    },
+    {
+      "name": "recipient"
+    },
+    {
+      "name": "requested_fields"
+    },
+    {
+      "name": "session_ref"
+    },
+    {
+      "name": "consent_ledger",
+      "source": "DC-CONSENT-RECORD",
+      "note": "the append-only ledger of record"
+    }
+  ],
+  "rule": "PERMIT iff a ledger record exists whose purpose and recipient match exactly, whose data_fields are a superset of the requested fields, and where granted_at <= now < expires_at and revoked_at is null. Anything else is DENY. The model never writes consent and never infers it from tone or silence (INV-2). This deterministic rule is specified (HLD §13.4); it is unchanged by this node.",
+  "stub_note": "The evaluation MECHANISM is specified and full (HLD §1.2), but the policy bundle has not passed the Privacy-Officer C3 review gate in Phase One, so it is marked stub (INV-12 keeps it out of production). Retention/expiry durations are open (Q-10).",
+  "fail_mode": "fail_closed",
+  "change_class": "C3",
+  "owner": "Privacy Officer",
+  "enforces_invariants": [
+    "INV-2"
+  ],
+  "evaluated_by": [
+    "EL-PDP-CONSENT",
+    "EL-BROKER"
+  ],
+  "data_classes": [
+    "DC-CONSENT-RECORD"
+  ],
+  "contract_ref": "consent_record.v1",
+  "source": {
+    "doc": "HLD",
+    "doc_version": "v0.1",
+    "ref": "§6.3 / §13.4"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0.0",
+  "content_class": "stub",
+  "status": "active",
+  "id": "PL-TOOL-AUTH",
+  "name": "tool_authorization",
+  "title": "Tool authorization",
+  "decision_point": "tool authorization (HLD §6.3 / §7.4)",
+  "decision_values": [
+    "PERMIT",
+    "DENY (+ security event)"
+  ],
+  "inputs": [
+    {
+      "name": "proposed_tool"
+    },
+    {
+      "name": "session_capability_token",
+      "source": "resolved by the broker from session identity"
+    }
+  ],
+  "rule": "PERMIT only if the tool is present in the session capability token's allow-list, within its per-tool invocation budget, unexpired, in the correct jurisdiction, and within the tier ceiling; else DENY and raise a security telemetry event (T-5). There is no dynamic tool registration. This deterministic rule is specified (HLD §7.4); unchanged by this node.",
+  "stub_note": "The authorization MECHANISM is specified and full; marked stub because the signed tool-manifest bundle has not passed the Security+Architect C3 review gate in Phase One (INV-12 keeps it out of production).",
+  "fail_mode": "fail_closed",
+  "change_class": "C3",
+  "owner": "Security + Architect",
+  "enforces_invariants": [
+    "INV-4"
+  ],
+  "evaluated_by": [
+    "EL-BROKER",
+    "EL-CAPTOK"
+  ],
+  "source": {
+    "doc": "HLD",
+    "doc_version": "v0.1",
+    "ref": "§7.4 / FRS §6.12"
+  }
+}

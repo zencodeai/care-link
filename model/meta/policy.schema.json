@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://care-link/model/meta/policy.schema.json",
+  "title": "CARE-Link Policy",
+  "description": "Meta-schema for a GOVERNED policy node in model/policies/ (CLAUDE.md §5 / §2). A policy describes a deterministic decision the PDP makes (HLD §6.3): its decision point, decision values, inputs, rule, fail mode, the invariants it enforces, and the elements that evaluate it. Phase One policy CONTENT is a clearly-marked stub (§1.4): `content_class` is `stub`, and any threshold/rule value the source leaves open stays open (do not invent it — §12). A policy node documents a decision shape; it must not change any decision outcome. INV-12 keeps stub policies out of production.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "schema_version", "name", "title", "decision_point", "decision_values", "inputs", "rule", "fail_mode", "enforces_invariants", "evaluated_by", "content_class", "change_class", "owner", "source", "status"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^PL-[A-Z0-9]+(?:-[A-Z0-9]+)*$" },
+    "schema_version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "name": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+    "title": { "type": "string", "minLength": 4 },
+    "decision_point": {
+      "type": "string",
+      "description": "The PDP sub-module this policy is (HLD §6.3): triage commitment, confidence/escalation, consent, disclosure, tool authorization."
+    },
+    "decision_values": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string" },
+      "description": "The outcomes this policy can return (e.g. PERMIT / DENY / REQUIRE_HUMAN, a committed tier, escalate / no-escalate), with obligations where relevant."
+    },
+    "inputs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name"],
+        "properties": {
+          "name": { "type": "string" },
+          "source": { "type": "string", "description": "Where the input comes from (a data class, contract field, or upstream policy)." },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "rule": {
+      "type": "string",
+      "description": "The decision rule. For specified deterministic rules (e.g. consent evaluation) this is the actual rule; for content that is stub in Phase One (triage tier set, disclosure/legal content) this states the stub and what it awaits — no invented thresholds (§12)."
+    },
+    "fail_mode": { "type": "string", "enum": ["fail_closed", "fail_open"] },
+    "content_class": {
+      "type": "string",
+      "enum": ["stub", "reviewed", "approved"],
+      "description": "Phase One is `stub` for every policy (nothing has passed the C2/C3 review gate). INV-12 blocks stub artefacts from promotion above demo."
+    },
+    "stub_note": {
+      "type": "string",
+      "description": "What is stubbed and what it awaits (clinical authorship, legal review, or governance review of an otherwise-specified mechanism)."
+    },
+    "change_class": {
+      "type": "string",
+      "enum": ["C0", "C1", "C2", "C3"],
+      "description": "Governance floor (HLD §10.1). Triage, thresholds, consent, disclosure, and tool permissions are C3."
+    },
+    "owner": { "type": "string", "description": "Governing owner per HLD §10.1 (e.g. Clinical Safety Lead, Privacy Officer)." },
+    "enforces_invariants": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^INV-(?:[1-9]|1[0-6])$" },
+      "uniqueItems": true,
+      "description": "Invariants this policy's decision enforces (may be empty if the policy maps to a requirement but no invariant)."
+    },
+    "evaluated_by": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "pattern": "^EL-[A-Z0-9]+(?:-[A-Z0-9]+)*$" },
+      "uniqueItems": true,
+      "description": "Elements that evaluate/enforce this policy (the PDP sub-module, the broker)."
+    },
+    "data_classes": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^DC-[A-Z0-9]+(?:-[A-Z0-9]+)*$" },
+      "uniqueItems": true
+    },
+    "contract_ref": { "type": "string", "pattern": "^[a-z][a-z0-9_]*\\.v[0-9]+$" },
+    "open_parameters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["parameter"],
+        "properties": {
+          "parameter": { "type": "string" },
+          "question_refs": {
+            "type": "array",
+            "items": { "type": "string", "pattern": "^(Q|AQ|P1Q)-[0-9]+$" }
+          }
+        }
+      },
+      "description": "Unresolved threshold/rule values, each with the open-question(s) that would close it. Do not invent values (§12)."
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["doc", "doc_version", "ref"],
+      "properties": {
+        "doc": { "type": "string", "enum": ["FRS", "SAD", "HLD"] },
+        "doc_version": { "type": "string" },
+        "ref": { "type": "string" }
+      }
+    },
+    "status": { "type": "string", "enum": ["active", "withdrawn"] }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "content_class": { "const": "stub" } } },
+      "then": { "required": ["stub_note"] }
+    },
+    {
+      "if": { "properties": { "fail_mode": { "const": "fail_open" } } },
+      "then": { "required": ["stub_note"] }
+    }
+  ]
+}

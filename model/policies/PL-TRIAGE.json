@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0.0",
+  "content_class": "stub",
+  "status": "active",
+  "id": "PL-TRIAGE",
+  "name": "triage_commitment",
+  "title": "Triage tier commitment",
+  "decision_point": "triage commitment (HLD §6.3)",
+  "decision_values": [
+    "committed_tier: one of T0..T4 (FR-B2)"
+  ],
+  "inputs": [
+    {
+      "name": "triage_features",
+      "source": "DC-TRIAGE-FEATURES",
+      "note": "prohibited features absent by contract (INV-10)"
+    },
+    {
+      "name": "tier_set_version"
+    }
+  ],
+  "rule": "Assign an authoritative tier from a versioned, clinician-authored tier set (T0-T4 shape, FR-B2), stamping the tier-set version used. Never emits diagnostic/determinative language (FR-B6). PHASE ONE STUB: tierset-stub-0.1, engineering-authored, watermarked NON_CLINICAL.",
+  "stub_note": "Clinical authorship and validation of the T0-T4 definitions are pending (Q-3). The Phase One stub proves the mechanism, not triage validity.",
+  "fail_mode": "fail_closed",
+  "change_class": "C3",
+  "owner": "Clinical Safety Lead",
+  "enforces_invariants": [
+    "INV-10"
+  ],
+  "evaluated_by": [
+    "EL-PDP",
+    "EL-TRIAGE-SCHEMA"
+  ],
+  "data_classes": [
+    "DC-TRIAGE-FEATURES"
+  ],
+  "open_parameters": [
+    {
+      "parameter": "T0-T4 tier definitions + clinical validation",
+      "question_refs": [
+        "Q-3"
+      ]
+    }
+  ],
+  "source": {
+    "doc": "HLD",
+    "doc_version": "v0.1",
+    "ref": "§6.3 / FRS §6.2"
+  }
+}

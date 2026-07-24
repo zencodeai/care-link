@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0.0",
+  "content_class": "stub",
+  "status": "active",
+  "id": "PL-DISCLOSURE",
+  "name": "disclosure",
+  "title": "Disclosure & authorization",
+  "decision_point": "disclosure (HLD §6.3)",
+  "decision_values": [
+    "PERMIT_DISCLOSURE",
+    "DENY",
+    "REQUIRE_HUMAN"
+  ],
+  "inputs": [
+    {
+      "name": "jurisdiction"
+    },
+    {
+      "name": "recipient"
+    },
+    {
+      "name": "consent_basis",
+      "source": "DC-CONSENT-RECORD"
+    },
+    {
+      "name": "compelled_flag"
+    },
+    {
+      "name": "subject_is_youth"
+    }
+  ],
+  "rule": "Encode jurisdiction-specific confidentiality limits and mandatory-reporting duties (FR-H4) as configuration; produce the plain-language confidentiality statement (FR-A7); log every compelled disclosure and, where lawful, surface it to the user. Youth-session content is not disclosed to the contacting adult without a recorded legal-and-consent basis (INV-16). PHASE ONE STUB: legal-stub-0.1 for two fictional jurisdictions.",
+  "stub_note": "Jurisdiction mandatory-reporting rules (FR-H4, Q-6) and youth disclosure rules (FR-I3, Q-12) are pending legal review; the Phase One content is a marked stub.",
+  "fail_mode": "fail_closed",
+  "change_class": "C3",
+  "owner": "Legal + Privacy",
+  "enforces_invariants": [
+    "INV-16"
+  ],
+  "evaluated_by": [
+    "EL-PDP"
+  ],
+  "data_classes": [
+    "DC-CONSENT-RECORD"
+  ],
+  "open_parameters": [
+    {
+      "parameter": "per-jurisdiction confidentiality + mandatory-reporting rules",
+      "question_refs": [
+        "Q-6"
+      ]
+    },
+    {
+      "parameter": "youth disclosure / mature-minor rules",
+      "question_refs": [
+        "Q-12"
+      ]
+    }
+  ],
+  "source": {
+    "doc": "HLD",
+    "doc_version": "v0.1",
+    "ref": "§6.3 / FRS §6.8"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0.0",
+  "content_class": "stub",
+  "status": "active",
+  "id": "PL-ESCALATION",
+  "name": "confidence_escalation",
+  "title": "Confidence & escalation",
+  "decision_point": "confidence/escalation (HLD §6.3)",
+  "decision_values": [
+    "escalate_to_human",
+    "no_escalation"
+  ],
+  "inputs": [
+    {
+      "name": "committed_tier"
+    },
+    {
+      "name": "confidence"
+    },
+    {
+      "name": "minor_flag"
+    },
+    {
+      "name": "complexity_duration"
+    },
+    {
+      "name": "suicidal_intent_with_plan"
+    }
+  ],
+  "rule": "Escalate to a human when any FR-F2 trigger holds: tier >= T2; suicidal intent with plan is expressed; agent confidence is below the configured threshold; the user is a minor; or defined complexity/duration limits are exceeded. Low confidence escalates rather than guesses (FR-B7). PHASE ONE STUB: threshold values are unset.",
+  "stub_note": "The confidence threshold (FR-B7/FR-F2) and the complexity/duration limits are unset in source; do not invent them.",
+  "fail_mode": "fail_closed",
+  "change_class": "C3",
+  "owner": "Clinical Safety Committee",
+  "enforces_invariants": [],
+  "evaluated_by": [
+    "EL-PDP"
+  ],
+  "open_parameters": [
+    {
+      "parameter": "confidence threshold for escalation",
+      "question_refs": [
+        "Q-5"
+      ]
+    },
+    {
+      "parameter": "complexity/duration escalation limits",
+      "question_refs": [
+        "Q-5"
+      ]
+    }
+  ],
+  "source": {
+    "doc": "HLD",
+    "doc_version": "v0.1",
+    "ref": "§6.3 / FRS §6.6"
+  }
+}
