@@ -1,0 +1,84 @@
+{
+  "schema_version": "1.0.0",
+  "status": "active",
+  "id": "proposal_envelope.v1",
+  "name": "proposal_envelope",
+  "version": 1,
+  "title": "Proposal envelope (model output to the broker)",
+  "direction": "Z2 -> Z3",
+  "description": "The runtime's structured output: candidate response, sourced response-claims, and proposed actions with their taint provenance (HLD §13.2). The model proposes; it never disposes.",
+  "producers": [
+    "EL-RT"
+  ],
+  "consumers": [
+    "EL-BROKER"
+  ],
+  "fields": [
+    {
+      "name": "envelope_id",
+      "type": "uuid",
+      "required": true
+    },
+    {
+      "name": "candidate_response",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "response_claims",
+      "type": "array<{claim_id,sourced_item_id}>",
+      "required": true,
+      "note": "Each user-visible claim must carry a sourced_item_id or the broker rejects the envelope (T-4/INV-3)."
+    },
+    {
+      "name": "proposed_actions",
+      "type": "array<{action_id,tool,parameters,derived_from_items,declared_purpose,idempotency_key}>",
+      "required": false
+    },
+    {
+      "name": "provisional_tier",
+      "type": "string",
+      "required": false,
+      "note": "Provisional only; the triage disposer commits the authoritative tier."
+    },
+    {
+      "name": "confidence",
+      "type": "number",
+      "required": false
+    }
+  ],
+  "preconditions": [
+    "Model output must validate against the proposal schema or the turn fails closed to a templated safe response (§6.2)."
+  ],
+  "postconditions": [
+    "The broker rejects the whole envelope if any response_claim lacks a sourced_item_id (T-4), or if any parameter's derived_from_items violates the taint rules (§7.3)."
+  ],
+  "error_taxonomy": [
+    {
+      "code": "schema_invalid",
+      "meaning": "Fails the proposal schema; replaced by a templated safe response."
+    },
+    {
+      "code": "unsourced_claim",
+      "meaning": "response_claim without sourced_item_id; envelope rejected (T-4/INV-3)."
+    },
+    {
+      "code": "taint_violation",
+      "meaning": "Action parameter derived from untrusted content; denied (§7.3/T-1)."
+    }
+  ],
+  "failure_mode": "fail_closed",
+  "degraded_behaviour": "Invalid or unsourced proposals are replaced by a templated safe response; no partial execution.",
+  "latency_budget": null,
+  "invariants_touched": [
+    "INV-1",
+    "INV-2",
+    "INV-3",
+    "INV-4"
+  ],
+  "source": {
+    "doc": "HLD",
+    "doc_version": "v0.1",
+    "ref": "§13.2"
+  }
+}

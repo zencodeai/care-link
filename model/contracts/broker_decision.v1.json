@@ -1,0 +1,95 @@
+{
+  "schema_version": "1.0.0",
+  "status": "active",
+  "id": "broker_decision.v1",
+  "name": "broker_decision",
+  "version": 1,
+  "title": "Broker decision (authorized result or typed denial)",
+  "direction": "Z3 -> Z2",
+  "description": "The broker's response to a proposal: a decision, reasons, obligations, an optionally-returned result re-tainted as untrusted, and the id of the audit event emitted before the result returns (HLD §13.5).",
+  "producers": [
+    "EL-BROKER"
+  ],
+  "consumers": [
+    "EL-RT"
+  ],
+  "fields": [
+    {
+      "name": "request_id",
+      "type": "uuid",
+      "required": true
+    },
+    {
+      "name": "decision",
+      "type": "enum(PERMIT|DENY|REQUIRE_HUMAN)",
+      "required": true
+    },
+    {
+      "name": "reasons",
+      "type": "array<string>",
+      "required": true
+    },
+    {
+      "name": "obligations",
+      "type": "array<string>",
+      "required": false
+    },
+    {
+      "name": "result",
+      "type": "object",
+      "required": false
+    },
+    {
+      "name": "result_label",
+      "type": "string",
+      "required": true,
+      "note": "Always 'untrusted': every downstream result returning to Z2 is re-tainted (§13.5)."
+    },
+    {
+      "name": "policy_versions",
+      "type": "object",
+      "required": false
+    },
+    {
+      "name": "audit_event_id",
+      "type": "uuid",
+      "required": true,
+      "note": "The audit event is emitted before this result is returned (INV-6)."
+    }
+  ],
+  "preconditions": [
+    "The broker has authenticated the caller (mTLS/SPIFFE), validated the request, verified the capability token, and evaluated policy (§6.3)."
+  ],
+  "postconditions": [
+    "result_label == 'untrusted' closes the tool-output injection path.",
+    "Exactly one conformant, hash-chained audit event (audit_event_id) is committed before the result is returned (INV-6)."
+  ],
+  "error_taxonomy": [
+    {
+      "code": "capability.tool_not_allowed",
+      "meaning": "Tool absent from the session token; DENY + security event (T-5/INV-4)."
+    },
+    {
+      "code": "consent.missing",
+      "meaning": "Consent-gated action without a matching record; DENY (INV-2)."
+    },
+    {
+      "code": "emergency.denied",
+      "meaning": "Machine-actor request to an emergency target; DENY + security event (INV-1)."
+    }
+  ],
+  "failure_mode": "fail_closed",
+  "degraded_behaviour": "On policy or downstream-service failure the broker returns DENY; no action executes.",
+  "latency_budget": null,
+  "invariants_touched": [
+    "INV-1",
+    "INV-2",
+    "INV-4",
+    "INV-6"
+  ],
+  "source": {
+    "doc": "HLD",
+    "doc_version": "v0.1",
+    "ref": "§13.5"
+  }
+}

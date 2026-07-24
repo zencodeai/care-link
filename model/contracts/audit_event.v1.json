@@ -1,0 +1,149 @@
+{
+  "schema_version": "1.0.0",
+  "status": "active",
+  "id": "audit_event.v1",
+  "name": "audit_event",
+  "version": 1,
+  "title": "Audit event (append-only, hash-chained)",
+  "direction": "Z3/Z4 -> Z6",
+  "description": "The single canonical audit event covering policy decisions, tool invocations, data access, consent changes, transmissions, security and governance actions. Append-only, hash-chained, digests by default (HLD §13.3, §9.2-9.3).",
+  "producers": [
+    "EL-BROKER",
+    "EL-REFER"
+  ],
+  "consumers": [
+    "EL-AUDIT"
+  ],
+  "fields": [
+    {
+      "name": "event_id",
+      "type": "uuid",
+      "required": true
+    },
+    {
+      "name": "seq",
+      "type": "integer",
+      "required": true
+    },
+    {
+      "name": "prev_hash",
+      "type": "sha256",
+      "required": true,
+      "note": "Hash-chain link (§9.2)."
+    },
+    {
+      "name": "hash",
+      "type": "sha256",
+      "required": true
+    },
+    {
+      "name": "occurred_at",
+      "type": "iso8601",
+      "required": true
+    },
+    {
+      "name": "trace_id",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "session_ref",
+      "type": "opaque-string",
+      "required": true
+    },
+    {
+      "name": "environment",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "actor",
+      "type": "object{type,id,auth_method,assurance}",
+      "required": true
+    },
+    {
+      "name": "on_behalf_of",
+      "type": "object{type,ref}",
+      "required": false
+    },
+    {
+      "name": "action",
+      "type": "object{category,name}",
+      "required": true
+    },
+    {
+      "name": "target",
+      "type": "object{kind,ref}",
+      "required": false
+    },
+    {
+      "name": "decision",
+      "type": "object{value,policy_id,policy_version,reasons,obligations}",
+      "required": false
+    },
+    {
+      "name": "consent_ref",
+      "type": "uuid|null",
+      "required": false
+    },
+    {
+      "name": "inputs_digest",
+      "type": "sha256",
+      "required": true,
+      "note": "Digest, not content (§9.3)."
+    },
+    {
+      "name": "outputs_digest",
+      "type": "sha256",
+      "required": true
+    },
+    {
+      "name": "versions",
+      "type": "object{model,prompt,policy_bundle,triage_logic,directory_snapshot,jurisdiction_config}",
+      "required": true
+    },
+    {
+      "name": "jurisdiction",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "data_classes",
+      "type": "array<string>",
+      "required": true
+    },
+    {
+      "name": "severity",
+      "type": "enum(info|security|critical)",
+      "required": true
+    }
+  ],
+  "preconditions": [
+    "Written through the dedicated writer identity that no human role can assume (§9.2)."
+  ],
+  "postconditions": [
+    "Append-only and hash-chained; committed before the consequential result is returned (INV-6).",
+    "Stores digests by default, not conversation content (§9.3)."
+  ],
+  "error_taxonomy": [
+    {
+      "code": "schema_invalid",
+      "meaning": "Event fails the audit schema; the consequential result is withheld (INV-6, fail closed)."
+    },
+    {
+      "code": "chain_break",
+      "meaning": "prev_hash does not link the chain; integrity alarm."
+    }
+  ],
+  "failure_mode": "fail_closed",
+  "degraded_behaviour": "If the event cannot commit, the consequential result is withheld (audit-before-feature, PP-4/INV-6).",
+  "latency_budget": null,
+  "invariants_touched": [
+    "INV-6"
+  ],
+  "source": {
+    "doc": "HLD",
+    "doc_version": "v0.1",
+    "ref": "§13.3"
+  }
+}

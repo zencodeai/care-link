@@ -1,0 +1,118 @@
+{
+  "schema_version": "1.0.0",
+  "status": "active",
+  "id": "consent_record.v1",
+  "name": "consent_record",
+  "version": 1,
+  "title": "Consent record (append-only ledger entry)",
+  "direction": "Z4 (consent ledger) -> disposer",
+  "description": "A granular, revocable, per-purpose consent record. The authority for every consent-gated action; evaluation is an exact match on purpose and recipient, a superset check on fields, and a validity window (HLD §13.4, §8.5).",
+  "producers": [
+    "EL-LEDGER"
+  ],
+  "consumers": [
+    "EL-PDP-CONSENT"
+  ],
+  "fields": [
+    {
+      "name": "consent_id",
+      "type": "uuid",
+      "required": true
+    },
+    {
+      "name": "subject_ref",
+      "type": "opaque-string",
+      "required": true
+    },
+    {
+      "name": "granted_by",
+      "type": "object{type,ref,assurance}",
+      "required": true
+    },
+    {
+      "name": "purpose",
+      "type": "string",
+      "required": true,
+      "note": "Exact-match key in evaluation."
+    },
+    {
+      "name": "recipient",
+      "type": "object{kind,ref}",
+      "required": true,
+      "note": "Exact-match key in evaluation."
+    },
+    {
+      "name": "data_fields",
+      "type": "array<string>",
+      "required": true,
+      "note": "Requested fields must be a subset of these."
+    },
+    {
+      "name": "basis",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "channel_of_capture",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "granted_at",
+      "type": "iso8601",
+      "required": true
+    },
+    {
+      "name": "expires_at",
+      "type": "iso8601",
+      "required": true
+    },
+    {
+      "name": "revoked_at",
+      "type": "iso8601|null",
+      "required": false,
+      "note": "Revocation is a new record, not an in-place edit (§8.5)."
+    },
+    {
+      "name": "scope_hash",
+      "type": "sha256",
+      "required": true
+    },
+    {
+      "name": "session_ref",
+      "type": "opaque-string",
+      "required": true
+    }
+  ],
+  "preconditions": [
+    "Append-only ledger; the model never writes to it and never infers consent from tone or silence (INV-2)."
+  ],
+  "postconditions": [
+    "Evaluation = exact match on purpose and recipient, superset check on data_fields, plus validity window; anything else is DENY (§13.4)."
+  ],
+  "error_taxonomy": [
+    {
+      "code": "no_match",
+      "meaning": "No record matching purpose/recipient/fields/window; DENY (INV-2)."
+    },
+    {
+      "code": "expired",
+      "meaning": "now >= expires_at, or revoked_at set; DENY."
+    },
+    {
+      "code": "scope_mismatch",
+      "meaning": "Requested fields are not a subset of data_fields; DENY."
+    }
+  ],
+  "failure_mode": "fail_closed",
+  "degraded_behaviour": "Absent or unreadable ledger; the consent-gated action is denied (fail closed).",
+  "latency_budget": null,
+  "invariants_touched": [
+    "INV-2"
+  ],
+  "source": {
+    "doc": "HLD",
+    "doc_version": "v0.1",
+    "ref": "§13.4"
+  }
+}

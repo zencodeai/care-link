@@ -1,0 +1,117 @@
+{
+  "schema_version": "1.0.0",
+  "status": "active",
+  "id": "turn_envelope.v1",
+  "name": "turn_envelope",
+  "version": 1,
+  "title": "Turn envelope (labelled context delivered to the runtime)",
+  "direction": "Z1/Z3 -> Z2",
+  "description": "The per-turn envelope the runtime receives: labelled context items, assessment state, committed tier, capability summary and version stamps. Labels are attached by the envelope builder and are not model-editable (HLD §13.1, §7.2).",
+  "producers": [
+    "EL-EDGE-SGW",
+    "EL-BROKER"
+  ],
+  "consumers": [
+    "EL-RT",
+    "EL-ASM"
+  ],
+  "fields": [
+    {
+      "name": "envelope_id",
+      "type": "uuid",
+      "required": true
+    },
+    {
+      "name": "session_ref",
+      "type": "opaque-string",
+      "required": true
+    },
+    {
+      "name": "turn_index",
+      "type": "integer",
+      "required": true
+    },
+    {
+      "name": "channel",
+      "type": "enum(web|sms|voice)",
+      "required": true
+    },
+    {
+      "name": "jurisdiction",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "role",
+      "type": "enum(carer|pid|professional|unknown)",
+      "required": true
+    },
+    {
+      "name": "assessment_state",
+      "type": "object{captured,unknown,deferred}",
+      "required": true
+    },
+    {
+      "name": "committed_tier",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "capability_summary",
+      "type": "array<string>",
+      "required": false,
+      "note": "Summary only; the capability token itself never travels to Z2 (§7.4)."
+    },
+    {
+      "name": "context_items",
+      "type": "array<{item_id,label,content|content_ref,provenance}>",
+      "required": true,
+      "note": "label in {system,sourced,structured,untrusted}; attached at Z1/Z3, not editable by the model (§7.2)."
+    },
+    {
+      "name": "versions",
+      "type": "object{prompt,policy_bundle,triage_logic,jurisdiction_config}",
+      "required": true
+    },
+    {
+      "name": "environment",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "population",
+      "type": "string",
+      "required": true,
+      "note": "'synthetic' required in demo (§11.1)."
+    }
+  ],
+  "preconditions": [
+    "Context-item labels are attached by the envelope builder at Z1/Z3 and are not model-editable (§7.2).",
+    "No untrusted item occupies a system-instruction position (§7.2)."
+  ],
+  "postconditions": [
+    "The runtime receives only labelled context and returns a proposal_envelope, or the turn fails closed to a templated safe response."
+  ],
+  "error_taxonomy": [
+    {
+      "code": "schema_invalid",
+      "meaning": "Envelope fails the turn schema; turn fails closed to a templated safe response."
+    },
+    {
+      "code": "missing_population",
+      "meaning": "population absent in demo; session refused (§11.1)."
+    }
+  ],
+  "failure_mode": "fail_closed",
+  "degraded_behaviour": "On envelope-build failure the session gateway routes the user to the static fallback path rather than dropping them (INV-8, INV-14).",
+  "latency_budget": "first response <= 2s p95 (NFR-5)",
+  "invariants_touched": [
+    "INV-3",
+    "INV-6"
+  ],
+  "source": {
+    "doc": "HLD",
+    "doc_version": "v0.1",
+    "ref": "§13.1"
+  }
+}
