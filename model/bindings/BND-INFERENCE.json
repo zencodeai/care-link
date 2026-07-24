@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0.0",
+  "binding_state": "unbound",
+  "target_technology": null,
+  "status": "active",
+  "id": "BND-INFERENCE",
+  "name": "inference",
+  "title": "Model inference endpoint",
+  "binds": [
+    "EL-RT"
+  ],
+  "concern": "The inference provider/endpoint: Canadian-region processing, no retention, no training on submitted content.",
+  "decision_ref": [
+    "P1Q-3"
+  ],
+  "realizes": "An inference binding (endpoint + region + contractual terms), separately audited egress path.",
+  "source": {
+    "doc": "HLD",
+    "doc_version": "v0.1",
+    "ref": "§7.8 / P1Q-3"
+  }
+}

@@ -73,7 +73,7 @@ flowchart LR
   subgraph enforcer["enforcer"]
     EL_BROKER["EL-BROKER<br/>Tool broker / policy enforcemen..."]
     EL_EGRESS["EL-EGRESS<br/>Egress proxy + allow/deny-list"]
-    EL_MESH["EL-MESH<br/>Service mesh + SPIFFE authz + n..."]
+    EL_MESH["EL-MESH<br/>Service mesh + workload-identit..."]
     EL_YOUTH["EL-YOUTH<br/>Youth safeguarding path"]
   end
   subgraph disposer["disposer"]
@@ -254,7 +254,7 @@ flowchart LR
   end
   subgraph CROSS["CROSS"]
     EL_EGRESS["EL-EGRESS<br/>Egress proxy + allow/deny-list"]
-    EL_MESH["EL-MESH<br/>Service mesh + SPIFFE authz + n..."]
+    EL_MESH["EL-MESH<br/>Service mesh + workload-identit..."]
   end
   EL_ASM --> EL_BROKER
   EL_BROKER --> EL_PDP
@@ -384,7 +384,7 @@ flowchart LR
     EL_GATE["EL-GATE<br/>Release gating service"]
     EL_JCFG["EL-JCFG<br/>Jurisdiction config service"]
     EL_KILL["EL-KILL<br/>Kill switch & safe-mode controller"]
-    EL_MESH["EL-MESH<br/>Service mesh + SPIFFE authz + n..."]
+    EL_MESH["EL-MESH<br/>Service mesh + workload-identit..."]
     EL_VER["EL-VER<br/>Artefact & version registry"]
   end
   subgraph external["external"]

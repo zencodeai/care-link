@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0.0",
+  "binding_state": "unbound",
+  "target_technology": null,
+  "status": "active",
+  "id": "BND-RESIDENCY",
+  "name": "residency",
+  "title": "Cloud + Canadian regions",
+  "binds": [
+    "NFR-1",
+    "EL-STATIC"
+  ],
+  "concern": "Cloud provider and the two Canadian regions; account/subscription separation per trust domain; all data and inference in Canada (FR-H3).",
+  "decision_ref": [
+    "P1Q-1"
+  ],
+  "realizes": "The region/account topology (per-trust-domain accounts) the deployment binds to.",
+  "source": {
+    "doc": "HLD",
+    "doc_version": "v0.1",
+    "ref": "§12.2"
+  }
+}

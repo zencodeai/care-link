@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0.0",
+  "binding_state": "unbound",
+  "target_technology": null,
+  "status": "active",
+  "id": "BND-POLICY-ENGINE",
+  "name": "policy_engine",
+  "title": "Deterministic policy engine + bundle signing",
+  "binds": [
+    "EL-PDP",
+    "PL-TRIAGE",
+    "PL-ESCALATION",
+    "PL-CONSENT",
+    "PL-DISCLOSURE",
+    "PL-TOOL-AUTH"
+  ],
+  "concern": "The engine that compiles and evaluates model/policies/ as a signed, versioned bundle.",
+  "candidates": [
+    "OPA/Rego",
+    "Cedar"
+  ],
+  "decision_ref": [
+    "P1Q-2"
+  ],
+  "realizes": "A compiled, signed policy bundle emitted from model/policies/.",
+  "source": {
+    "doc": "HLD",
+    "doc_version": "v0.1",
+    "ref": "§6.3 / P1Q-2"
+  }
+}

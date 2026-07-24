@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0.0",
+  "binding_state": "unbound",
+  "target_technology": null,
+  "status": "active",
+  "id": "BND-SIGNING",
+  "name": "signing",
+  "title": "Artefact signing + admission control",
+  "binds": [
+    "EL-VER",
+    "EL-GATE"
+  ],
+  "concern": "Signing of artefacts/policy bundles and admission control refusing unsigned/unattested images.",
+  "decision_ref": [
+    "P1Q-2"
+  ],
+  "realizes": "The signing + admission-control configuration for the supply chain (§12.4).",
+  "source": {
+    "doc": "HLD",
+    "doc_version": "v0.1",
+    "ref": "§12.4"
+  }
+}

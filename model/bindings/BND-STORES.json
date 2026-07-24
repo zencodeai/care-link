@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0.0",
+  "binding_state": "unbound",
+  "target_technology": null,
+  "status": "active",
+  "id": "BND-STORES",
+  "name": "stores",
+  "title": "Data stores + retention engine",
+  "binds": [
+    "EL-STORES",
+    "EL-LEDGER",
+    "EL-AUDIT",
+    "DC-SESSION",
+    "DC-CONSENT-RECORD",
+    "DC-AUDIT-EVENT"
+  ],
+  "concern": "Encrypted, Canadian-region stores with customer-managed keys and a retention engine keyed on data class + purpose (WORM/object-lock for the audit store).",
+  "decision_ref": [
+    "P1Q-1",
+    "P1Q-6"
+  ],
+  "realizes": "Store provisioning + the retention-engine configuration for the data classes.",
+  "source": {
+    "doc": "HLD",
+    "doc_version": "v0.1",
+    "ref": "§11.2"
+  }
+}

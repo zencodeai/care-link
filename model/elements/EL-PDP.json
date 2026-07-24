@@ -7,7 +7,7 @@
   "plane": "safety_core",
   "trust_posture": "trusted_authority",
   "enforcement_class": "deterministic_service",
-  "description": "Policy engine (OPA/Rego or Cedar) loaded with a signed, versioned policy bundle. Emits PERMIT / DENY / REQUIRE_HUMAN with structured reasons and obligations. Sub-modules: triage commitment, confidence/escalation, consent, disclosure, tool authorization.",
+  "description": "A deterministic policy engine loaded with a signed, versioned policy bundle. Emits PERMIT / DENY / REQUIRE_HUMAN with structured reasons and obligations. Sub-modules: triage commitment, confidence/escalation, consent, disclosure, tool authorization. (Engine choice is a binding — BND-POLICY-ENGINE.)",
   "responsibilities": [
     "Evaluate policy as signed data, not code",
     "Own policy-relevant fields deterministically (T-3)"

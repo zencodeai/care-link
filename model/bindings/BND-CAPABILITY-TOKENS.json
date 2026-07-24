@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0.0",
+  "binding_state": "unbound",
+  "target_technology": null,
+  "status": "active",
+  "id": "BND-CAPABILITY-TOKENS",
+  "name": "capability_tokens",
+  "title": "Capability-token manifest",
+  "binds": [
+    "EL-CAPTOK",
+    "INV-4"
+  ],
+  "concern": "Per-session capability-token issuance and the tool manifest.",
+  "decision_ref": [
+    "P1Q-2"
+  ],
+  "realizes": "A capability-token manifest generated from the tool graph (INV-4).",
+  "source": {
+    "doc": "HLD",
+    "doc_version": "v0.1",
+    "ref": "§7.4"
+  }
+}

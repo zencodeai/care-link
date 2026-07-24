@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://care-link/model/meta/binding.schema.json",
+  "title": "CARE-Link Binding",
+  "description": "Meta-schema for a node in model/bindings/ — the ONLY technology-aware layer (CLAUDE.md §4). A binding maps a technology-free model concept (an element, contract, data class, invariant, or requirement) onto concrete technology. It is the one place a framework/cloud/library name may appear. A binding is `unbound` until its gating open-question (P1Q-*) is decided; while unbound its `target_technology` is null and candidates are only advisory. Swapping infrastructure must be a binding change with zero model diff.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "schema_version", "name", "title", "binds", "concern", "binding_state", "target_technology", "decision_ref", "realizes", "source", "status"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^BND-[A-Z0-9]+(?:-[A-Z0-9]+)*$" },
+    "schema_version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "name": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+    "title": { "type": "string", "minLength": 4 },
+    "binds": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "pattern": "^(EL-[A-Z0-9-]+|INV-(?:[1-9]|1[0-6])|FR-[A-L][0-9]+[a-z]?|NFR-[0-9]+[a-z]?|DC-[A-Z0-9-]+|PL-[A-Z0-9-]+)$" },
+      "uniqueItems": true,
+      "description": "The technology-free model nodes this binding realizes. Each must resolve."
+    },
+    "concern": { "type": "string", "description": "What is being bound, in prose." },
+    "binding_state": {
+      "type": "string",
+      "enum": ["unbound", "bound"],
+      "description": "unbound = the technology decision is open (see decision_ref); bound = a technology has been chosen."
+    },
+    "target_technology": {
+      "type": ["string", "null"],
+      "description": "The chosen technology (non-null iff bound; null while unbound). This field — and this layer alone — may name a framework/cloud/library."
+    },
+    "candidates": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Advisory candidate technologies while unbound (naming them here is allowed; they are not a decision)."
+    },
+    "decision_ref": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "pattern": "^(Q|AQ|P1Q)-[0-9]+$" },
+      "description": "The open question(s) that must close before this can be bound."
+    },
+    "realizes": { "type": "string", "description": "The concrete artefact this binding will let the generators emit (e.g. a network policy, a signed policy bundle)." },
+    "rationale": { "type": "string" },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["doc", "doc_version", "ref"],
+      "properties": {
+        "doc": { "type": "string", "enum": ["FRS", "SAD", "HLD"] },
+        "doc_version": { "type": "string" },
+        "ref": { "type": "string" }
+      }
+    },
+    "status": { "type": "string", "enum": ["active", "withdrawn"] }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "binding_state": { "const": "unbound" } } },
+      "then": { "properties": { "target_technology": { "type": "null" } } }
+    },
+    {
+      "if": { "properties": { "binding_state": { "const": "bound" } } },
+      "then": { "properties": { "target_technology": { "type": "string", "minLength": 1 } } }
+    }
+  ]
+}

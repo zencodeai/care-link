@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0.0",
+  "binding_state": "unbound",
+  "target_technology": null,
+  "status": "active",
+  "id": "BND-NETWORK-POLICY",
+  "name": "network_policy",
+  "title": "Z2 egress / zone network policy",
+  "binds": [
+    "INV-5",
+    "EL-EGRESS",
+    "EL-MESH"
+  ],
+  "concern": "Deny-by-default zone boundaries and Z2 zero-egress (INV-5); the §5.2 permitted flows.",
+  "candidates": [
+    "Kubernetes NetworkPolicy",
+    "cloud security groups"
+  ],
+  "decision_ref": [
+    "P1Q-1"
+  ],
+  "realizes": "A network policy denying all Z2 egress except the broker (INV-5), plus the §5.2 zone flows — generated from the authority edge graph.",
+  "source": {
+    "doc": "HLD",
+    "doc_version": "v0.1",
+    "ref": "§5.2 / §12.6"
+  }
+}
