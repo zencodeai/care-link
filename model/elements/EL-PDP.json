@@ -41,7 +41,7 @@
       "ref": "§6.3"
     }
   ],
-  "authority_class": "enforcer",
+  "authority_class": "disposer",
   "consumes": [
     "EL-AUDIT"
   ]

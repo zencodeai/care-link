@@ -98,16 +98,20 @@ Chosen: **build the type system**, `§3`-faithful (do not invent values). Applie
 - **Finding B — 5 `enforcer -> enforcer` edges §3's graph does not permit.**
   `EL-BROKER -> {EL-PDP, EL-GUARD, EL-CAPTOK}` and `EL-YOUTH -> {EL-PDP,
   EL-PDP-CONSENT}`. §3 allows `enforcer -> sourced_truth, human_authority, observer`
-  only, so the PEP/PDP (and youth-policy) composition is not expressible. **Owner
-  decision needed:** either amend §3's edge graph to admit an intra-enforcement edge,
-  or split broker/PDP/guard into distinct sub-classes. Surfaced, not auto-resolved.
+  only, so the PEP/PDP (and youth-policy) composition is not expressible.
+  **RESOLVED by ADR-7 (2026-07-24):** the owner split `enforcer` into `enforcer` (PEP)
+  and `disposer` (decision point); the typecheck now reports 0 edge findings.
 
-### Remaining phase (not built here)
+### Remaining phase — DEFERRED to bindings (2026-07-24)
 
 The generators §3 promises — network policy / mesh authorization / capability-token
-manifests, and a *generated* INV-5 test, emitted from the edge graph — remain a
-defined next step (they belong under `generated/iac`, `generated/tests`). INV-5 is
-still enforced today via `enforcement_class` on the elements, as before.
+manifests emitted from the edge graph — are **technology-specific**, so per §4 they
+belong to `model/bindings/` and depend on binding decisions that are **open**
+(P1Q-1 cloud/regions, P1Q-2 policy engine + mesh). Decision: **defer them until those
+bindings are set**, to keep the model technology-free. A *generated INV-5 test* (the
+"proposer/Z2 reaches only the broker" assertion) is derivable from the graph without
+bindings and may be built ahead of the concrete IaC when desired. INV-5 remains
+enforced today via `enforcement_class` on the elements, as before.
 
 ## Related
 

@@ -738,9 +738,10 @@ SCHEMA_VERSION = "1.0.0"
 # stores, schema contract, test doubles) are intentionally unclassed (design finding).
 AUTHORITY = {
     "EL-RT": "proposer", "EL-PRE": "proposer", "EL-ASM": "proposer",
-    "EL-BROKER": "enforcer", "EL-GUARD": "enforcer", "EL-PDP": "enforcer",
-    "EL-PDP-CONSENT": "enforcer", "EL-CAPTOK": "enforcer", "EL-CONT": "enforcer",
-    "EL-EGRESS": "enforcer", "EL-MESH": "enforcer", "EL-YOUTH": "enforcer",
+    # enforcer = enforcement point (PEP / choke point); disposer = decision point (ADR-7)
+    "EL-BROKER": "enforcer", "EL-EGRESS": "enforcer", "EL-MESH": "enforcer", "EL-YOUTH": "enforcer",
+    "EL-GUARD": "disposer", "EL-PDP": "disposer", "EL-PDP-CONSENT": "disposer",
+    "EL-CAPTOK": "disposer", "EL-CONT": "disposer",
     "EL-SDIR": "sourced_truth", "EL-LEGAL": "sourced_truth", "EL-PLAN": "sourced_truth",
     "EL-RAT": "sourced_truth",
     "EL-QUEUE": "human_authority", "EL-HANDOFF": "human_authority",

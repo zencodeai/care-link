@@ -106,8 +106,8 @@
     },
     "authority_class": {
       "type": "string",
-      "enum": ["proposer", "enforcer", "sourced_truth", "human_authority", "fallback", "control", "observer"],
-      "description": "CLAUDE.md §3 authority role. Optional and §3-faithful (ADR-5): present only on authority-bearing nodes; passive nodes (edge/channel, data stores, schema contracts, test doubles) omit it and are recorded as a design finding. Closed set — do not invent values."
+      "enum": ["proposer", "enforcer", "disposer", "sourced_truth", "human_authority", "fallback", "control", "observer"],
+      "description": "CLAUDE.md §3 authority role. Optional and §3-faithful (ADR-5): present only on authority-bearing nodes; passive nodes (edge/channel, data stores, schema contracts, test doubles) omit it and are recorded as a design finding. Closed set (8 classes; `enforcer`=enforcement point, `disposer`=decision point, split per ADR-7) — do not invent values."
     },
     "consumes": {
       "type": "array",

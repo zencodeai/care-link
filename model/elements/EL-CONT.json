@@ -35,7 +35,7 @@
       "ref": "§10.2"
     }
   ],
-  "authority_class": "enforcer",
+  "authority_class": "disposer",
   "consumes": [
     "EL-AUDIT"
   ]

@@ -71,7 +71,8 @@ Do not invent new values; if a node does not fit, that is a design finding — r
 | Class | May | May never |
 |---|---|---|
 | `proposer` | Compute, compose language, request actions | Authorize, execute, or reach any network destination except the broker |
-| `enforcer` | Hold final authority; return PERMIT / DENY / REQUIRE_HUMAN | Delegate its decision to a `proposer` |
+| `enforcer` | Hold the sole enforcement choke point between a `proposer` and the authority domain; route proposals to `disposer`s and execute permitted actions with its own credentials | Originate a decision, or be bypassed by a `proposer` |
+| `disposer` | Hold final authority over a decision; return PERMIT / DENY / REQUIRE_HUMAN | Delegate its decision to a `proposer`, or execute/route actions itself |
 | `sourced_truth` | Return facts with provenance and freshness | Originate a service, legal, or protocol fact |
 | `human_authority` | Act on a named, authenticated human actor's authorization | Act on a machine actor's request |
 | `fallback` | Serve pre-approved static content | Depend on **anything** else in this model |
@@ -83,11 +84,12 @@ an error, not a warning:
 
 ```
 proposer      -> enforcer                       (only)
-enforcer      -> sourced_truth, human_authority, observer
+enforcer      -> disposer, sourced_truth, human_authority, observer
+disposer      -> sourced_truth, observer
 sourced_truth -> observer
 human_authority -> observer
 fallback      -> (nothing)
-control       -> proposer, enforcer, sourced_truth, human_authority
+control       -> proposer, enforcer, disposer, sourced_truth, human_authority
 control       -X-> fallback                     (forbidden: kill must not silence help)
 anything      -> observer                        (always permitted)
 ```

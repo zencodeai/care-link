@@ -21,11 +21,12 @@ OUT = ROOT / "generated" / "traceability" / "authority-graph.md"
 # §3 legal edge graph: source class -> set of permitted target classes.
 LEGAL = {
     "proposer": {"enforcer", "observer"},
-    "enforcer": {"sourced_truth", "human_authority", "observer"},
+    "enforcer": {"disposer", "sourced_truth", "human_authority", "observer"},
+    "disposer": {"sourced_truth", "observer"},
     "sourced_truth": {"observer"},
     "human_authority": {"observer"},
     "fallback": set(),                                   # depends on nothing
-    "control": {"proposer", "enforcer", "sourced_truth", "human_authority", "observer"},
+    "control": {"proposer", "enforcer", "disposer", "sourced_truth", "human_authority", "observer"},
     "observer": set(),                                   # sink
 }
 CLASSES = set(LEGAL)
@@ -86,16 +87,19 @@ for i in unclassed:
 w()
 w("## Design finding B — edges §3's legal graph does not permit")
 w()
-if any("not permitted" in f for f in findings):
-    w("The PEP/PDP and youth-policy composition produces **enforcer -> enforcer** edges, "
-      "which §3's edge graph does not express (`enforcer -> sourced_truth, human_authority, "
-      "observer` only). This is a genuine §3 finding: either the graph should admit an "
-      "intra-enforcement edge, or broker/PDP/guard should carry distinct sub-classes. "
-      "Raised for the source/agreement owner; not auto-resolved.")
+if not findings:
+    w("None — every declared authority edge is legal under §3's graph. The "
+      "`enforcer`/`disposer` split (ADR-7) resolved the PEP/decision-point composition "
+      "that previously produced illegal `enforcer -> enforcer` edges.")
     w()
-for f in findings:
-    w(f"- {f}")
-w()
+else:
+    if any("not permitted" in f for f in findings):
+        w("Edges §3's legal graph does not permit are listed below; raised for the "
+          "source/agreement owner, not auto-resolved.")
+        w()
+    for f in findings:
+        w(f"- {f}")
+    w()
 if hard:
     w("## HARD errors (block)")
     w()
