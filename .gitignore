@@ -16,3 +16,5 @@ venv/
 # --- scratch ---
 *.tmp
 tmp/
+# diagnostic/scratch files (e.g. .__unlink_test) — never commit
+.__*
