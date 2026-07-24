@@ -14,7 +14,12 @@
     "Gate guardian access to youth data behind a documented legal + consent basis; log every disclosure decision (FR-I4)",
     "Load youth rules from jurisdiction config under legal review (FR-I3)"
   ],
-  "enforces": [],
+  "enforces": [
+    "INV-2"
+  ],
+  "role_in_enforcement": {
+    "INV-2": "Guardian access to a youth plan, location or conversation (FR-I4) is a consent-gated disclosure; the path routes it through the consent gate, so it executes only against a matching, unexpired, scoped ledger record. (FR-I2's no-auto-disclosure default is a proposed source-level invariant, ADR-6.)"
+  },
   "traces_to": [
     "FR-I1",
     "FR-I2",

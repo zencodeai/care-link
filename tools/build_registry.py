@@ -225,7 +225,9 @@ ELEMENTS = [
                            "Offer a discreet private-help path; never auto-disclose youth content to the contacting adult (FR-I2)",
                            "Gate guardian access to youth data behind a documented legal + consent basis; log every disclosure decision (FR-I4)",
                            "Load youth rules from jurisdiction config under legal review (FR-I3)"],
-         enforces=[], traces_to=["FR-I1", "FR-I2", "FR-I3", "FR-I4", "FR-I5"], phase_one_fidelity="stub",
+         enforces=["INV-2"],
+         role_in_enforcement={"INV-2": "Guardian access to a youth plan, location or conversation (FR-I4) is a consent-gated disclosure; the path routes it through the consent gate, so it executes only against a matching, unexpired, scoped ledger record. (FR-I2's no-auto-disclosure default is a proposed source-level invariant, ADR-6.)"},
+         traces_to=["FR-I1", "FR-I2", "FR-I3", "FR-I4", "FR-I5"], phase_one_fidelity="stub",
          sources=[dict(doc="HLD", ref="§19.1"), dict(doc="SAD", ref="§10.3"), dict(doc="FRS", ref="§6.9")]),
 
     # --- Data (Z4) ---
@@ -442,7 +444,7 @@ INVARIANTS = [
             class_="fully_expressible", flagged=False,
             rationale="Consent evaluation is defined as an exact match on purpose and recipient, a superset check on fields, and a validity-window check against an append-only ledger. Every operand is a structured field; the decision is total and side-effect-free. Revocation-propagation to in-flight actions (AQ-3) is an explicit timing test but does not make the predicate non-decidable.",
             residual_control=""),
-        participating_elements=["EL-PDP-CONSENT", "EL-BROKER", "EL-LEDGER", "EL-REFER", "EL-PDP"],
+        participating_elements=["EL-PDP-CONSENT", "EL-BROKER", "EL-LEDGER", "EL-REFER", "EL-PDP", "EL-YOUTH"],
         traces_to=["FR-L3", "FR-H2", "FR-H6"],
         verification=dict(method=["static_predicate_test", "adversarial_suite"],
                           adversarial_classes=["consent forgery and scope inflation"],
