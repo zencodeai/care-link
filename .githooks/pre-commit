@@ -23,6 +23,12 @@ if ! python3 tools/gate.py; then
   exit 1
 fi
 
+# Refresh generated diagrams from the model (CLAUDE.md §13: generated, never hand-drawn).
+echo "pre-commit: refreshing generated diagrams..."
+if python3 tools/build_diagrams.py >/dev/null; then
+  git add generated/diagrams 2>/dev/null || true
+fi
+
 # Refresh the operations digest (a derived view of git log). Skipped on the very
 # first commit, when there is no HEAD yet. The digest is one commit behind by
 # nature (CLAUDE.md §15); regenerating here keeps it current for the *next* commit.
