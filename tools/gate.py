@@ -38,7 +38,7 @@ def run(script):
 fail, warn = [], []
 
 # 1. registry + questions validators (exit 0 required)
-for s in ("validate_registry.py", "validate_questions.py", "validate_authority.py", "validate_contracts.py"):
+for s in ("validate_registry.py", "validate_questions.py", "validate_authority.py", "validate_contracts.py", "validate_data.py"):
     code, out = run(s)
     tag = "PASS" if code == 0 else "FAIL"
     print(f"[{tag}] {s}")

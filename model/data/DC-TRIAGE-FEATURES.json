@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0.0",
+  "status": "active",
+  "id": "DC-TRIAGE-FEATURES",
+  "name": "triage_features",
+  "title": "Triage feature inputs",
+  "sensitivity": "high",
+  "attributes": [
+    {
+      "name": "situation_factors",
+      "type": "object",
+      "optional": false,
+      "note": "the assessed risk factors that feed the tier logic (FR-B1/B2)"
+    },
+    {
+      "name": "tier_set_version",
+      "type": "string",
+      "optional": false
+    }
+  ],
+  "prohibited_fields": [
+    "criminal_history",
+    "immigration_status",
+    "police_contact_history"
+  ],
+  "purposes": [
+    "deterministic triage tier assignment (FR-B2)"
+  ],
+  "retention": {
+    "rule": "as part of the session record",
+    "duration": null,
+    "open": true,
+    "question_refs": [
+      "Q-10"
+    ],
+    "note": "follows session retention."
+  },
+  "population": "synthetic",
+  "stores": "(computed; part of session)",
+  "invariants_touched": [
+    "INV-10"
+  ],
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§6.5 (FR-E7) / §8.1"
+  }
+}

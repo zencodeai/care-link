@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0.0",
+  "status": "active",
+  "id": "DC-CARER",
+  "name": "carer",
+  "title": "Carer record",
+  "sensitivity": "high",
+  "attributes": [
+    {
+      "name": "identifier",
+      "type": "opaque-id",
+      "optional": true
+    },
+    {
+      "name": "relationship",
+      "type": "string",
+      "optional": true
+    },
+    {
+      "name": "contact_preferences",
+      "type": "object",
+      "optional": true
+    },
+    {
+      "name": "burnout_indicators",
+      "type": "object",
+      "optional": true,
+      "note": "drives carer-directed support (FR-D7); not performance data"
+    }
+  ],
+  "purposes": [
+    "carer support and accompaniment",
+    "follow-up (FR-D5)"
+  ],
+  "consent": {
+    "required": true,
+    "basis": "anonymous by default; identity opt-in (§8.2)"
+  },
+  "retention": {
+    "rule": "keyed on data class + purpose by the retention engine (HLD §11.2); no value hard-coded",
+    "duration": null,
+    "open": true,
+    "question_refs": [
+      "Q-10",
+      "AQ-10",
+      "P1Q-6"
+    ],
+    "note": "Phase One sets deliberately short synthetic durations to prove the engine; the approved value is unset in source (§8.1)."
+  },
+  "population": "synthetic",
+  "stores": "Carer store",
+  "invariants_touched": [
+    "INV-7"
+  ],
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§8.1"
+  }
+}

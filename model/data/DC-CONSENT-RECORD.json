@@ -1,0 +1,86 @@
+{
+  "schema_version": "1.0.0",
+  "status": "active",
+  "id": "DC-CONSENT-RECORD",
+  "name": "consent_record",
+  "title": "Consent record",
+  "sensitivity": "highest",
+  "attributes": [
+    {
+      "name": "subject",
+      "type": "opaque-id",
+      "optional": false
+    },
+    {
+      "name": "actor",
+      "type": "object",
+      "optional": false
+    },
+    {
+      "name": "purpose",
+      "type": "string",
+      "optional": false
+    },
+    {
+      "name": "recipient",
+      "type": "object",
+      "optional": false
+    },
+    {
+      "name": "data_fields",
+      "type": "array",
+      "optional": false
+    },
+    {
+      "name": "basis",
+      "type": "string",
+      "optional": false
+    },
+    {
+      "name": "timestamp",
+      "type": "iso8601",
+      "optional": false
+    },
+    {
+      "name": "expiry",
+      "type": "iso8601",
+      "optional": false
+    },
+    {
+      "name": "revocation",
+      "type": "iso8601|null",
+      "optional": true,
+      "note": "revocation is a new record, not an edit (§8.5)"
+    }
+  ],
+  "purposes": [
+    "authority for every consent-gated action (INV-2)"
+  ],
+  "consent": {
+    "required": false,
+    "note": "this class IS the consent authority; append-only ledger"
+  },
+  "retention": {
+    "rule": "keyed by purpose and jurisdiction (§8.1)",
+    "duration": null,
+    "open": true,
+    "question_refs": [
+      "Q-10",
+      "AQ-10",
+      "P1Q-6"
+    ],
+    "note": "[TBD by purpose and jurisdiction] in source."
+  },
+  "population": "synthetic",
+  "stores": "Consent ledger",
+  "field_level_encryption": true,
+  "invariants_touched": [
+    "INV-2"
+  ],
+  "contract_ref": "consent_record.v1",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§8.1"
+  }
+}

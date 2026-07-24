@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.0.0",
+  "status": "active",
+  "id": "DC-DIRECTORY-RECORD",
+  "name": "service_directory_record",
+  "title": "Service directory record",
+  "sensitivity": "low",
+  "attributes": [
+    {
+      "name": "service",
+      "type": "string",
+      "optional": false
+    },
+    {
+      "name": "catchment",
+      "type": "string",
+      "optional": false
+    },
+    {
+      "name": "hours",
+      "type": "string",
+      "optional": false
+    },
+    {
+      "name": "exclusions",
+      "type": "array",
+      "optional": false
+    },
+    {
+      "name": "police_independence_flag",
+      "type": "bool",
+      "optional": false
+    },
+    {
+      "name": "contact",
+      "type": "string",
+      "optional": false
+    },
+    {
+      "name": "last_verified_timestamp",
+      "type": "iso8601",
+      "optional": false
+    },
+    {
+      "name": "provenance",
+      "type": "object",
+      "optional": false,
+      "note": "source, verification owner/method, freshness class, correction pathway (FR-C2a)"
+    }
+  ],
+  "purposes": [
+    "non-police pathway discovery and availability (FR-C1/C2)"
+  ],
+  "retention": {
+    "rule": "current + history; freshness-checked (NFR-20)",
+    "duration": "current + history",
+    "open": false
+  },
+  "population": "n/a",
+  "stores": "Service directory store",
+  "invariants_touched": [
+    "INV-3"
+  ],
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§8.1"
+  }
+}

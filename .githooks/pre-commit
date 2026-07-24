@@ -23,9 +23,10 @@ if ! python3 tools/gate.py; then
   exit 1
 fi
 
-# Refresh generated diagrams from the model (CLAUDE.md §13: generated, never hand-drawn).
-echo "pre-commit: refreshing generated diagrams..."
+# Refresh generated views from the model (CLAUDE.md §13: generated, never hand-drawn).
+echo "pre-commit: refreshing generated diagrams + traceability..."
 python3 tools/build_diagrams.py >/dev/null || true
+python3 tools/build_traceability.py >/dev/null || true
 # The gate above regenerated coverage, authority-graph, and the INV-5 test; stage every
 # derived artefact so generated/ can't be committed stale.
 git add generated 2>/dev/null || true

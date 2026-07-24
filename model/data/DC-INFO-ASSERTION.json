@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0.0",
+  "status": "active",
+  "id": "DC-INFO-ASSERTION",
+  "name": "information_assertion",
+  "title": "Information assertion",
+  "sensitivity": "conditional",
+  "sensitivity_note": "Highest where linked to a person (§8.1).",
+  "attributes": [
+    {
+      "name": "field_value",
+      "type": "any",
+      "optional": false
+    },
+    {
+      "name": "author",
+      "type": "object",
+      "optional": false
+    },
+    {
+      "name": "subject",
+      "type": "opaque-id",
+      "optional": false
+    },
+    {
+      "name": "source_type",
+      "type": "string",
+      "optional": false
+    },
+    {
+      "name": "verification_status",
+      "type": "enum",
+      "optional": false
+    },
+    {
+      "name": "effective_date",
+      "type": "iso8601",
+      "optional": false
+    },
+    {
+      "name": "dispute_status",
+      "type": "enum",
+      "optional": false,
+      "note": "conflicting reports retained + attributed; safety-relevant conflicts trigger human review (R-13)"
+    }
+  ],
+  "purposes": [
+    "attributed storage of facts so carer-authored data is not mistaken for PID wishes or verified fact (R-13)"
+  ],
+  "retention": {
+    "rule": "aligned to parent record (§8.1)",
+    "duration": "aligned to parent record",
+    "open": false
+  },
+  "population": "synthetic",
+  "stores": "per parent (crisis plan, etc.)",
+  "invariants_touched": [
+    "INV-3"
+  ],
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§8.1"
+  }
+}

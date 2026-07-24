@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://care-link/model/meta/data_class.schema.json",
+  "title": "CARE-Link Data Class",
+  "description": "Meta-schema for a hand-authored data-class node in model/data/, drawn from CARE-LINK-FRS-001 §8 (core entities + governance principles) and CARE-LINK-HLD-P1-001 §11 (Phase One data architecture). Captures each entity's attributes, sensitivity, purpose binding, retention, prohibited fields, and the invariants/contracts that touch it. Retention and other values that the source leaves [TBD] stay open — do not invent them (CLAUDE.md §12).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "schema_version", "name", "title", "sensitivity", "attributes", "purposes", "retention", "population", "source", "status"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^DC-[A-Z0-9]+(?:-[A-Z0-9]+)*$",
+      "description": "Stable data-class id, e.g. DC-SESSION."
+    },
+    "schema_version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "name": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+    "title": { "type": "string", "minLength": 3 },
+    "sensitivity": {
+      "type": "string",
+      "enum": ["low", "high", "highest", "conditional"],
+      "description": "FRS §8.1 sensitivity. 'conditional' = context-dependent (e.g. an information assertion is highest where linked to a person)."
+    },
+    "sensitivity_note": { "type": "string" },
+    "attributes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "optional"],
+        "properties": {
+          "name": { "type": "string" },
+          "type": { "type": "string", "description": "Indicative type." },
+          "optional": { "type": "boolean" },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "prohibited_fields": {
+      "type": "array",
+      "items": { "type": "string" },
+      "uniqueItems": true,
+      "description": "Fields that must NOT appear in this class (a floor, not a ceiling). For triage features this is the INV-10 / FR-E7 set: criminal_history, immigration_status, police_contact_history."
+    },
+    "purposes": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string" },
+      "description": "Purpose-bound (FRS §8.2): the purposes that justify collecting this class. Data-minimization and retention are enforced against these."
+    },
+    "consent": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "required": { "type": "boolean" },
+        "basis": { "type": "string" },
+        "note": { "type": "string" }
+      },
+      "description": "Whether use of this class is consent-gated (INV-2)."
+    },
+    "retention": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rule", "open"],
+      "properties": {
+        "rule": { "type": "string", "description": "How retention is determined, e.g. 'keyed on data class + purpose by the retention engine (HLD §11.2)'." },
+        "duration": { "type": ["string", "null"], "description": "The stated retention (e.g. '>= 7 years', 'until deleted by PID'), or null when the source leaves it [TBD]." },
+        "open": { "type": "boolean", "description": "true when the duration is unresolved in source (do not invent it)." },
+        "question_refs": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^(Q|AQ|P1Q)-[0-9]+$" },
+          "description": "Open-question ids that must close to set the duration."
+        },
+        "note": { "type": "string" }
+      }
+    },
+    "indigenous_governance": {
+      "type": "string",
+      "description": "Framework note per FRS §8.2 (e.g. OCAP applied where appropriate to First Nations data; Inuit/Métis/community frameworks distinct)."
+    },
+    "population": {
+      "type": "string",
+      "enum": ["synthetic", "real", "n/a"],
+      "description": "Phase One is synthetic-only (HLD §11.1); directory/reference data may be n/a."
+    },
+    "stores": { "type": "string", "description": "The store that holds this class (SAD §9.1 / HLD §11.2)." },
+    "field_level_encryption": { "type": "boolean", "description": "Whether highest-sensitivity fields get field-level encryption (HLD §11.2)." },
+    "invariants_touched": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^INV-(?:[1-9]|1[0-6])$" },
+      "uniqueItems": true
+    },
+    "contract_ref": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*\\.v[0-9]+$",
+      "description": "The interface contract that carries this class on the wire, if any (e.g. consent_record.v1)."
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["doc", "doc_version", "ref"],
+      "properties": {
+        "doc": { "type": "string", "enum": ["FRS", "SAD", "HLD"] },
+        "doc_version": { "type": "string" },
+        "ref": { "type": "string" }
+      }
+    },
+    "status": { "type": "string", "enum": ["active", "withdrawn"] }
+  }
+}

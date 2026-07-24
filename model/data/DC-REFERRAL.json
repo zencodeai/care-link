@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0.0",
+  "status": "active",
+  "id": "DC-REFERRAL",
+  "name": "referral",
+  "title": "Referral",
+  "sensitivity": "highest",
+  "attributes": [
+    {
+      "name": "consent_reference",
+      "type": "ref",
+      "optional": false
+    },
+    {
+      "name": "payload",
+      "type": "object",
+      "optional": false
+    },
+    {
+      "name": "recipient",
+      "type": "object",
+      "optional": false
+    },
+    {
+      "name": "transmission_outcome",
+      "type": "string",
+      "optional": false,
+      "note": "generation, attempt, channel, confirmed receipt logged separately (FR-C6)"
+    }
+  ],
+  "purposes": [
+    "consent-gated transmission to a receiving service (FR-C4)"
+  ],
+  "consent": {
+    "required": true,
+    "basis": "explicit, scoped, per-field (FR-C4/INV-2)"
+  },
+  "retention": {
+    "rule": "keyed on data class + purpose by the retention engine (HLD §11.2); no value hard-coded",
+    "duration": null,
+    "open": true,
+    "question_refs": [
+      "Q-10",
+      "AQ-10",
+      "P1Q-6"
+    ],
+    "note": "Phase One sets deliberately short synthetic durations to prove the engine; the approved value is unset in source (§8.1)."
+  },
+  "population": "synthetic",
+  "stores": "Referral store",
+  "field_level_encryption": true,
+  "invariants_touched": [
+    "INV-2",
+    "INV-6"
+  ],
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§8.1"
+  }
+}

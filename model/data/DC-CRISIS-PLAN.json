@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0.0",
+  "status": "active",
+  "id": "DC-CRISIS-PLAN",
+  "name": "crisis_plan",
+  "title": "Crisis plan",
+  "sensitivity": "highest",
+  "attributes": [
+    {
+      "name": "warning_signs",
+      "type": "array",
+      "optional": false
+    },
+    {
+      "name": "effective_strategies",
+      "type": "array",
+      "optional": false
+    },
+    {
+      "name": "preferred_responders",
+      "type": "array",
+      "optional": false
+    },
+    {
+      "name": "medications",
+      "type": "array",
+      "optional": false
+    },
+    {
+      "name": "advance_wishes",
+      "type": "object",
+      "optional": false,
+      "note": "hospitalization and police preferences (FR-E4)"
+    },
+    {
+      "name": "emergency_contacts",
+      "type": "array",
+      "optional": false
+    },
+    {
+      "name": "substitute_decision_maker",
+      "type": "object",
+      "optional": true
+    }
+  ],
+  "purposes": [
+    "inform assessment and pathway (FR-B8/FR-D4)",
+    "honour PID advance wishes"
+  ],
+  "consent": {
+    "required": true,
+    "basis": "maintained with consent (FR-D4)"
+  },
+  "retention": {
+    "rule": "retained until deleted by the PID (§8.1)",
+    "duration": "until deleted by PID",
+    "open": false
+  },
+  "population": "synthetic",
+  "stores": "Crisis plan store",
+  "field_level_encryption": true,
+  "invariants_touched": [
+    "INV-2",
+    "INV-16"
+  ],
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§8.1"
+  }
+}

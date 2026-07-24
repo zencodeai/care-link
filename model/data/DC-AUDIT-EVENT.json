@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0.0",
+  "status": "active",
+  "id": "DC-AUDIT-EVENT",
+  "name": "audit_event",
+  "title": "Audit event",
+  "sensitivity": "high",
+  "attributes": [
+    {
+      "name": "actor",
+      "type": "object",
+      "optional": false
+    },
+    {
+      "name": "action",
+      "type": "object",
+      "optional": false
+    },
+    {
+      "name": "timestamp",
+      "type": "iso8601",
+      "optional": false
+    },
+    {
+      "name": "session_reference",
+      "type": "opaque-id",
+      "optional": false
+    },
+    {
+      "name": "prev_hash",
+      "type": "sha256",
+      "optional": false,
+      "note": "hash-chain (§9.2)"
+    },
+    {
+      "name": "inputs_digest",
+      "type": "sha256",
+      "optional": false,
+      "note": "digests by default, not content (§9.3)"
+    }
+  ],
+  "purposes": [
+    "independent audit and forensic reconstruction (FR-K1/NFR-17)"
+  ],
+  "retention": {
+    "rule": "WORM object-lock, legal-hold capable (§9.2)",
+    "duration": ">= 7 years",
+    "open": false
+  },
+  "population": "synthetic",
+  "stores": "Audit event store",
+  "invariants_touched": [
+    "INV-6"
+  ],
+  "contract_ref": "audit_event.v1",
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§8.1"
+  }
+}

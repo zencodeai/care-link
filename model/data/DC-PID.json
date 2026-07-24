@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0.0",
+  "status": "active",
+  "id": "DC-PID",
+  "name": "person_in_distress",
+  "title": "Person in Distress (PID)",
+  "sensitivity": "highest",
+  "attributes": [
+    {
+      "name": "identifier",
+      "type": "opaque-id",
+      "optional": true,
+      "note": "optional; never required for access (FR-A2/FR-E1)"
+    },
+    {
+      "name": "demographics",
+      "type": "object",
+      "optional": true,
+      "note": "optional, self-declared; skipping has no effect on access/tier/pathway (FR-E1)"
+    },
+    {
+      "name": "crisis_plan_reference",
+      "type": "ref",
+      "optional": true
+    }
+  ],
+  "purposes": [
+    "matched-service routing",
+    "crisis-plan linkage"
+  ],
+  "consent": {
+    "required": true,
+    "basis": "explicit; anonymous by default (FR-A2/§8.2)"
+  },
+  "retention": {
+    "rule": "keyed on data class + purpose by the retention engine (HLD §11.2); no value hard-coded",
+    "duration": null,
+    "open": true,
+    "question_refs": [
+      "Q-10",
+      "AQ-10",
+      "P1Q-6"
+    ],
+    "note": "Phase One sets deliberately short synthetic durations to prove the engine; the approved value is unset in source (§8.1)."
+  },
+  "indigenous_governance": "Data relating to First Nations governed under OCAP where appropriate; Inuit/Métis/community frameworks distinct (§8.2).",
+  "population": "synthetic",
+  "stores": "PID store",
+  "field_level_encryption": true,
+  "invariants_touched": [
+    "INV-7",
+    "INV-2"
+  ],
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§8.1"
+  }
+}

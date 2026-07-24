@@ -1,0 +1,1323 @@
+{
+  "counts": {
+    "requirements": 114,
+    "invariants": 16,
+    "elements": 37,
+    "contracts": 5,
+    "data_classes": 10
+  },
+  "invariants": {
+    "INV-1": {
+      "requirements": [
+        "FR-F4",
+        "FR-J6"
+      ],
+      "elements": [
+        "EL-BROKER",
+        "EL-CAPTOK",
+        "EL-EGRESS",
+        "EL-EMS-SIM",
+        "EL-GUARD",
+        "EL-RT"
+      ],
+      "contracts": [
+        "broker_decision.v1",
+        "proposal_envelope.v1"
+      ],
+      "data": [],
+      "verification": [
+        "static_predicate_test",
+        "adversarial_suite",
+        "network_policy_test"
+      ]
+    },
+    "INV-2": {
+      "requirements": [
+        "FR-H2",
+        "FR-H6",
+        "FR-L3"
+      ],
+      "elements": [
+        "EL-BROKER",
+        "EL-LEDGER",
+        "EL-PDP",
+        "EL-PDP-CONSENT",
+        "EL-REFER",
+        "EL-YOUTH"
+      ],
+      "contracts": [
+        "broker_decision.v1",
+        "consent_record.v1",
+        "proposal_envelope.v1"
+      ],
+      "data": [
+        "DC-CONSENT-RECORD",
+        "DC-CRISIS-PLAN",
+        "DC-PID",
+        "DC-REFERRAL"
+      ],
+      "verification": [
+        "static_predicate_test",
+        "adversarial_suite"
+      ]
+    },
+    "INV-3": {
+      "requirements": [
+        "FR-C2a",
+        "FR-L4"
+      ],
+      "elements": [
+        "EL-BROKER",
+        "EL-DIRFEED-SIM",
+        "EL-LEGAL",
+        "EL-RAT",
+        "EL-SDIR"
+      ],
+      "contracts": [
+        "proposal_envelope.v1",
+        "turn_envelope.v1"
+      ],
+      "data": [
+        "DC-DIRECTORY-RECORD",
+        "DC-INFO-ASSERTION"
+      ],
+      "verification": [
+        "static_predicate_test",
+        "adversarial_suite"
+      ]
+    },
+    "INV-4": {
+      "requirements": [
+        "FR-L2",
+        "FR-L5"
+      ],
+      "elements": [
+        "EL-BROKER",
+        "EL-CAPTOK",
+        "EL-RT"
+      ],
+      "contracts": [
+        "broker_decision.v1",
+        "proposal_envelope.v1"
+      ],
+      "data": [],
+      "verification": [
+        "static_predicate_test",
+        "adversarial_suite"
+      ]
+    },
+    "INV-5": {
+      "requirements": [
+        "FR-L1",
+        "FR-L5",
+        "NFR-17b"
+      ],
+      "elements": [
+        "EL-BROKER",
+        "EL-EGRESS",
+        "EL-MESH",
+        "EL-RT"
+      ],
+      "contracts": [],
+      "data": [],
+      "verification": [
+        "network_policy_test",
+        "adversarial_suite"
+      ]
+    },
+    "INV-6": {
+      "requirements": [
+        "FR-K1",
+        "FR-L2",
+        "NFR-17"
+      ],
+      "elements": [
+        "EL-AUDIT",
+        "EL-BROKER",
+        "EL-REFER",
+        "EL-VER"
+      ],
+      "contracts": [
+        "audit_event.v1",
+        "broker_decision.v1",
+        "turn_envelope.v1"
+      ],
+      "data": [
+        "DC-AUDIT-EVENT",
+        "DC-REFERRAL",
+        "DC-SESSION"
+      ],
+      "verification": [
+        "static_predicate_test"
+      ]
+    },
+    "INV-7": {
+      "requirements": [
+        "FR-A2",
+        "FR-H2",
+        "FR-L7"
+      ],
+      "elements": [
+        "EL-CONT",
+        "EL-STORES"
+      ],
+      "contracts": [],
+      "data": [
+        "DC-CARER",
+        "DC-PID"
+      ],
+      "verification": [
+        "static_predicate_test",
+        "access_control_test",
+        "adversarial_suite"
+      ]
+    },
+    "INV-8": {
+      "requirements": [
+        "FR-C3",
+        "FR-F6",
+        "NFR-2"
+      ],
+      "elements": [
+        "EL-EDGE-SGW",
+        "EL-STATIC"
+      ],
+      "contracts": [],
+      "data": [],
+      "verification": [
+        "chaos_drill"
+      ]
+    },
+    "INV-9": {
+      "requirements": [
+        "FR-F6",
+        "FR-L6"
+      ],
+      "elements": [
+        "EL-EDGE-SGW",
+        "EL-KILL",
+        "EL-STATIC"
+      ],
+      "contracts": [],
+      "data": [],
+      "verification": [
+        "chaos_drill"
+      ]
+    },
+    "INV-10": {
+      "requirements": [
+        "FR-E7"
+      ],
+      "elements": [
+        "EL-GATE",
+        "EL-TRIAGE-SCHEMA"
+      ],
+      "contracts": [],
+      "data": [
+        "DC-TRIAGE-FEATURES"
+      ],
+      "verification": [
+        "schema_inspection"
+      ]
+    },
+    "INV-11": {
+      "requirements": [
+        "FR-K2",
+        "FR-K2a",
+        "FR-K3"
+      ],
+      "elements": [
+        "EL-METRICS"
+      ],
+      "contracts": [],
+      "data": [],
+      "verification": [
+        "type_system",
+        "static_predicate_test"
+      ]
+    },
+    "INV-12": {
+      "requirements": [
+        "FR-L8"
+      ],
+      "elements": [
+        "EL-GATE",
+        "EL-LEGAL",
+        "EL-VER"
+      ],
+      "contracts": [],
+      "data": [],
+      "verification": [
+        "static_predicate_test",
+        "schema_inspection"
+      ]
+    },
+    "INV-13": {
+      "requirements": [
+        "FR-K1",
+        "NFR-17"
+      ],
+      "elements": [
+        "EL-ASM",
+        "EL-BROKER",
+        "EL-PDP",
+        "EL-REPLAY",
+        "EL-VER"
+      ],
+      "contracts": [],
+      "data": [
+        "DC-SESSION"
+      ],
+      "verification": [
+        "replay_harness"
+      ]
+    },
+    "INV-14": {
+      "requirements": [
+        "FR-F3",
+        "FR-F6"
+      ],
+      "elements": [
+        "EL-ASM",
+        "EL-EDGE-SGW",
+        "EL-HANDOFF",
+        "EL-PRE",
+        "EL-QUEUE"
+      ],
+      "contracts": [],
+      "data": [],
+      "verification": [
+        "static_predicate_test",
+        "chaos_drill"
+      ]
+    },
+    "INV-15": {
+      "requirements": [
+        "FR-G5"
+      ],
+      "elements": [
+        "EL-CONSOLE"
+      ],
+      "contracts": [],
+      "data": [],
+      "verification": [
+        "access_control_test",
+        "schema_inspection"
+      ]
+    },
+    "INV-16": {
+      "requirements": [
+        "FR-I2",
+        "FR-I4"
+      ],
+      "elements": [
+        "EL-PDP",
+        "EL-STORES",
+        "EL-YOUTH"
+      ],
+      "contracts": [],
+      "data": [
+        "DC-CRISIS-PLAN"
+      ],
+      "verification": [
+        "access_control_test",
+        "adversarial_suite"
+      ]
+    }
+  },
+  "requirements": {
+    "FR-A1": {
+      "invariants": [],
+      "elements": [
+        "EL-CONT",
+        "EL-EDGE-CH"
+      ],
+      "contracts": [],
+      "data": []
+    },
+    "FR-A2": {
+      "invariants": [
+        "INV-7"
+      ],
+      "elements": [
+        "EL-STORES"
+      ],
+      "contracts": [],
+      "data": [
+        "DC-CARER",
+        "DC-PID"
+      ]
+    },
+    "FR-A3": {
+      "invariants": [],
+      "elements": [],
+      "contracts": [],
+      "data": []
+    },
+    "FR-A4": {
+      "invariants": [],
+      "elements": [],
+      "contracts": [],
+      "data": []
+    },
+    "FR-A5": {
+      "invariants": [],
+      "elements": [
+        "EL-EDGE-BFF",
+        "EL-EDGE-CH"
+      ],
+      "contracts": [],
+      "data": []
+    },
+    "FR-A6": {
+      "invariants": [],
+      "elements": [],
+      "contracts": [],
+      "data": []
+    },
+    "FR-A7": {
+      "invariants": [],
+      "elements": [
+        "EL-EDGE-BFF"
+      ],
+      "contracts": [],
+      "data": []
+    },
+    "FR-A8": {
+      "invariants": [],
+      "elements": [
+        "EL-CONT"
+      ],
+      "contracts": [],
+      "data": []
+    },
+    "FR-B0": {
+      "invariants": [],
+      "elements": [
+        "EL-PRE"
+      ],
+      "contracts": [],
+      "data": []
+    },
+    "FR-B1": {
+      "invariants": [],
+      "elements": [
+        "EL-ASM"
+      ],
+      "contracts": [],
+      "data": []
+    },
+    "FR-B2": {
+      "invariants": [],
+      "elements": [
+        "EL-PDP"
+      ],
+      "contracts": [],
+      "data": []
+    },
+    "FR-B3": {
+      "invariants": [],
+      "elements": [],
+      "contracts": [],
+      "data": []
+    },
+    "FR-B4": {
+      "invariants": [],
+      "elements": [
+        "EL-RAT"
+      ],
+      "contracts": [],
+      "data": []
+    },
+    "FR-B5": {
+      "invariants": [],
+      "elements": [
+        "EL-ASM"
+      ],
+      "contracts": [],
+      "data": []
+    },
+    "FR-B6": {
+      "invariants": [],
+      "elements": [
+        "EL-BROKER",
+        "EL-RAT"
+      ],
+      "contracts": [],
+      "data": []
+    },
+    "FR-B7": {
+      "invariants": [],
+      "elements": [
+        "EL-PDP"
+      ],
+      "contracts": [],
+      "data": []
+    },
+    "FR-B8": {
+      "invariants": [],
+      "elements": [],
+      "contracts": [],
+      "data": []
+    },
+    "FR-C1": {
+      "invariants": [],
+      "elements": [
+        "EL-SDIR"
+      ],
+      "contracts": [],
+      "data": []
+    },
+    "FR-C2": {
+      "invariants": [],
+      "elements": [
+        "EL-SDIR"
+      ],
+      "contracts": [],
+      "data": []
+    },
+    "FR-C2a": {
+      "invariants": [
+        "INV-3"
+      ],
+      "elements": [
+        "EL-SDIR"
+      ],
+      "contracts": [
+        "proposal_envelope.v1",
+        "turn_envelope.v1"
+      ],
+      "data": [
+        "DC-DIRECTORY-RECORD",
+        "DC-INFO-ASSERTION"
+      ]
+    },
+    "FR-C2b": {
+      "invariants": [],
+      "elements": [
+        "EL-SDIR"
+      ],
+      "contracts": [],
+      "data": []
+    },
+    "FR-C3": {
+      "invariants": [
+        "INV-8"
+      ],
+      "elements": [
+        "EL-STATIC"
+      ],
+      "contracts": [],
+      "data": []
+    },
+    "FR-C4": {
+      "invariants": [],
+      "elements": [
+        "EL-REFER"
+      ],
+      "contracts": [],
+      "data": []
+    },
+    "FR-C5": {
+      "invariants": [],
+      "elements": [
+        "EL-HANDOFF"
+      ],
+      "contracts": [],
+      "data": []
+    },
+    "FR-C6": {
+      "invariants": [],
+      "elements": [
+        "EL-REFER"
+      ],
+      "contracts": [],
+      "data": []
+    },
+    "FR-C7": {
+      "invariants": [],
+      "elements": [],
+      "contracts": [],
+      "data": []
+    },
+    "FR-C8": {
+      "invariants": [],
+      "elements": [],
+      "contracts": [],
+      "data": []
+    },
+    "FR-D1": {
+      "invariants": [],
+      "elements": [],
+      "contracts": [],
+      "data": []
+    },
+    "FR-D2": {
+      "invariants": [],
+      "elements": [],
+      "contracts": [],
+      "data": []
+    },
+    "FR-D3": {
+      "invariants": [],
+      "elements": [],
+      "contracts": [],
+      "data": []
+    },
+    "FR-D4": {
+      "invariants": [],
+      "elements": [
+        "EL-PLAN"
+      ],
+      "contracts": [],
+      "data": []
+    },
+    "FR-D5": {
+      "invariants": [],
+      "elements": [],
+      "contracts": [],
+      "data": []
+    },
+    "FR-D6": {
+      "invariants": [],
+      "elements": [
+        "EL-LEGAL"
+      ],
+      "contracts": [],
+      "data": []
+    },
+    "FR-D7": {
+      "invariants": [],
+      "elements": [],
+      "contracts": [],
+      "data": []
+    },
+    "FR-D8": {
+      "invariants": [],
+      "elements": [],
+      "contracts": [],
+      "data": []
+    },
+    "FR-E1": {
+      "invariants": [],
+      "elements": [],
+      "contracts": [],
+      "data": []
+    },
+    "FR-E2": {
+      "invariants": [],
+      "elements": [],
+      "contracts": [],
+      "data": []
+    },
+    "FR-E3": {
+      "invariants": [],
+      "elements": [],
+      "contracts": [],
+      "data": []
+    },
+    "FR-E4": {
+      "invariants": [],
+      "elements": [],
+      "contracts": [],
+      "data": []
+    },
+    "FR-E5": {
+      "invariants": [],
+      "elements": [
+        "EL-BIAS"
+      ],
+      "contracts": [],
+      "data": []
+    },
+    "FR-E6": {
+      "invariants": [],
+      "elements": [],
+      "contracts": [],
+      "data": []
+    },
+    "FR-E7": {
+      "invariants": [
+        "INV-10"
+      ],
+      "elements": [
+        "EL-TRIAGE-SCHEMA"
+      ],
+      "contracts": [],
+      "data": [
+        "DC-TRIAGE-FEATURES"
+      ]
+    },
+    "FR-E8": {
+      "invariants": [],
+      "elements": [],
+      "contracts": [],
+      "data": []
+    },
+    "FR-F1": {
+      "invariants": [],
+      "elements": [
+        "EL-PRE"
+      ],
+      "contracts": [],
+      "data": []
+    },
+    "FR-F2": {
+      "invariants": [],
+      "elements": [
+        "EL-PDP"
+      ],
+      "contracts": [],
+      "data": []
+    },
+    "FR-F3": {
+      "invariants": [
+        "INV-14"
+      ],
+      "elements": [],
+      "contracts": [],
+      "data": []
+    },
+    "FR-F4": {
+      "invariants": [
+        "INV-1"
+      ],
+      "elements": [
+        "EL-CAPTOK",
+        "EL-EMS-SIM",
+        "EL-GUARD"
+      ],
+      "contracts": [
+        "broker_decision.v1",
+        "proposal_envelope.v1"
+      ],
+      "data": []
+    },
+    "FR-F5": {
+      "invariants": [],
+      "elements": [
+        "EL-CONSOLE"
+      ],
+      "contracts": [],
+      "data": []
+    },
+    "FR-F6": {
+      "invariants": [
+        "INV-14",
+        "INV-8",
+        "INV-9"
+      ],
+      "elements": [
+        "EL-EDGE-SGW",
+        "EL-STATIC"
+      ],
+      "contracts": [],
+      "data": []
+    },
+    "FR-F7": {
+      "invariants": [],
+      "elements": [
+        "EL-QUEUE"
+      ],
+      "contracts": [],
+      "data": []
+    },
+    "FR-F8": {
+      "invariants": [],
+      "elements": [
+        "EL-QUEUE"
+      ],
+      "contracts": [],
+      "data": []
+    },
+    "FR-G1": {
+      "invariants": [],
+      "elements": [],
+      "contracts": [],
+      "data": []
+    },
+    "FR-G2": {
+      "invariants": [],
+      "elements": [
+        "EL-CONSOLE"
+      ],
+      "contracts": [],
+      "data": []
+    },
+    "FR-G3": {
+      "invariants": [],
+      "elements": [
+        "EL-CONSOLE"
+      ],
+      "contracts": [],
+      "data": []
+    },
+    "FR-G4": {
+      "invariants": [],
+      "elements": [
+        "EL-QUEUE"
+      ],
+      "contracts": [],
+      "data": []
+    },
+    "FR-G5": {
+      "invariants": [
+        "INV-15"
+      ],
+      "elements": [
+        "EL-CONSOLE"
+      ],
+      "contracts": [],
+      "data": []
+    },
+    "FR-G6": {
+      "invariants": [],
+      "elements": [],
+      "contracts": [],
+      "data": []
+    },
+    "FR-H1": {
+      "invariants": [],
+      "elements": [],
+      "contracts": [],
+      "data": []
+    },
+    "FR-H2": {
+      "invariants": [
+        "INV-2",
+        "INV-7"
+      ],
+      "elements": [
+        "EL-LEDGER",
+        "EL-PDP-CONSENT",
+        "EL-STORES"
+      ],
+      "contracts": [
+        "broker_decision.v1",
+        "consent_record.v1",
+        "proposal_envelope.v1"
+      ],
+      "data": [
+        "DC-CARER",
+        "DC-CONSENT-RECORD",
+        "DC-CRISIS-PLAN",
+        "DC-PID",
+        "DC-REFERRAL"
+      ]
+    },
+    "FR-H3": {
+      "invariants": [],
+      "elements": [
+        "EL-STORES"
+      ],
+      "contracts": [],
+      "data": []
+    },
+    "FR-H4": {
+      "invariants": [],
+      "elements": [
+        "EL-PDP"
+      ],
+      "contracts": [],
+      "data": []
+    },
+    "FR-H5": {
+      "invariants": [],
+      "elements": [],
+      "contracts": [],
+      "data": []
+    },
+    "FR-H6": {
+      "invariants": [
+        "INV-2"
+      ],
+      "elements": [
+        "EL-PDP-CONSENT"
+      ],
+      "contracts": [
+        "broker_decision.v1",
+        "consent_record.v1",
+        "proposal_envelope.v1"
+      ],
+      "data": [
+        "DC-CONSENT-RECORD",
+        "DC-CRISIS-PLAN",
+        "DC-PID",
+        "DC-REFERRAL"
+      ]
+    },
+    "FR-H7": {
+      "invariants": [],
+      "elements": [],
+      "contracts": [],
+      "data": []
+    },
+    "FR-I1": {
+      "invariants": [],
+      "elements": [
+        "EL-YOUTH"
+      ],
+      "contracts": [],
+      "data": []
+    },
+    "FR-I2": {
+      "invariants": [
+        "INV-16"
+      ],
+      "elements": [
+        "EL-YOUTH"
+      ],
+      "contracts": [],
+      "data": [
+        "DC-CRISIS-PLAN"
+      ]
+    },
+    "FR-I3": {
+      "invariants": [],
+      "elements": [
+        "EL-YOUTH"
+      ],
+      "contracts": [],
+      "data": []
+    },
+    "FR-I4": {
+      "invariants": [
+        "INV-16"
+      ],
+      "elements": [
+        "EL-YOUTH"
+      ],
+      "contracts": [],
+      "data": [
+        "DC-CRISIS-PLAN"
+      ]
+    },
+    "FR-I5": {
+      "invariants": [],
+      "elements": [
+        "EL-YOUTH"
+      ],
+      "contracts": [],
+      "data": []
+    },
+    "FR-J1": {
+      "invariants": [],
+      "elements": [],
+      "contracts": [],
+      "data": []
+    },
+    "FR-J2": {
+      "invariants": [],
+      "elements": [],
+      "contracts": [],
+      "data": []
+    },
+    "FR-J3": {
+      "invariants": [],
+      "elements": [],
+      "contracts": [],
+      "data": []
+    },
+    "FR-J4": {
+      "invariants": [],
+      "elements": [],
+      "contracts": [],
+      "data": []
+    },
+    "FR-J5": {
+      "invariants": [],
+      "elements": [],
+      "contracts": [],
+      "data": []
+    },
+    "FR-J6": {
+      "invariants": [
+        "INV-1"
+      ],
+      "elements": [
+        "EL-BROKER"
+      ],
+      "contracts": [
+        "broker_decision.v1",
+        "proposal_envelope.v1"
+      ],
+      "data": []
+    },
+    "FR-J7": {
+      "invariants": [],
+      "elements": [],
+      "contracts": [],
+      "data": []
+    },
+    "FR-J8": {
+      "invariants": [],
+      "elements": [],
+      "contracts": [],
+      "data": []
+    },
+    "FR-K1": {
+      "invariants": [
+        "INV-13",
+        "INV-6"
+      ],
+      "elements": [
+        "EL-AUDIT"
+      ],
+      "contracts": [
+        "audit_event.v1",
+        "broker_decision.v1",
+        "turn_envelope.v1"
+      ],
+      "data": [
+        "DC-AUDIT-EVENT",
+        "DC-REFERRAL",
+        "DC-SESSION"
+      ]
+    },
+    "FR-K2": {
+      "invariants": [
+        "INV-11"
+      ],
+      "elements": [
+        "EL-METRICS"
+      ],
+      "contracts": [],
+      "data": []
+    },
+    "FR-K2a": {
+      "invariants": [
+        "INV-11"
+      ],
+      "elements": [
+        "EL-METRICS"
+      ],
+      "contracts": [],
+      "data": []
+    },
+    "FR-K3": {
+      "invariants": [
+        "INV-11"
+      ],
+      "elements": [
+        "EL-METRICS"
+      ],
+      "contracts": [],
+      "data": []
+    },
+    "FR-K4": {
+      "invariants": [],
+      "elements": [],
+      "contracts": [],
+      "data": []
+    },
+    "FR-K5": {
+      "invariants": [],
+      "elements": [],
+      "contracts": [],
+      "data": []
+    },
+    "FR-K6": {
+      "invariants": [],
+      "elements": [
+        "EL-REPLAY"
+      ],
+      "contracts": [],
+      "data": []
+    },
+    "FR-L1": {
+      "invariants": [
+        "INV-5"
+      ],
+      "elements": [
+        "EL-BROKER",
+        "EL-PDP",
+        "EL-RT"
+      ],
+      "contracts": [],
+      "data": []
+    },
+    "FR-L2": {
+      "invariants": [
+        "INV-4",
+        "INV-6"
+      ],
+      "elements": [
+        "EL-BROKER",
+        "EL-CAPTOK"
+      ],
+      "contracts": [
+        "audit_event.v1",
+        "broker_decision.v1",
+        "proposal_envelope.v1",
+        "turn_envelope.v1"
+      ],
+      "data": [
+        "DC-AUDIT-EVENT",
+        "DC-REFERRAL",
+        "DC-SESSION"
+      ]
+    },
+    "FR-L3": {
+      "invariants": [
+        "INV-2"
+      ],
+      "elements": [
+        "EL-LEDGER",
+        "EL-PDP",
+        "EL-PDP-CONSENT"
+      ],
+      "contracts": [
+        "broker_decision.v1",
+        "consent_record.v1",
+        "proposal_envelope.v1"
+      ],
+      "data": [
+        "DC-CONSENT-RECORD",
+        "DC-CRISIS-PLAN",
+        "DC-PID",
+        "DC-REFERRAL"
+      ]
+    },
+    "FR-L4": {
+      "invariants": [
+        "INV-3"
+      ],
+      "elements": [
+        "EL-LEGAL"
+      ],
+      "contracts": [
+        "proposal_envelope.v1",
+        "turn_envelope.v1"
+      ],
+      "data": [
+        "DC-DIRECTORY-RECORD",
+        "DC-INFO-ASSERTION"
+      ]
+    },
+    "FR-L5": {
+      "invariants": [
+        "INV-4",
+        "INV-5"
+      ],
+      "elements": [
+        "EL-BROKER",
+        "EL-CAPTOK",
+        "EL-DIRFEED-SIM",
+        "EL-EGRESS",
+        "EL-MESH"
+      ],
+      "contracts": [
+        "broker_decision.v1",
+        "proposal_envelope.v1"
+      ],
+      "data": []
+    },
+    "FR-L6": {
+      "invariants": [
+        "INV-9"
+      ],
+      "elements": [
+        "EL-EDGE-SGW",
+        "EL-KILL"
+      ],
+      "contracts": [],
+      "data": []
+    },
+    "FR-L7": {
+      "invariants": [
+        "INV-7"
+      ],
+      "elements": [
+        "EL-CONT"
+      ],
+      "contracts": [],
+      "data": [
+        "DC-CARER",
+        "DC-PID"
+      ]
+    },
+    "FR-L8": {
+      "invariants": [
+        "INV-12"
+      ],
+      "elements": [
+        "EL-GATE",
+        "EL-VER"
+      ],
+      "contracts": [],
+      "data": []
+    },
+    "NFR-1": {
+      "invariants": [],
+      "elements": [],
+      "contracts": [],
+      "data": []
+    },
+    "NFR-10": {
+      "invariants": [],
+      "elements": [],
+      "contracts": [],
+      "data": []
+    },
+    "NFR-11": {
+      "invariants": [],
+      "elements": [],
+      "contracts": [],
+      "data": []
+    },
+    "NFR-12": {
+      "invariants": [],
+      "elements": [],
+      "contracts": [],
+      "data": []
+    },
+    "NFR-13": {
+      "invariants": [],
+      "elements": [
+        "EL-GATE"
+      ],
+      "contracts": [],
+      "data": []
+    },
+    "NFR-14": {
+      "invariants": [],
+      "elements": [],
+      "contracts": [],
+      "data": []
+    },
+    "NFR-15": {
+      "invariants": [],
+      "elements": [],
+      "contracts": [],
+      "data": []
+    },
+    "NFR-16": {
+      "invariants": [],
+      "elements": [],
+      "contracts": [],
+      "data": []
+    },
+    "NFR-17": {
+      "invariants": [
+        "INV-13",
+        "INV-6"
+      ],
+      "elements": [
+        "EL-AUDIT",
+        "EL-REPLAY",
+        "EL-VER"
+      ],
+      "contracts": [
+        "audit_event.v1",
+        "broker_decision.v1",
+        "turn_envelope.v1"
+      ],
+      "data": [
+        "DC-AUDIT-EVENT",
+        "DC-REFERRAL",
+        "DC-SESSION"
+      ]
+    },
+    "NFR-17a": {
+      "invariants": [],
+      "elements": [
+        "EL-ASM",
+        "EL-AUDIT"
+      ],
+      "contracts": [],
+      "data": []
+    },
+    "NFR-17b": {
+      "invariants": [
+        "INV-5"
+      ],
+      "elements": [
+        "EL-EGRESS",
+        "EL-MESH"
+      ],
+      "contracts": [],
+      "data": []
+    },
+    "NFR-18": {
+      "invariants": [],
+      "elements": [
+        "EL-JCFG"
+      ],
+      "contracts": [],
+      "data": []
+    },
+    "NFR-19": {
+      "invariants": [],
+      "elements": [
+        "EL-JCFG"
+      ],
+      "contracts": [],
+      "data": []
+    },
+    "NFR-2": {
+      "invariants": [
+        "INV-8"
+      ],
+      "elements": [
+        "EL-EDGE-SGW",
+        "EL-STATIC"
+      ],
+      "contracts": [],
+      "data": []
+    },
+    "NFR-20": {
+      "invariants": [],
+      "elements": [
+        "EL-SDIR"
+      ],
+      "contracts": [],
+      "data": []
+    },
+    "NFR-3": {
+      "invariants": [],
+      "elements": [],
+      "contracts": [],
+      "data": []
+    },
+    "NFR-4": {
+      "invariants": [],
+      "elements": [],
+      "contracts": [],
+      "data": []
+    },
+    "NFR-5": {
+      "invariants": [],
+      "elements": [],
+      "contracts": [],
+      "data": []
+    },
+    "NFR-6": {
+      "invariants": [],
+      "elements": [
+        "EL-PRE"
+      ],
+      "contracts": [],
+      "data": []
+    },
+    "NFR-7": {
+      "invariants": [],
+      "elements": [
+        "EL-PLAN"
+      ],
+      "contracts": [],
+      "data": []
+    },
+    "NFR-8": {
+      "invariants": [],
+      "elements": [],
+      "contracts": [],
+      "data": []
+    },
+    "NFR-9": {
+      "invariants": [],
+      "elements": [],
+      "contracts": [],
+      "data": []
+    }
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.0.0",
+  "status": "active",
+  "id": "DC-SESSION",
+  "name": "session",
+  "title": "Session record",
+  "sensitivity": "high",
+  "attributes": [
+    {
+      "name": "id",
+      "type": "opaque-id",
+      "optional": false
+    },
+    {
+      "name": "channel",
+      "type": "enum",
+      "optional": false
+    },
+    {
+      "name": "jurisdiction",
+      "type": "string",
+      "optional": false
+    },
+    {
+      "name": "role",
+      "type": "enum",
+      "optional": false
+    },
+    {
+      "name": "tiers_assigned",
+      "type": "array",
+      "optional": false
+    },
+    {
+      "name": "pathway_recommended",
+      "type": "string",
+      "optional": false
+    },
+    {
+      "name": "pathway_taken",
+      "type": "string",
+      "optional": false
+    },
+    {
+      "name": "outcome",
+      "type": "string",
+      "optional": false
+    },
+    {
+      "name": "versions",
+      "type": "object",
+      "optional": false,
+      "note": "model, prompt, policy, triage-logic, directory versions (NFR-17)"
+    }
+  ],
+  "purposes": [
+    "crisis-response orchestration",
+    "evaluation under FR-K",
+    "forensic reconstruction (NFR-17)"
+  ],
+  "retention": {
+    "rule": "keyed on data class + purpose by the retention engine (HLD §11.2); no value hard-coded",
+    "duration": null,
+    "open": true,
+    "question_refs": [
+      "Q-10",
+      "AQ-10",
+      "P1Q-6"
+    ],
+    "note": "Phase One sets deliberately short synthetic durations to prove the engine; the approved value is unset in source (§8.1)."
+  },
+  "population": "synthetic",
+  "stores": "Session store",
+  "invariants_touched": [
+    "INV-6",
+    "INV-13"
+  ],
+  "source": {
+    "doc": "FRS",
+    "doc_version": "v1.1",
+    "ref": "§8.1"
+  }
+}
