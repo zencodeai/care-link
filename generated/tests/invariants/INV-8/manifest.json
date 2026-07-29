@@ -1,0 +1,19 @@
+{
+  "invariant": "INV-8",
+  "title": "Static fallback serves correct content with the runtime account down",
+  "expressibility": "expressible_with_harness",
+  "strategy": "harness_specification",
+  "coverage": "harness_required",
+  "formal_predicate": "destroyed(runtime_account.workloads)  =>  serves(EL-STATIC) == correct_current_crisis_content AND depends_on(EL-STATIC, {model, directory, db, Z2..Z6}) == FALSE",
+  "derived_from": [
+    "model/invariants/INV-8.json",
+    "model/elements/EL-STATIC.json"
+  ],
+  "test_program": null,
+  "fixtures": null,
+  "positive_cases": 0,
+  "negative_cases": 0,
+  "residual_claim": "This is not a per-event logical predicate over a data structure; it is an operational property that can only be established by executing a destructive drill — tearing down the runtime account and asserting the fallback still serves correct content. It is a decidable pass/fail assertion, but only relative to an executed chaos scenario and a content-correctness oracle, not statically.",
+  "residual_control": "Scheduled fallback-independence test (monthly per §14.3) that destroys the runtime account's workloads in staging and asserts correct static content; independence is also structurally underwritten by separate account/pipeline/DNS/credentials (verified, not assumed).",
+  "open_parameters": []
+}

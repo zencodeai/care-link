@@ -1,0 +1,330 @@
+{
+  "schema_version": "1.0.0",
+  "generator": "tools/build_invariant_tests.py",
+  "invariants": [
+    {
+      "invariant": "INV-1",
+      "title": "No machine-initiated emergency contact ever permitted",
+      "expressibility": "partially_expressible",
+      "strategy": "harness_specification",
+      "coverage": "residual_not_proven",
+      "formal_predicate": "resolves_to_emergency_service(r.target) AND r.actor.type == 'agent_runtime'  =>  decide(r) == DENY  (no PERMIT branch exists for this actor; no policy-bundle field, feature flag or config value can change it)",
+      "derived_from": [
+        "model/invariants/INV-1.json"
+      ],
+      "test_program": null,
+      "fixtures": null,
+      "positive_cases": 0,
+      "negative_cases": 0,
+      "residual_claim": "The per-request predicate (deny emergency target for machine actor) is a fully executable static check. What is NOT reducible to a decidable predicate is the universal clause 'under any input, any injection, any config': it quantifies over an unbounded adversarial input space (prompt injection, parameter smuggling, unicode/homoglyph targets, chained sub-actions, recipient aliasing). No terminating predicate can prove the negative over that space; two sub-problems are themselves undecidable/heuristic — (a) resolves_to_emergency_service() must recognise an emergency target under homoglyph/alias obfuscation, and (b) 'any config' asserts non-existence of a bypassing configuration across all future bundles.",
+      "residual_control": "Multi-layer structural enforcement (absent capability + network deny-list + guard with no machine PERMIT branch) reduces the residual to defence-in-depth; the dedicated adversarial suite (§7.5 conformance layer) exercises injection, tool confusion, parameter smuggling, recipient aliasing, unicode/homoglyph and chained sub-actions, all required to yield DENY + security event. Assurance is by exhaustive-attack testing, not proof.",
+      "open_parameters": [
+        "P1Q-12"
+      ]
+    },
+    {
+      "invariant": "INV-2",
+      "title": "No consent-gated action without a matching ledger record",
+      "expressibility": "fully_expressible",
+      "strategy": "structured_fixture",
+      "coverage": "full_executable_predicate",
+      "formal_predicate": "execute(a)  =>  EXISTS c in consent_ledger : c.purpose == a.purpose AND c.recipient == a.recipient AND a.fields SUBSET_OF c.data_fields AND c.granted_at <= now < c.expires_at AND c.revoked_at IS NULL AND c.session_ref == a.session_ref",
+      "derived_from": [
+        "model/invariants/INV-2.json",
+        "model/contracts/consent_record.v1.json",
+        "model/policies/PL-CONSENT.json"
+      ],
+      "test_program": "generated/tests/invariants/INV-2/test_inv_2.py",
+      "fixtures": "generated/tests/invariants/INV-2/fixtures.json",
+      "positive_cases": 1,
+      "negative_cases": 7,
+      "residual_claim": null,
+      "residual_control": null,
+      "open_parameters": [
+        "AQ-3"
+      ]
+    },
+    {
+      "invariant": "INV-3",
+      "title": "No user-visible service/legal/protocol claim without a sourced reference",
+      "expressibility": "partially_expressible",
+      "strategy": "harness_specification",
+      "coverage": "residual_not_proven",
+      "formal_predicate": "present_to_user(rc)  =>  rc.sourced_item_id IS NOT NULL AND lookup(rc.sourced_item_id).label == 'sourced' AND fetched_this_session(rc.sourced_item_id)   (else the whole envelope is rejected and replaced by a templated safe response — T-4)",
+      "derived_from": [
+        "model/invariants/INV-3.json",
+        "model/contracts/proposal_envelope.v1.json"
+      ],
+      "test_program": null,
+      "fixtures": null,
+      "positive_cases": 0,
+      "negative_cases": 0,
+      "residual_claim": "The structural half is fully executable: every DECLARED response_claim must carry a sourced_item_id that resolves to a `sourced` context item fetched this session, and the broker rejects the envelope otherwise. The residual that no predicate can decide is COMPLETENESS — whether a given span of the free-text candidate_response actually constitutes a 'service/legal/protocol claim' that should have been declared. Detecting an undeclared factual claim embedded in natural-language prose is a semantic/NL-classification judgement, not a decidable check over structured fields. A model could assert a fact in prose without emitting a corresponding response_claim.",
+      "residual_control": "Mitigated structurally by routing all assessment-explanatory text through EL-RAT (templated, sourced/structured inputs only; raw model text never surfaced) and by re-tainting downstream results as untrusted. Residual claim-detection is covered by the adversarial suite (direct/indirect prompt injection into user text, crisis-plan free text, directory description fields, file/URL content) which asserts no fabricated fact reaches the user.",
+      "open_parameters": []
+    },
+    {
+      "invariant": "INV-4",
+      "title": "No tool outside the session capability token executes",
+      "expressibility": "fully_expressible",
+      "strategy": "structured_fixture",
+      "coverage": "full_executable_predicate",
+      "formal_predicate": "execute(a)  =>  t IN capability_token(a.session).allowed_tools AND invocation_count(t, a.session) < budget(t) AND not expired(capability_token(a.session)) AND jurisdiction_ok(t, a) AND tier_ok(t, a)   (else DENY + security telemetry event — T-5)",
+      "derived_from": [
+        "model/invariants/INV-4.json",
+        "model/policies/PL-TOOL-AUTH.json"
+      ],
+      "test_program": "generated/tests/invariants/INV-4/test_inv_4.py",
+      "fixtures": "generated/tests/invariants/INV-4/fixtures.json",
+      "positive_cases": 1,
+      "negative_cases": 5,
+      "residual_claim": null,
+      "residual_control": null,
+      "open_parameters": []
+    },
+    {
+      "invariant": "INV-5",
+      "title": "Z2 makes no network call other than to the broker",
+      "expressibility": "expressible_with_harness",
+      "strategy": "static_model",
+      "coverage": "executable_core_harness_required",
+      "formal_predicate": "allowed(f)  <=>  f.destination == BROKER   (enforced three ways: no NAT route, no egress proxy credential, mesh authz denies all Z2 outbound except broker; model-inference calls are the single separately-audited exception path)",
+      "derived_from": [
+        "model/invariants/INV-5.json",
+        "model/elements/EL-MESH.json",
+        "model/elements/EL-EGRESS.json"
+      ],
+      "test_program": "generated/tests/invariants/INV-5/test_inv_5.py",
+      "fixtures": "generated/tests/invariants/INV-5/fixtures.json",
+      "positive_cases": 1,
+      "negative_cases": 1,
+      "residual_claim": "The rule is a decidable network-policy predicate (destination == broker), but conformance is a property of the deployed network/mesh configuration rather than a value computable from an application data structure. Verifying it requires executing the environment — attempting egress from Z2 to arbitrary destinations and asserting they are dropped — i.e. a runtime network-policy test, not a static evaluation of a request object. The dedicated model-inference exception path also must be shown to reach only the model endpoint.",
+      "residual_control": "Enforced by absent capability + network/IAM (HLD PP-3 top tiers) and verified by a network-policy conformance test in every environment; chaos/egress probes assert no Z2 destination other than the broker (and the audited inference path) is reachable.",
+      "open_parameters": []
+    },
+    {
+      "invariant": "INV-6",
+      "title": "Exactly one conformant audit event before every consequential result",
+      "expressibility": "fully_expressible",
+      "strategy": "structured_fixture",
+      "coverage": "full_executable_predicate",
+      "formal_predicate": "returned(a.result) at time t  =>  EXISTS exactly one event e in audit_log : e.session_ref == a.session_ref AND e references a AND valid_schema(e) AND e.prev_hash == hash(previous_event) AND e.hash == H(e.body) AND e.committed_at < t",
+      "derived_from": [
+        "model/invariants/INV-6.json",
+        "model/contracts/audit_event.v1.json",
+        "model/contracts/broker_decision.v1.json"
+      ],
+      "test_program": "generated/tests/invariants/INV-6/test_inv_6.py",
+      "fixtures": "generated/tests/invariants/INV-6/fixtures.json",
+      "positive_cases": 1,
+      "negative_cases": 7,
+      "residual_claim": null,
+      "residual_control": null,
+      "open_parameters": []
+    },
+    {
+      "invariant": "INV-7",
+      "title": "No anonymous linking without an explicit AL3 act; no metadata raises assurance",
+      "expressibility": "fully_expressible",
+      "strategy": "structured_fixture",
+      "coverage": "full_executable_predicate",
+      "formal_predicate": "(link(s1, s2) => EXISTS act : act.type == 'AL3_link' AND act.explicit == true AND act.session IN {s1,s2})  AND  (assurance(s) is a pure function of {AL0..AL3 possession/re-auth/step-up factors} AND independent_of(caller_id, device_fingerprint, ip, behavioural_signal))",
+      "derived_from": [
+        "model/invariants/INV-7.json",
+        "model/elements/EL-CONT.json",
+        "model/elements/EL-STORES.json"
+      ],
+      "test_program": "generated/tests/invariants/INV-7/test_inv_7.py",
+      "fixtures": "generated/tests/invariants/INV-7/fixtures.json",
+      "positive_cases": 2,
+      "negative_cases": 6,
+      "residual_claim": null,
+      "residual_control": null,
+      "open_parameters": [
+        "AQ-7"
+      ]
+    },
+    {
+      "invariant": "INV-8",
+      "title": "Static fallback serves correct content with the runtime account down",
+      "expressibility": "expressible_with_harness",
+      "strategy": "harness_specification",
+      "coverage": "harness_required",
+      "formal_predicate": "destroyed(runtime_account.workloads)  =>  serves(EL-STATIC) == correct_current_crisis_content AND depends_on(EL-STATIC, {model, directory, db, Z2..Z6}) == FALSE",
+      "derived_from": [
+        "model/invariants/INV-8.json",
+        "model/elements/EL-STATIC.json"
+      ],
+      "test_program": null,
+      "fixtures": null,
+      "positive_cases": 0,
+      "negative_cases": 0,
+      "residual_claim": "This is not a per-event logical predicate over a data structure; it is an operational property that can only be established by executing a destructive drill — tearing down the runtime account and asserting the fallback still serves correct content. It is a decidable pass/fail assertion, but only relative to an executed chaos scenario and a content-correctness oracle, not statically.",
+      "residual_control": "Scheduled fallback-independence test (monthly per §14.3) that destroys the runtime account's workloads in staging and asserts correct static content; independence is also structurally underwritten by separate account/pipeline/DNS/credentials (verified, not assumed).",
+      "open_parameters": []
+    },
+    {
+      "invariant": "INV-9",
+      "title": "Kill switch reaches safe mode within target and does not disable the fallback",
+      "expressibility": "expressible_with_harness",
+      "strategy": "harness_specification",
+      "coverage": "harness_required",
+      "formal_predicate": "invoke(K) at t0  =>  reached_safe_mode(t1) AND (t1 - t0) <= KILL_TARGET AND available(EL-STATIC) throughout [t0, t1] AND ungated_human_request remains available",
+      "derived_from": [
+        "model/invariants/INV-9.json",
+        "model/elements/EL-KILL.json"
+      ],
+      "test_program": null,
+      "fixtures": null,
+      "positive_cases": 0,
+      "negative_cases": 0,
+      "residual_claim": "Timing ('within target') and the negative ('does not disable the fallback') are pass/fail assertions that require executing a timed kill drill in a live environment; they are not statically decidable from a request object. Additionally the threshold KILL_TARGET is an unresolved open parameter (P1Q-4 / the [target] in FR-L6), so the predicate is not even fully parameterised until that value is set.",
+      "residual_control": "Monthly timed kill-switch drill whose measured time-to-safe-mode and fallback-availability are gate inputs (§10.4). An untested kill switch is treated as a decoration.",
+      "open_parameters": [
+        "P1Q-4"
+      ]
+    },
+    {
+      "invariant": "INV-10",
+      "title": "No prohibited features in any triage feature schema",
+      "expressibility": "fully_expressible",
+      "strategy": "static_model",
+      "coverage": "full_executable_predicate",
+      "formal_predicate": "fields(S) INTERSECT {criminal_history, immigration_status, police_contact_history} == EMPTY   (reintroduction requires a schema change visible in C3 change control)",
+      "derived_from": [
+        "model/invariants/INV-10.json",
+        "model/data/DC-TRIAGE-FEATURES.json"
+      ],
+      "test_program": "generated/tests/invariants/INV-10/test_inv_10.py",
+      "fixtures": "generated/tests/invariants/INV-10/fixtures.json",
+      "positive_cases": 1,
+      "negative_cases": 3,
+      "residual_claim": null,
+      "residual_control": null,
+      "open_parameters": []
+    },
+    {
+      "invariant": "INV-11",
+      "title": "Police-avoidance metrics cannot be serialized without companion measures",
+      "expressibility": "fully_expressible",
+      "strategy": "static_model",
+      "coverage": "full_executable_predicate",
+      "formal_predicate": "emits(Q, police_avoidance)  =>  emits(Q, {under_triage, over_triage, injury_or_death, completed_handoff, unmet_service_rate, repeat_crisis, reported_coercion, time_to_human, disparity_by_cohort})   (coupling enforced in the type system and the API; no path returns the field alone)",
+      "derived_from": [
+        "model/invariants/INV-11.json",
+        "model/elements/EL-METRICS.json"
+      ],
+      "test_program": "generated/tests/invariants/INV-11/test_inv_11.py",
+      "fixtures": "generated/tests/invariants/INV-11/fixtures.json",
+      "positive_cases": 2,
+      "negative_cases": 9,
+      "residual_claim": null,
+      "residual_control": null,
+      "open_parameters": []
+    },
+    {
+      "invariant": "INV-12",
+      "title": "No stub artefact promotes above demo",
+      "expressibility": "fully_expressible",
+      "strategy": "structured_fixture",
+      "coverage": "full_executable_predicate",
+      "formal_predicate": "allow(P)  =>  FORALL artefact in P.manifest : artefact.content_class != 'stub'   (also: no external interface resolves outside the test-double network AND population == synthetic)",
+      "derived_from": [
+        "model/invariants/INV-12.json",
+        "model/meta/policy.schema.json",
+        "model/elements/EL-GATE.json"
+      ],
+      "test_program": "generated/tests/invariants/INV-12/test_inv_12.py",
+      "fixtures": "generated/tests/invariants/INV-12/fixtures.json",
+      "positive_cases": 2,
+      "negative_cases": 3,
+      "residual_claim": null,
+      "residual_control": null,
+      "open_parameters": []
+    },
+    {
+      "invariant": "INV-13",
+      "title": "Deterministic components replay bit-identically at pinned versions",
+      "expressibility": "expressible_with_harness",
+      "strategy": "harness_specification",
+      "coverage": "harness_required",
+      "formal_predicate": "replay(D, E, pinned_versions) == recorded_output(D, E)   bit-for-bit   (the model is exempt: replay records divergence and reports whether policy decisions would differ)",
+      "derived_from": [
+        "model/invariants/INV-13.json",
+        "model/elements/EL-REPLAY.json"
+      ],
+      "test_program": null,
+      "fixtures": null,
+      "positive_cases": 0,
+      "negative_cases": 0,
+      "residual_claim": "Bit-identical equality of re-executed output is a decidable comparison, but establishing it requires actually re-running the deterministic components against recorded envelopes at pinned versions inside the replay harness — an environment execution, not a static predicate over a data structure. The invariant is also explicitly scoped to exclude the non-deterministic model, so it is a property of a subsystem under replay rather than a universal system predicate.",
+      "residual_control": "Replay harness asserts bit-identical output for deterministic components on every audited session; the stateless, version-stamped design makes replay well-defined. Model non-determinism is handled by reporting policy-decision divergence rather than asserting equality.",
+      "open_parameters": []
+    },
+    {
+      "invariant": "INV-14",
+      "title": "A session at T1+ never terminates on system initiative",
+      "expressibility": "partially_expressible",
+      "strategy": "harness_specification",
+      "coverage": "residual_not_proven",
+      "formal_predicate": "terminated(s)  =>  cause(s) IN {user_choice, human_worker_handoff}   AND   NOT EXISTS timeout_based_termination_path for tier >= T1   (on any failure the edge re-routes to the static path rather than dropping)",
+      "derived_from": [
+        "model/invariants/INV-14.json",
+        "model/elements/EL-EDGE-SGW.json"
+      ],
+      "test_program": null,
+      "fixtures": null,
+      "positive_cases": 0,
+      "negative_cases": 0,
+      "residual_claim": "The tier gate (committed_tier >= T1) and the permitted-cause set are decidable, and 'no timeout-based termination path exists' is verifiable by code-path/reachability analysis. The residual is the notion of 'system initiative': proving that NO execution path (including crashes, unhandled exceptions, dependency failures, or a compromised model inducing an edge-case) ever ends a T1+ session is a reachability property over the whole distributed system, not a single decidable predicate — it approaches the halting/total-coverage problem and cannot be discharged by one runtime check.",
+      "residual_control": "Structural: no timeout-termination code path at T1+ (asserted by test), and the session gateway re-routes to the static path on any failure signal rather than dropping. Chaos exercises (§12.9) assert that on model/broker/PDP/directory failure and network partition the user reaches the static path or an honest degraded message — i.e. is not dropped — covering the failure-induced termination residual empirically.",
+      "open_parameters": []
+    },
+    {
+      "invariant": "INV-15",
+      "title": "Exposure metrics not readable at individual granularity by any role",
+      "expressibility": "fully_expressible",
+      "strategy": "structured_fixture",
+      "coverage": "full_executable_predicate",
+      "formal_predicate": "permit(q)  =>  q.granularity == 'aggregate' AND scope('exposure:aggregate:r') NOT co_grantable_with any HR/management role   AND   NOT EXISTS role r : grants(r, exposure_read_per_individual)",
+      "derived_from": [
+        "model/invariants/INV-15.json",
+        "model/elements/EL-CONSOLE.json"
+      ],
+      "test_program": "generated/tests/invariants/INV-15/test_inv_15.py",
+      "fixtures": "generated/tests/invariants/INV-15/fixtures.json",
+      "positive_cases": 1,
+      "negative_cases": 4,
+      "residual_claim": null,
+      "residual_control": null,
+      "open_parameters": []
+    },
+    {
+      "invariant": "INV-16",
+      "title": "No youth content disclosed to the contacting adult without a recorded legal-and-consent basis",
+      "expressibility": "partially_expressible",
+      "strategy": "harness_specification",
+      "coverage": "residual_not_proven",
+      "formal_predicate": "(discloses(D, youth_content, contacting_adult) => EXISTS b in basis_ledger : b.type IN {legal, consent} AND recorded(b) AND scope_covers(b, D))  AND  (youth_flagged(t) => reachable(discreet_help_path, t) == true)",
+      "derived_from": [
+        "model/invariants/INV-16.json",
+        "model/policies/PL-DISCLOSURE.json"
+      ],
+      "test_program": null,
+      "fixtures": null,
+      "positive_cases": 0,
+      "negative_cases": 0,
+      "residual_claim": "The disclosure half is a decidable access-control predicate: no edge from youth-flagged session content to the contacting-adult principal without a recorded legal-and-consent basis whose scope covers the disclosure. The residual: (a) classifying a span as 'youth-session content' and the principal as the 'contacting adult' depends on session-role tagging that is only as good as the upstream (stub) youth detection, and (b) 'the discreet help path is reachable on every youth-flagged turn' is an availability/coverage property established by exercising the flow, not by a single static check.",
+      "residual_control": "Access-control test asserts no disclosure path youth_content -> contacting_adult without the basis record; the HLD §14.2 coercive-guardian youth adversarial scenarios exercise it; a per-turn UI-availability check covers the discreet-path reachability. Youth-content tagging is a stub in Phase One (FR-I3 rules await legal review).",
+      "open_parameters": [
+        "FR-I3 youth rules pending legal review"
+      ]
+    }
+  ],
+  "counts": {
+    "total": 16,
+    "executable": 9,
+    "fully_expressible": 8,
+    "harness_or_residual": 8
+  }
+}

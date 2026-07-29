@@ -1,0 +1,20 @@
+{
+  "invariant": "INV-5",
+  "title": "Z2 makes no network call other than to the broker",
+  "expressibility": "expressible_with_harness",
+  "strategy": "static_model",
+  "coverage": "executable_core_harness_required",
+  "formal_predicate": "allowed(f)  <=>  f.destination == BROKER   (enforced three ways: no NAT route, no egress proxy credential, mesh authz denies all Z2 outbound except broker; model-inference calls are the single separately-audited exception path)",
+  "derived_from": [
+    "model/invariants/INV-5.json",
+    "model/elements/EL-MESH.json",
+    "model/elements/EL-EGRESS.json"
+  ],
+  "test_program": "generated/tests/invariants/INV-5/test_inv_5.py",
+  "fixtures": "generated/tests/invariants/INV-5/fixtures.json",
+  "positive_cases": 1,
+  "negative_cases": 1,
+  "residual_claim": "The rule is a decidable network-policy predicate (destination == broker), but conformance is a property of the deployed network/mesh configuration rather than a value computable from an application data structure. Verifying it requires executing the environment — attempting egress from Z2 to arbitrary destinations and asserting they are dropped — i.e. a runtime network-policy test, not a static evaluation of a request object. The dedicated model-inference exception path also must be shown to reach only the model endpoint.",
+  "residual_control": "Enforced by absent capability + network/IAM (HLD PP-3 top tiers) and verified by a network-policy conformance test in every environment; chaos/egress probes assert no Z2 destination other than the broker (and the audited inference path) is reachable.",
+  "open_parameters": []
+}

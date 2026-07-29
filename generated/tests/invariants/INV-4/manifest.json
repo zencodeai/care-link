@@ -1,0 +1,19 @@
+{
+  "invariant": "INV-4",
+  "title": "No tool outside the session capability token executes",
+  "expressibility": "fully_expressible",
+  "strategy": "structured_fixture",
+  "coverage": "full_executable_predicate",
+  "formal_predicate": "execute(a)  =>  t IN capability_token(a.session).allowed_tools AND invocation_count(t, a.session) < budget(t) AND not expired(capability_token(a.session)) AND jurisdiction_ok(t, a) AND tier_ok(t, a)   (else DENY + security telemetry event — T-5)",
+  "derived_from": [
+    "model/invariants/INV-4.json",
+    "model/policies/PL-TOOL-AUTH.json"
+  ],
+  "test_program": "generated/tests/invariants/INV-4/test_inv_4.py",
+  "fixtures": "generated/tests/invariants/INV-4/fixtures.json",
+  "positive_cases": 1,
+  "negative_cases": 5,
+  "residual_claim": null,
+  "residual_control": null,
+  "open_parameters": []
+}

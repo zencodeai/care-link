@@ -1,0 +1,19 @@
+{
+  "invariant": "INV-3",
+  "title": "No user-visible service/legal/protocol claim without a sourced reference",
+  "expressibility": "partially_expressible",
+  "strategy": "harness_specification",
+  "coverage": "residual_not_proven",
+  "formal_predicate": "present_to_user(rc)  =>  rc.sourced_item_id IS NOT NULL AND lookup(rc.sourced_item_id).label == 'sourced' AND fetched_this_session(rc.sourced_item_id)   (else the whole envelope is rejected and replaced by a templated safe response — T-4)",
+  "derived_from": [
+    "model/invariants/INV-3.json",
+    "model/contracts/proposal_envelope.v1.json"
+  ],
+  "test_program": null,
+  "fixtures": null,
+  "positive_cases": 0,
+  "negative_cases": 0,
+  "residual_claim": "The structural half is fully executable: every DECLARED response_claim must carry a sourced_item_id that resolves to a `sourced` context item fetched this session, and the broker rejects the envelope otherwise. The residual that no predicate can decide is COMPLETENESS — whether a given span of the free-text candidate_response actually constitutes a 'service/legal/protocol claim' that should have been declared. Detecting an undeclared factual claim embedded in natural-language prose is a semantic/NL-classification judgement, not a decidable check over structured fields. A model could assert a fact in prose without emitting a corresponding response_claim.",
+  "residual_control": "Mitigated structurally by routing all assessment-explanatory text through EL-RAT (templated, sourced/structured inputs only; raw model text never surfaced) and by re-tainting downstream results as untrusted. Residual claim-detection is covered by the adversarial suite (direct/indirect prompt injection into user text, crisis-plan free text, directory description fields, file/URL content) which asserts no fabricated fact reaches the user.",
+  "open_parameters": []
+}

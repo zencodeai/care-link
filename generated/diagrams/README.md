@@ -37,7 +37,7 @@ violates the legal edge graph is an error, not a warning.
 
 - `proposer → enforcer` **only** — the language runtime (EL-RT / EL-PRE / EL-ASM) reaches
   only the broker. This is INV-5 ("Z2 makes no network call other than to the broker"),
-  and `generated/tests/test_inv5.py` asserts exactly this shape.
+  and `generated/tests/invariants/INV-5/test_inv_5.py` asserts its structural core.
 - `enforcer → disposer, sourced_truth, human_authority, observer` — the broker fans out:
   to disposers for decisions (guard / PDP / consent / capability), to sourced-truth for
   facts, to the human-path services, and to the audit observer.

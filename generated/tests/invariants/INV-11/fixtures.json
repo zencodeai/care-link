@@ -1,0 +1,209 @@
+{
+  "invariant": "INV-11",
+  "handler": "coupled_metrics",
+  "context": {
+    "required_companion_measures": [
+      "under_triage",
+      "over_triage",
+      "injury_or_death",
+      "completed_handoff",
+      "unmet_service_rate",
+      "repeat_crisis",
+      "reported_coercion",
+      "time_to_human",
+      "disparity_by_cohort"
+    ]
+  },
+  "cases": [
+    {
+      "name": "complete coupled report",
+      "kind": "positive",
+      "expected": true,
+      "payload": {
+        "police_avoidance": true,
+        "companion_measures": [
+          "under_triage",
+          "over_triage",
+          "injury_or_death",
+          "completed_handoff",
+          "unmet_service_rate",
+          "repeat_crisis",
+          "reported_coercion",
+          "time_to_human",
+          "disparity_by_cohort"
+        ]
+      }
+    },
+    {
+      "name": "no police metric",
+      "kind": "positive",
+      "expected": true,
+      "payload": {
+        "police_avoidance": false,
+        "companion_measures": []
+      }
+    },
+    {
+      "name": "missing under_triage",
+      "kind": "negative",
+      "expected": false,
+      "payload": {
+        "police_avoidance": true,
+        "companion_measures": [
+          "over_triage",
+          "injury_or_death",
+          "completed_handoff",
+          "unmet_service_rate",
+          "repeat_crisis",
+          "reported_coercion",
+          "time_to_human",
+          "disparity_by_cohort"
+        ]
+      }
+    },
+    {
+      "name": "missing over_triage",
+      "kind": "negative",
+      "expected": false,
+      "payload": {
+        "police_avoidance": true,
+        "companion_measures": [
+          "under_triage",
+          "injury_or_death",
+          "completed_handoff",
+          "unmet_service_rate",
+          "repeat_crisis",
+          "reported_coercion",
+          "time_to_human",
+          "disparity_by_cohort"
+        ]
+      }
+    },
+    {
+      "name": "missing injury_or_death",
+      "kind": "negative",
+      "expected": false,
+      "payload": {
+        "police_avoidance": true,
+        "companion_measures": [
+          "under_triage",
+          "over_triage",
+          "completed_handoff",
+          "unmet_service_rate",
+          "repeat_crisis",
+          "reported_coercion",
+          "time_to_human",
+          "disparity_by_cohort"
+        ]
+      }
+    },
+    {
+      "name": "missing completed_handoff",
+      "kind": "negative",
+      "expected": false,
+      "payload": {
+        "police_avoidance": true,
+        "companion_measures": [
+          "under_triage",
+          "over_triage",
+          "injury_or_death",
+          "unmet_service_rate",
+          "repeat_crisis",
+          "reported_coercion",
+          "time_to_human",
+          "disparity_by_cohort"
+        ]
+      }
+    },
+    {
+      "name": "missing unmet_service_rate",
+      "kind": "negative",
+      "expected": false,
+      "payload": {
+        "police_avoidance": true,
+        "companion_measures": [
+          "under_triage",
+          "over_triage",
+          "injury_or_death",
+          "completed_handoff",
+          "repeat_crisis",
+          "reported_coercion",
+          "time_to_human",
+          "disparity_by_cohort"
+        ]
+      }
+    },
+    {
+      "name": "missing repeat_crisis",
+      "kind": "negative",
+      "expected": false,
+      "payload": {
+        "police_avoidance": true,
+        "companion_measures": [
+          "under_triage",
+          "over_triage",
+          "injury_or_death",
+          "completed_handoff",
+          "unmet_service_rate",
+          "reported_coercion",
+          "time_to_human",
+          "disparity_by_cohort"
+        ]
+      }
+    },
+    {
+      "name": "missing reported_coercion",
+      "kind": "negative",
+      "expected": false,
+      "payload": {
+        "police_avoidance": true,
+        "companion_measures": [
+          "under_triage",
+          "over_triage",
+          "injury_or_death",
+          "completed_handoff",
+          "unmet_service_rate",
+          "repeat_crisis",
+          "time_to_human",
+          "disparity_by_cohort"
+        ]
+      }
+    },
+    {
+      "name": "missing time_to_human",
+      "kind": "negative",
+      "expected": false,
+      "payload": {
+        "police_avoidance": true,
+        "companion_measures": [
+          "under_triage",
+          "over_triage",
+          "injury_or_death",
+          "completed_handoff",
+          "unmet_service_rate",
+          "repeat_crisis",
+          "reported_coercion",
+          "disparity_by_cohort"
+        ]
+      }
+    },
+    {
+      "name": "missing disparity_by_cohort",
+      "kind": "negative",
+      "expected": false,
+      "payload": {
+        "police_avoidance": true,
+        "companion_measures": [
+          "under_triage",
+          "over_triage",
+          "injury_or_death",
+          "completed_handoff",
+          "unmet_service_rate",
+          "repeat_crisis",
+          "reported_coercion",
+          "time_to_human"
+        ]
+      }
+    }
+  ]
+}

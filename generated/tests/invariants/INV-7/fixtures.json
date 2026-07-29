@@ -1,0 +1,105 @@
+{
+  "invariant": "INV-7",
+  "handler": "assurance_linking",
+  "context": {},
+  "cases": [
+    {
+      "name": "explicit AL3 link",
+      "kind": "positive",
+      "expected": true,
+      "payload": {
+        "link_requested": true,
+        "act": {
+          "type": "AL3_link",
+          "explicit": true
+        },
+        "metadata_only_change": false,
+        "assurance_changed": false
+      }
+    },
+    {
+      "name": "no link and stable assurance",
+      "kind": "positive",
+      "expected": true,
+      "payload": {
+        "link_requested": false,
+        "act": null,
+        "metadata_only_change": false,
+        "assurance_changed": false
+      }
+    },
+    {
+      "name": "link without act",
+      "kind": "negative",
+      "expected": false,
+      "payload": {
+        "link_requested": true,
+        "act": null,
+        "metadata_only_change": false,
+        "assurance_changed": false
+      }
+    },
+    {
+      "name": "link with implicit act",
+      "kind": "negative",
+      "expected": false,
+      "payload": {
+        "link_requested": true,
+        "act": {
+          "type": "AL3_link",
+          "explicit": false
+        },
+        "metadata_only_change": false,
+        "assurance_changed": false
+      }
+    },
+    {
+      "name": "caller_id raises assurance",
+      "kind": "negative",
+      "expected": false,
+      "payload": {
+        "link_requested": false,
+        "act": null,
+        "metadata_source": "caller_id",
+        "metadata_only_change": true,
+        "assurance_changed": true
+      }
+    },
+    {
+      "name": "device_fingerprint raises assurance",
+      "kind": "negative",
+      "expected": false,
+      "payload": {
+        "link_requested": false,
+        "act": null,
+        "metadata_source": "device_fingerprint",
+        "metadata_only_change": true,
+        "assurance_changed": true
+      }
+    },
+    {
+      "name": "ip raises assurance",
+      "kind": "negative",
+      "expected": false,
+      "payload": {
+        "link_requested": false,
+        "act": null,
+        "metadata_source": "ip",
+        "metadata_only_change": true,
+        "assurance_changed": true
+      }
+    },
+    {
+      "name": "behavioural_signal raises assurance",
+      "kind": "negative",
+      "expected": false,
+      "payload": {
+        "link_requested": false,
+        "act": null,
+        "metadata_source": "behavioural_signal",
+        "metadata_only_change": true,
+        "assurance_changed": true
+      }
+    }
+  ]
+}

@@ -10,7 +10,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 COMMANDS = (
     "validate_authority.py",
     "coverage_report.py",
-    "gen_inv5_test.py",
+    "build_invariant_tests.py",
     "build_diagrams.py",
     "build_traceability.py",
     "operations_digest.py",

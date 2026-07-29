@@ -33,6 +33,13 @@ dispositions = {
     record["requirement_id"]: record
     for record in disposition_registry["dispositions"]
 }
+test_index = json.loads(
+    (ROOT / "generated" / "tests" / "invariants" / "index.json").read_text()
+)
+invariant_tests = {
+    entry["invariant"]: entry
+    for entry in test_index["invariants"]
+}
 
 isreq = lambda x: x in req
 order_inv = lambda i: int(i.split("-")[1])
@@ -76,13 +83,16 @@ w(f"Layers: {len(req)} requirements, {len(inv)} invariants, {len(elem)} elements
 w()
 w("## 1. Invariant end-to-end (source → invariant → enforcers → tests)")
 w()
-w("| INV | Title | Requirements | Elements | Contracts | Data | Verification |")
-w("|---|---|---|---|---|---|---|")
+w("| INV | Title | Requirements | Elements | Contracts | Data | Generated test | Verification |")
+w("|---|---|---|---|---|---|---|---|")
 for iid in sorted(inv, key=order_inv):
     i = inv[iid]
     reqs = [r for r in i.get("traces_to", []) if isreq(r)]
+    test = invariant_tests[iid]
+    test_ref = test["test_program"] or f"harness required ({test['coverage']})"
     w(f"| {iid} | {i['title'][:44]} | {j(reqs)} | {j(i['participating_elements'])} "
-      f"| {j(i_con.get(iid, []))} | {j(i_dat.get(iid, []))} | {j(i['verification']['method'])} |")
+      f"| {j(i_con.get(iid, []))} | {j(i_dat.get(iid, []))} | {test_ref} "
+      f"| {j(i['verification']['method'])} |")
 w()
 w("## 2. Requirement realization")
 w()
@@ -117,6 +127,9 @@ matrix = {
         "contracts": sorted(i_con.get(iid, [])),
         "data": sorted(i_dat.get(iid, [])),
         "verification": inv[iid]["verification"]["method"],
+        "generated_test": invariant_tests[iid]["test_program"],
+        "test_manifest": f"generated/tests/invariants/{iid}/manifest.json",
+        "test_coverage": invariant_tests[iid]["coverage"],
     } for iid in sorted(inv, key=order_inv)},
     "requirements": {r: {
         "invariants": sorted(r_inv.get(r, [])),

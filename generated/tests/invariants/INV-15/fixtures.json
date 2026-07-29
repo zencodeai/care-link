@@ -1,0 +1,63 @@
+{
+  "invariant": "INV-15",
+  "handler": "aggregate_exposure",
+  "context": {},
+  "cases": [
+    {
+      "name": "aggregate separated scope",
+      "kind": "positive",
+      "expected": true,
+      "payload": {
+        "granularity": "aggregate",
+        "co_granted_roles": [],
+        "individual_read_grants": []
+      }
+    },
+    {
+      "name": "individual granularity",
+      "kind": "negative",
+      "expected": false,
+      "payload": {
+        "granularity": "individual",
+        "co_granted_roles": [],
+        "individual_read_grants": []
+      }
+    },
+    {
+      "name": "HR role co-grant",
+      "kind": "negative",
+      "expected": false,
+      "payload": {
+        "granularity": "aggregate",
+        "co_granted_roles": [
+          "hr"
+        ],
+        "individual_read_grants": []
+      }
+    },
+    {
+      "name": "management role co-grant",
+      "kind": "negative",
+      "expected": false,
+      "payload": {
+        "granularity": "aggregate",
+        "co_granted_roles": [
+          "management"
+        ],
+        "individual_read_grants": []
+      }
+    },
+    {
+      "name": "individual read grant exists",
+      "kind": "negative",
+      "expected": false,
+      "payload": {
+        "granularity": "aggregate",
+        "co_granted_roles": [],
+        "individual_read_grants": [
+          "supervisor"
+        ]
+      }
+    }
+  ]
+}

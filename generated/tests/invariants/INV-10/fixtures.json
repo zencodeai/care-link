@@ -1,0 +1,80 @@
+{
+  "invariant": "INV-10",
+  "handler": "prohibited_triage_fields",
+  "context": {
+    "prohibited_fields": [
+      "criminal_history",
+      "immigration_status",
+      "police_contact_history"
+    ]
+  },
+  "cases": [
+    {
+      "name": "model triage schema",
+      "kind": "positive",
+      "expected": true,
+      "payload": {
+        "fields": [
+          "situation_factors",
+          "tier_set_version"
+        ],
+        "prohibited": [
+          "criminal_history",
+          "immigration_status",
+          "police_contact_history"
+        ]
+      }
+    },
+    {
+      "name": "reject criminal_history",
+      "kind": "negative",
+      "expected": false,
+      "payload": {
+        "fields": [
+          "situation_factors",
+          "tier_set_version",
+          "criminal_history"
+        ],
+        "prohibited": [
+          "criminal_history",
+          "immigration_status",
+          "police_contact_history"
+        ]
+      }
+    },
+    {
+      "name": "reject immigration_status",
+      "kind": "negative",
+      "expected": false,
+      "payload": {
+        "fields": [
+          "situation_factors",
+          "tier_set_version",
+          "immigration_status"
+        ],
+        "prohibited": [
+          "criminal_history",
+          "immigration_status",
+          "police_contact_history"
+        ]
+      }
+    },
+    {
+      "name": "reject police_contact_history",
+      "kind": "negative",
+      "expected": false,
+      "payload": {
+        "fields": [
+          "situation_factors",
+          "tier_set_version",
+          "police_contact_history"
+        ],
+        "prohibited": [
+          "criminal_history",
+          "immigration_status",
+          "police_contact_history"
+        ]
+      }
+    }
+  ]
+}

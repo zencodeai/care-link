@@ -31,7 +31,7 @@ agreement** — read it before changing anything; where the two differ, `CLAUDE.
 | `model/bindings/` | 8 technology bindings, unbound until P1Q-1/2/3 close (the only technology-aware layer, §4) | Hand-authored |
 | `decisions/` | ADRs and change-class records (append-only) + templates | Append-only |
 | `tools/` | Generators, validators, the gate | Hand-authored |
-| `generated/` | Machine-only outputs (coverage, traceability, diagrams, INV-5 test, operations log) | **Generated — never hand-edit** |
+| `generated/` | Machine-only outputs (coverage, traceability, diagrams, invariant tests, operations log) | **Generated — never hand-edit** |
 
 ## The type system
 
@@ -66,7 +66,7 @@ or narrowing one is a stop-and-ask change.
 
 Changes are classified **C0–C3** (HLD §10.2); C3 touches triage logic, thresholds,
 consent, disclosure, emergency workflow, tool permissions, or triage features. Decisions
-and findings live in `decisions/` as append-only ADRs (9 so far), using the templates in
+and findings live in `decisions/` as append-only ADRs (10 so far), using the templates in
 that folder. Open questions stay visible in `model/questions/` with a "needed by" phase;
 closing one requires a decision record, not an edit.
 
@@ -77,8 +77,9 @@ invariant) is an owner-authorised, recorded event.
 ## Tooling and the gate
 
 A single command decides releasability: **`python3 tools/gate.py`** runs every validator,
-the coverage audit, the generated INV-5 test, and a side-effect-free regeneration in a
-temporary replica. It exits non-zero on any hard failure or generated-file drift.
+the coverage audit, all generated invariant predicate tests, and a side-effect-free
+regeneration in a temporary replica. It exits non-zero on any hard failure or
+generated-file drift.
 
 | Tool | Role |
 |---|---|
@@ -90,7 +91,8 @@ temporary replica. It exits non-zero on any hard failure or generated-file drift
 | `validate_policies.py` | Policy nodes (schema + policy↔invariant reciprocity) |
 | `validate_bindings.py` | Bindings + the §4 technology-free guard (no tech names outside `model/bindings/`) |
 | `validate_dispositions.py` | Requirement-disposition schema, references, and realization-state consistency |
-| `gen_inv5_test.py` → `generated/tests/test_inv5.py` | Generates + the gate runs the INV-5 test from the graph |
+| `build_invariant_tests.py` | Generates manifests for all 16 invariants and executable predicate/core tests where supported |
+| `run_invariant_tests.py` | Runs the indexed generated suite and reports harness/residual obligations separately |
 | `coverage_report.py` | Source-vs-model consistency, realization coverage, and unexplained-requirement gate |
 | `build_registry.py` / `build_questions.py` / `extract_nfr_requirements.py` | Generators for the model nodes |
 | `build_diagrams.py` / `build_traceability.py` | Generated views (diagrams, traceability matrix) |
@@ -114,7 +116,9 @@ chmod +x .githooks/pre-commit
   contract → data → test, both directions.
 - `generated/diagrams/README.md` — authority graph, zones, and planes as rendered mermaid
   with explanations.
-- `generated/tests/test_inv5.py` — the INV-5 conformance test, generated from the graph.
+- `generated/tests/invariants/` — per-invariant manifests, fixtures, and executable
+  predicate/core tests. A passing core does not discharge a declared runtime harness
+  or residual claim.
 - `generated/traceability/operations-log.md` — model change history (derived from git).
 
 ## The working loop (making a change)

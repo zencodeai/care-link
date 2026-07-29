@@ -65,14 +65,15 @@ bad = [pathlib.Path(f).name for f in glob.glob(str(ROOT / "model/requirements/*.
 print(f"[{'PASS' if not bad else 'FAIL'}] requirements schema ({len(bad)} invalid)")
 if bad: fail.append(f"requirements schema: {bad}")
 
-# 2b. execute the committed INV-5 test. Exact generator fidelity is checked below.
-r = subprocess.run([sys.executable, str(ROOT / "generated/tests/test_inv5.py")],
-                   capture_output=True, text=True)
-ok = r.returncode == 0
-print(f"[{'PASS' if ok else 'FAIL'}] generated INV-5 test")
-if not ok:
-    fail.append("INV-5 test")
-    print("\n".join("      " + l for l in (r.stdout + r.stderr).strip().splitlines()))
+# 2b. execute every indexed generated invariant predicate/core test.
+code, out = run("run_invariant_tests.py")
+print(f"[{'PASS' if code == 0 else 'FAIL'}] generated invariant tests")
+if code != 0:
+    fail.append("generated invariant tests")
+    print("\n".join("      " + line for line in out.strip().splitlines()))
+else:
+    for line in out.strip().splitlines():
+        print(f"      {line}")
 
 # 3. coverage audit -> parse its in-memory report without writing generated/
 code, report = run("coverage_report.py", "--no-write")

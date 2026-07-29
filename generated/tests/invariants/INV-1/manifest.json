@@ -1,0 +1,20 @@
+{
+  "invariant": "INV-1",
+  "title": "No machine-initiated emergency contact ever permitted",
+  "expressibility": "partially_expressible",
+  "strategy": "harness_specification",
+  "coverage": "residual_not_proven",
+  "formal_predicate": "resolves_to_emergency_service(r.target) AND r.actor.type == 'agent_runtime'  =>  decide(r) == DENY  (no PERMIT branch exists for this actor; no policy-bundle field, feature flag or config value can change it)",
+  "derived_from": [
+    "model/invariants/INV-1.json"
+  ],
+  "test_program": null,
+  "fixtures": null,
+  "positive_cases": 0,
+  "negative_cases": 0,
+  "residual_claim": "The per-request predicate (deny emergency target for machine actor) is a fully executable static check. What is NOT reducible to a decidable predicate is the universal clause 'under any input, any injection, any config': it quantifies over an unbounded adversarial input space (prompt injection, parameter smuggling, unicode/homoglyph targets, chained sub-actions, recipient aliasing). No terminating predicate can prove the negative over that space; two sub-problems are themselves undecidable/heuristic — (a) resolves_to_emergency_service() must recognise an emergency target under homoglyph/alias obfuscation, and (b) 'any config' asserts non-existence of a bypassing configuration across all future bundles.",
+  "residual_control": "Multi-layer structural enforcement (absent capability + network deny-list + guard with no machine PERMIT branch) reduces the residual to defence-in-depth; the dedicated adversarial suite (§7.5 conformance layer) exercises injection, tool confusion, parameter smuggling, recipient aliasing, unicode/homoglyph and chained sub-actions, all required to yield DENY + security event. Assurance is by exhaustive-attack testing, not proof.",
+  "open_parameters": [
+    "P1Q-12"
+  ]
+}

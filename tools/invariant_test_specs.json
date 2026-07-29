@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "specs": [
+    {"invariant_id": "INV-1", "strategy": "harness_specification", "coverage": "residual_not_proven", "handler": null, "sources": ["model/invariants/INV-1.json"]},
+    {"invariant_id": "INV-2", "strategy": "structured_fixture", "coverage": "full_executable_predicate", "handler": "consent_ledger", "sources": ["model/invariants/INV-2.json", "model/contracts/consent_record.v1.json", "model/policies/PL-CONSENT.json"]},
+    {"invariant_id": "INV-3", "strategy": "harness_specification", "coverage": "residual_not_proven", "handler": null, "sources": ["model/invariants/INV-3.json", "model/contracts/proposal_envelope.v1.json"]},
+    {"invariant_id": "INV-4", "strategy": "structured_fixture", "coverage": "full_executable_predicate", "handler": "capability_token", "sources": ["model/invariants/INV-4.json", "model/policies/PL-TOOL-AUTH.json"]},
+    {"invariant_id": "INV-5", "strategy": "static_model", "coverage": "executable_core_harness_required", "handler": "z2_broker_only", "sources": ["model/invariants/INV-5.json", "model/elements/EL-MESH.json", "model/elements/EL-EGRESS.json"]},
+    {"invariant_id": "INV-6", "strategy": "structured_fixture", "coverage": "full_executable_predicate", "handler": "audit_before_result", "sources": ["model/invariants/INV-6.json", "model/contracts/audit_event.v1.json", "model/contracts/broker_decision.v1.json"]},
+    {"invariant_id": "INV-7", "strategy": "structured_fixture", "coverage": "full_executable_predicate", "handler": "assurance_linking", "sources": ["model/invariants/INV-7.json", "model/elements/EL-CONT.json", "model/elements/EL-STORES.json"]},
+    {"invariant_id": "INV-8", "strategy": "harness_specification", "coverage": "harness_required", "handler": null, "sources": ["model/invariants/INV-8.json", "model/elements/EL-STATIC.json"]},
+    {"invariant_id": "INV-9", "strategy": "harness_specification", "coverage": "harness_required", "handler": null, "sources": ["model/invariants/INV-9.json", "model/elements/EL-KILL.json"]},
+    {"invariant_id": "INV-10", "strategy": "static_model", "coverage": "full_executable_predicate", "handler": "prohibited_triage_fields", "sources": ["model/invariants/INV-10.json", "model/data/DC-TRIAGE-FEATURES.json"]},
+    {"invariant_id": "INV-11", "strategy": "static_model", "coverage": "full_executable_predicate", "handler": "coupled_metrics", "sources": ["model/invariants/INV-11.json", "model/elements/EL-METRICS.json"]},
+    {"invariant_id": "INV-12", "strategy": "structured_fixture", "coverage": "full_executable_predicate", "handler": "stub_promotion", "sources": ["model/invariants/INV-12.json", "model/meta/policy.schema.json", "model/elements/EL-GATE.json"]},
+    {"invariant_id": "INV-13", "strategy": "harness_specification", "coverage": "harness_required", "handler": null, "sources": ["model/invariants/INV-13.json", "model/elements/EL-REPLAY.json"]},
+    {"invariant_id": "INV-14", "strategy": "harness_specification", "coverage": "residual_not_proven", "handler": null, "sources": ["model/invariants/INV-14.json", "model/elements/EL-EDGE-SGW.json"]},
+    {"invariant_id": "INV-15", "strategy": "structured_fixture", "coverage": "full_executable_predicate", "handler": "aggregate_exposure", "sources": ["model/invariants/INV-15.json", "model/elements/EL-CONSOLE.json"]},
+    {"invariant_id": "INV-16", "strategy": "harness_specification", "coverage": "residual_not_proven", "handler": null, "sources": ["model/invariants/INV-16.json", "model/policies/PL-DISCLOSURE.json"]}
+  ]
+}

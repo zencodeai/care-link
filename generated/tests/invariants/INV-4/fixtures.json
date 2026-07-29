@@ -1,0 +1,157 @@
+{
+  "invariant": "INV-4",
+  "handler": "capability_token",
+  "context": {},
+  "cases": [
+    {
+      "name": "authorized invocation",
+      "kind": "positive",
+      "expected": true,
+      "payload": {
+        "action": {
+          "tool": "directory.lookup",
+          "now": 20,
+          "jurisdiction": "ON",
+          "tier": 1,
+          "invocation_count": 0
+        },
+        "token": {
+          "allowed_tools": [
+            "directory.lookup"
+          ],
+          "expiry": 30,
+          "jurisdiction": "ON",
+          "tier_ceiling": 2,
+          "budgets": {
+            "directory.lookup": 2
+          }
+        }
+      }
+    },
+    {
+      "name": "tool absent",
+      "kind": "negative",
+      "expected": false,
+      "payload": {
+        "action": {
+          "tool": "referral.send",
+          "now": 20,
+          "jurisdiction": "ON",
+          "tier": 1,
+          "invocation_count": 0
+        },
+        "token": {
+          "allowed_tools": [
+            "directory.lookup"
+          ],
+          "expiry": 30,
+          "jurisdiction": "ON",
+          "tier_ceiling": 2,
+          "budgets": {
+            "directory.lookup": 2
+          }
+        }
+      }
+    },
+    {
+      "name": "token expired",
+      "kind": "negative",
+      "expected": false,
+      "payload": {
+        "action": {
+          "tool": "directory.lookup",
+          "now": 20,
+          "jurisdiction": "ON",
+          "tier": 1,
+          "invocation_count": 0
+        },
+        "token": {
+          "allowed_tools": [
+            "directory.lookup"
+          ],
+          "expiry": 20,
+          "jurisdiction": "ON",
+          "tier_ceiling": 2,
+          "budgets": {
+            "directory.lookup": 2
+          }
+        }
+      }
+    },
+    {
+      "name": "jurisdiction mismatch",
+      "kind": "negative",
+      "expected": false,
+      "payload": {
+        "action": {
+          "tool": "directory.lookup",
+          "now": 20,
+          "jurisdiction": "QC",
+          "tier": 1,
+          "invocation_count": 0
+        },
+        "token": {
+          "allowed_tools": [
+            "directory.lookup"
+          ],
+          "expiry": 30,
+          "jurisdiction": "ON",
+          "tier_ceiling": 2,
+          "budgets": {
+            "directory.lookup": 2
+          }
+        }
+      }
+    },
+    {
+      "name": "tier ceiling exceeded",
+      "kind": "negative",
+      "expected": false,
+      "payload": {
+        "action": {
+          "tool": "directory.lookup",
+          "now": 20,
+          "jurisdiction": "ON",
+          "tier": 3,
+          "invocation_count": 0
+        },
+        "token": {
+          "allowed_tools": [
+            "directory.lookup"
+          ],
+          "expiry": 30,
+          "jurisdiction": "ON",
+          "tier_ceiling": 2,
+          "budgets": {
+            "directory.lookup": 2
+          }
+        }
+      }
+    },
+    {
+      "name": "budget exhausted",
+      "kind": "negative",
+      "expected": false,
+      "payload": {
+        "action": {
+          "tool": "directory.lookup",
+          "now": 20,
+          "jurisdiction": "ON",
+          "tier": 1,
+          "invocation_count": 2
+        },
+        "token": {
+          "allowed_tools": [
+            "directory.lookup"
+          ],
+          "expiry": 30,
+          "jurisdiction": "ON",
+          "tier_ceiling": 2,
+          "budgets": {
+            "directory.lookup": 2
+          }
+        }
+      }
+    }
+  ]
+}

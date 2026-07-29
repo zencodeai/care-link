@@ -29,7 +29,10 @@
         "static_predicate_test",
         "adversarial_suite",
         "network_policy_test"
-      ]
+      ],
+      "generated_test": null,
+      "test_manifest": "generated/tests/invariants/INV-1/manifest.json",
+      "test_coverage": "residual_not_proven"
     },
     "INV-2": {
       "requirements": [
@@ -59,7 +62,10 @@
       "verification": [
         "static_predicate_test",
         "adversarial_suite"
-      ]
+      ],
+      "generated_test": "generated/tests/invariants/INV-2/test_inv_2.py",
+      "test_manifest": "generated/tests/invariants/INV-2/manifest.json",
+      "test_coverage": "full_executable_predicate"
     },
     "INV-3": {
       "requirements": [
@@ -84,7 +90,10 @@
       "verification": [
         "static_predicate_test",
         "adversarial_suite"
-      ]
+      ],
+      "generated_test": null,
+      "test_manifest": "generated/tests/invariants/INV-3/manifest.json",
+      "test_coverage": "residual_not_proven"
     },
     "INV-4": {
       "requirements": [
@@ -104,7 +113,10 @@
       "verification": [
         "static_predicate_test",
         "adversarial_suite"
-      ]
+      ],
+      "generated_test": "generated/tests/invariants/INV-4/test_inv_4.py",
+      "test_manifest": "generated/tests/invariants/INV-4/manifest.json",
+      "test_coverage": "full_executable_predicate"
     },
     "INV-5": {
       "requirements": [
@@ -123,7 +135,10 @@
       "verification": [
         "network_policy_test",
         "adversarial_suite"
-      ]
+      ],
+      "generated_test": "generated/tests/invariants/INV-5/test_inv_5.py",
+      "test_manifest": "generated/tests/invariants/INV-5/manifest.json",
+      "test_coverage": "executable_core_harness_required"
     },
     "INV-6": {
       "requirements": [
@@ -149,7 +164,10 @@
       ],
       "verification": [
         "static_predicate_test"
-      ]
+      ],
+      "generated_test": "generated/tests/invariants/INV-6/test_inv_6.py",
+      "test_manifest": "generated/tests/invariants/INV-6/manifest.json",
+      "test_coverage": "full_executable_predicate"
     },
     "INV-7": {
       "requirements": [
@@ -170,7 +188,10 @@
         "static_predicate_test",
         "access_control_test",
         "adversarial_suite"
-      ]
+      ],
+      "generated_test": "generated/tests/invariants/INV-7/test_inv_7.py",
+      "test_manifest": "generated/tests/invariants/INV-7/manifest.json",
+      "test_coverage": "full_executable_predicate"
     },
     "INV-8": {
       "requirements": [
@@ -186,7 +207,10 @@
       "data": [],
       "verification": [
         "chaos_drill"
-      ]
+      ],
+      "generated_test": null,
+      "test_manifest": "generated/tests/invariants/INV-8/manifest.json",
+      "test_coverage": "harness_required"
     },
     "INV-9": {
       "requirements": [
@@ -202,7 +226,10 @@
       "data": [],
       "verification": [
         "chaos_drill"
-      ]
+      ],
+      "generated_test": null,
+      "test_manifest": "generated/tests/invariants/INV-9/manifest.json",
+      "test_coverage": "harness_required"
     },
     "INV-10": {
       "requirements": [
@@ -218,7 +245,10 @@
       ],
       "verification": [
         "schema_inspection"
-      ]
+      ],
+      "generated_test": "generated/tests/invariants/INV-10/test_inv_10.py",
+      "test_manifest": "generated/tests/invariants/INV-10/manifest.json",
+      "test_coverage": "full_executable_predicate"
     },
     "INV-11": {
       "requirements": [
@@ -234,7 +264,10 @@
       "verification": [
         "type_system",
         "static_predicate_test"
-      ]
+      ],
+      "generated_test": "generated/tests/invariants/INV-11/test_inv_11.py",
+      "test_manifest": "generated/tests/invariants/INV-11/manifest.json",
+      "test_coverage": "full_executable_predicate"
     },
     "INV-12": {
       "requirements": [
@@ -250,7 +283,10 @@
       "verification": [
         "static_predicate_test",
         "schema_inspection"
-      ]
+      ],
+      "generated_test": "generated/tests/invariants/INV-12/test_inv_12.py",
+      "test_manifest": "generated/tests/invariants/INV-12/manifest.json",
+      "test_coverage": "full_executable_predicate"
     },
     "INV-13": {
       "requirements": [
@@ -270,7 +306,10 @@
       ],
       "verification": [
         "replay_harness"
-      ]
+      ],
+      "generated_test": null,
+      "test_manifest": "generated/tests/invariants/INV-13/manifest.json",
+      "test_coverage": "harness_required"
     },
     "INV-14": {
       "requirements": [
@@ -289,7 +328,10 @@
       "verification": [
         "static_predicate_test",
         "chaos_drill"
-      ]
+      ],
+      "generated_test": null,
+      "test_manifest": "generated/tests/invariants/INV-14/manifest.json",
+      "test_coverage": "residual_not_proven"
     },
     "INV-15": {
       "requirements": [
@@ -303,7 +345,10 @@
       "verification": [
         "access_control_test",
         "schema_inspection"
-      ]
+      ],
+      "generated_test": "generated/tests/invariants/INV-15/test_inv_15.py",
+      "test_manifest": "generated/tests/invariants/INV-15/manifest.json",
+      "test_coverage": "full_executable_predicate"
     },
     "INV-16": {
       "requirements": [
@@ -322,7 +367,10 @@
       "verification": [
         "access_control_test",
         "adversarial_suite"
-      ]
+      ],
+      "generated_test": null,
+      "test_manifest": "generated/tests/invariants/INV-16/manifest.json",
+      "test_coverage": "residual_not_proven"
     }
   },
   "requirements": {

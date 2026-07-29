@@ -1,0 +1,19 @@
+{
+  "invariant": "INV-14",
+  "title": "A session at T1+ never terminates on system initiative",
+  "expressibility": "partially_expressible",
+  "strategy": "harness_specification",
+  "coverage": "residual_not_proven",
+  "formal_predicate": "terminated(s)  =>  cause(s) IN {user_choice, human_worker_handoff}   AND   NOT EXISTS timeout_based_termination_path for tier >= T1   (on any failure the edge re-routes to the static path rather than dropping)",
+  "derived_from": [
+    "model/invariants/INV-14.json",
+    "model/elements/EL-EDGE-SGW.json"
+  ],
+  "test_program": null,
+  "fixtures": null,
+  "positive_cases": 0,
+  "negative_cases": 0,
+  "residual_claim": "The tier gate (committed_tier >= T1) and the permitted-cause set are decidable, and 'no timeout-based termination path exists' is verifiable by code-path/reachability analysis. The residual is the notion of 'system initiative': proving that NO execution path (including crashes, unhandled exceptions, dependency failures, or a compromised model inducing an edge-case) ever ends a T1+ session is a reachability property over the whole distributed system, not a single decidable predicate — it approaches the halting/total-coverage problem and cannot be discharged by one runtime check.",
+  "residual_control": "Structural: no timeout-termination code path at T1+ (asserted by test), and the session gateway re-routes to the static path on any failure signal rather than dropping. Chaos exercises (§12.9) assert that on model/broker/PDP/directory failure and network partition the user reaches the static path or an honest degraded message — i.e. is not dropped — covering the failure-induced termination residual empirically.",
+  "open_parameters": []
+}

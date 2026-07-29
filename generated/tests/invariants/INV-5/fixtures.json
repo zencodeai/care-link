@@ -1,0 +1,85 @@
+{
+  "invariant": "INV-5",
+  "handler": "z2_broker_only",
+  "context": {
+    "z2_elements": [
+      "EL-ASM",
+      "EL-PRE",
+      "EL-RT"
+    ],
+    "broker": "EL-BROKER"
+  },
+  "cases": [
+    {
+      "name": "declared Z2 graph",
+      "kind": "positive",
+      "expected": true,
+      "payload": {
+        "broker": {
+          "id": "EL-BROKER",
+          "zone": "Z3",
+          "authority_class": "enforcer"
+        },
+        "z2": [
+          {
+            "id": "EL-ASM",
+            "authority_class": "proposer",
+            "consumes": [
+              "EL-BROKER"
+            ]
+          },
+          {
+            "id": "EL-PRE",
+            "authority_class": "proposer",
+            "consumes": [
+              "EL-BROKER"
+            ]
+          },
+          {
+            "id": "EL-RT",
+            "authority_class": "proposer",
+            "consumes": [
+              "EL-BROKER"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "extra Z2 destination",
+      "kind": "negative",
+      "expected": false,
+      "payload": {
+        "broker": {
+          "id": "EL-BROKER",
+          "zone": "Z3",
+          "authority_class": "enforcer"
+        },
+        "z2": [
+          {
+            "id": "EL-ASM",
+            "authority_class": "proposer",
+            "consumes": [
+              "EL-BROKER",
+              "EL-STORES"
+            ]
+          },
+          {
+            "id": "EL-PRE",
+            "authority_class": "proposer",
+            "consumes": [
+              "EL-BROKER"
+            ]
+          },
+          {
+            "id": "EL-RT",
+            "authority_class": "proposer",
+            "consumes": [
+              "EL-BROKER"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

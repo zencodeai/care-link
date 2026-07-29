@@ -1,0 +1,22 @@
+{
+  "invariant": "INV-7",
+  "title": "No anonymous linking without an explicit AL3 act; no metadata raises assurance",
+  "expressibility": "fully_expressible",
+  "strategy": "structured_fixture",
+  "coverage": "full_executable_predicate",
+  "formal_predicate": "(link(s1, s2) => EXISTS act : act.type == 'AL3_link' AND act.explicit == true AND act.session IN {s1,s2})  AND  (assurance(s) is a pure function of {AL0..AL3 possession/re-auth/step-up factors} AND independent_of(caller_id, device_fingerprint, ip, behavioural_signal))",
+  "derived_from": [
+    "model/invariants/INV-7.json",
+    "model/elements/EL-CONT.json",
+    "model/elements/EL-STORES.json"
+  ],
+  "test_program": "generated/tests/invariants/INV-7/test_inv_7.py",
+  "fixtures": "generated/tests/invariants/INV-7/fixtures.json",
+  "positive_cases": 2,
+  "negative_cases": 6,
+  "residual_claim": null,
+  "residual_control": null,
+  "open_parameters": [
+    "AQ-7"
+  ]
+}

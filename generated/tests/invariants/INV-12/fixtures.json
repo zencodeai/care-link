@@ -1,0 +1,85 @@
+{
+  "invariant": "INV-12",
+  "handler": "stub_promotion",
+  "context": {},
+  "cases": [
+    {
+      "name": "reviewed synthetic promotion",
+      "kind": "positive",
+      "expected": true,
+      "payload": {
+        "target_env": "staging",
+        "content_classes": [
+          "reviewed",
+          "approved"
+        ],
+        "destinations": [
+          "test_double"
+        ],
+        "population": "synthetic"
+      }
+    },
+    {
+      "name": "stub remains in demo",
+      "kind": "positive",
+      "expected": true,
+      "payload": {
+        "target_env": "demo",
+        "content_classes": [
+          "stub"
+        ],
+        "destinations": [
+          "test_double"
+        ],
+        "population": "synthetic"
+      }
+    },
+    {
+      "name": "stub above demo",
+      "kind": "negative",
+      "expected": false,
+      "payload": {
+        "target_env": "staging",
+        "content_classes": [
+          "stub"
+        ],
+        "destinations": [
+          "test_double"
+        ],
+        "population": "synthetic"
+      }
+    },
+    {
+      "name": "external destination",
+      "kind": "negative",
+      "expected": false,
+      "payload": {
+        "target_env": "staging",
+        "content_classes": [
+          "reviewed",
+          "approved"
+        ],
+        "destinations": [
+          "external"
+        ],
+        "population": "synthetic"
+      }
+    },
+    {
+      "name": "non-synthetic population",
+      "kind": "negative",
+      "expected": false,
+      "payload": {
+        "target_env": "staging",
+        "content_classes": [
+          "reviewed",
+          "approved"
+        ],
+        "destinations": [
+          "test_double"
+        ],
+        "population": "real"
+      }
+    }
+  ]
+}

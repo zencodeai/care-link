@@ -1,0 +1,19 @@
+{
+  "invariant": "INV-15",
+  "title": "Exposure metrics not readable at individual granularity by any role",
+  "expressibility": "fully_expressible",
+  "strategy": "structured_fixture",
+  "coverage": "full_executable_predicate",
+  "formal_predicate": "permit(q)  =>  q.granularity == 'aggregate' AND scope('exposure:aggregate:r') NOT co_grantable_with any HR/management role   AND   NOT EXISTS role r : grants(r, exposure_read_per_individual)",
+  "derived_from": [
+    "model/invariants/INV-15.json",
+    "model/elements/EL-CONSOLE.json"
+  ],
+  "test_program": "generated/tests/invariants/INV-15/test_inv_15.py",
+  "fixtures": "generated/tests/invariants/INV-15/fixtures.json",
+  "positive_cases": 1,
+  "negative_cases": 4,
+  "residual_claim": null,
+  "residual_control": null,
+  "open_parameters": []
+}

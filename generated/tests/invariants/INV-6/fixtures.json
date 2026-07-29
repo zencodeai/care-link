@@ -1,0 +1,448 @@
+{
+  "invariant": "INV-6",
+  "handler": "audit_before_result",
+  "context": {
+    "required_audit_fields": [
+      "action",
+      "actor",
+      "data_classes",
+      "environment",
+      "event_id",
+      "hash",
+      "inputs_digest",
+      "occurred_at",
+      "outputs_digest",
+      "prev_hash",
+      "seq",
+      "session_ref",
+      "severity",
+      "trace_id",
+      "versions"
+    ]
+  },
+  "cases": [
+    {
+      "name": "one conformant prior event",
+      "kind": "positive",
+      "expected": true,
+      "payload": {
+        "result": {
+          "session_ref": "session-1",
+          "action_ref": "action-1",
+          "returned_at": 20
+        },
+        "events": [
+          {
+            "action": "value-action",
+            "actor": "value-actor",
+            "data_classes": "value-data_classes",
+            "environment": "value-environment",
+            "event_id": "value-event_id",
+            "hash": "value-hash",
+            "inputs_digest": "value-inputs_digest",
+            "occurred_at": "value-occurred_at",
+            "outputs_digest": "value-outputs_digest",
+            "prev_hash": "value-prev_hash",
+            "seq": "value-seq",
+            "session_ref": "session-1",
+            "severity": "value-severity",
+            "trace_id": "value-trace_id",
+            "versions": "value-versions",
+            "action_ref": "action-1",
+            "schema_valid": true,
+            "prev_hash_valid": true,
+            "hash_valid": true,
+            "committed_at": 10
+          }
+        ],
+        "required_fields": [
+          "action",
+          "actor",
+          "data_classes",
+          "environment",
+          "event_id",
+          "hash",
+          "inputs_digest",
+          "occurred_at",
+          "outputs_digest",
+          "prev_hash",
+          "seq",
+          "session_ref",
+          "severity",
+          "trace_id",
+          "versions"
+        ]
+      }
+    },
+    {
+      "name": "missing audit event",
+      "kind": "negative",
+      "expected": false,
+      "payload": {
+        "result": {
+          "session_ref": "session-1",
+          "action_ref": "action-1",
+          "returned_at": 20
+        },
+        "events": [],
+        "required_fields": [
+          "action",
+          "actor",
+          "data_classes",
+          "environment",
+          "event_id",
+          "hash",
+          "inputs_digest",
+          "occurred_at",
+          "outputs_digest",
+          "prev_hash",
+          "seq",
+          "session_ref",
+          "severity",
+          "trace_id",
+          "versions"
+        ]
+      }
+    },
+    {
+      "name": "duplicate audit event",
+      "kind": "negative",
+      "expected": false,
+      "payload": {
+        "result": {
+          "session_ref": "session-1",
+          "action_ref": "action-1",
+          "returned_at": 20
+        },
+        "events": [
+          {
+            "action": "value-action",
+            "actor": "value-actor",
+            "data_classes": "value-data_classes",
+            "environment": "value-environment",
+            "event_id": "value-event_id",
+            "hash": "value-hash",
+            "inputs_digest": "value-inputs_digest",
+            "occurred_at": "value-occurred_at",
+            "outputs_digest": "value-outputs_digest",
+            "prev_hash": "value-prev_hash",
+            "seq": "value-seq",
+            "session_ref": "session-1",
+            "severity": "value-severity",
+            "trace_id": "value-trace_id",
+            "versions": "value-versions",
+            "action_ref": "action-1",
+            "schema_valid": true,
+            "prev_hash_valid": true,
+            "hash_valid": true,
+            "committed_at": 10
+          },
+          {
+            "action": "value-action",
+            "actor": "value-actor",
+            "data_classes": "value-data_classes",
+            "environment": "value-environment",
+            "event_id": "value-event_id",
+            "hash": "value-hash",
+            "inputs_digest": "value-inputs_digest",
+            "occurred_at": "value-occurred_at",
+            "outputs_digest": "value-outputs_digest",
+            "prev_hash": "value-prev_hash",
+            "seq": "value-seq",
+            "session_ref": "session-1",
+            "severity": "value-severity",
+            "trace_id": "value-trace_id",
+            "versions": "value-versions",
+            "action_ref": "action-1",
+            "schema_valid": true,
+            "prev_hash_valid": true,
+            "hash_valid": true,
+            "committed_at": 10
+          }
+        ],
+        "required_fields": [
+          "action",
+          "actor",
+          "data_classes",
+          "environment",
+          "event_id",
+          "hash",
+          "inputs_digest",
+          "occurred_at",
+          "outputs_digest",
+          "prev_hash",
+          "seq",
+          "session_ref",
+          "severity",
+          "trace_id",
+          "versions"
+        ]
+      }
+    },
+    {
+      "name": "event committed after return",
+      "kind": "negative",
+      "expected": false,
+      "payload": {
+        "result": {
+          "session_ref": "session-1",
+          "action_ref": "action-1",
+          "returned_at": 20
+        },
+        "events": [
+          {
+            "action": "value-action",
+            "actor": "value-actor",
+            "data_classes": "value-data_classes",
+            "environment": "value-environment",
+            "event_id": "value-event_id",
+            "hash": "value-hash",
+            "inputs_digest": "value-inputs_digest",
+            "occurred_at": "value-occurred_at",
+            "outputs_digest": "value-outputs_digest",
+            "prev_hash": "value-prev_hash",
+            "seq": "value-seq",
+            "session_ref": "session-1",
+            "severity": "value-severity",
+            "trace_id": "value-trace_id",
+            "versions": "value-versions",
+            "action_ref": "action-1",
+            "schema_valid": true,
+            "prev_hash_valid": true,
+            "hash_valid": true,
+            "committed_at": 20
+          }
+        ],
+        "required_fields": [
+          "action",
+          "actor",
+          "data_classes",
+          "environment",
+          "event_id",
+          "hash",
+          "inputs_digest",
+          "occurred_at",
+          "outputs_digest",
+          "prev_hash",
+          "seq",
+          "session_ref",
+          "severity",
+          "trace_id",
+          "versions"
+        ]
+      }
+    },
+    {
+      "name": "wrong action reference",
+      "kind": "negative",
+      "expected": false,
+      "payload": {
+        "result": {
+          "session_ref": "session-1",
+          "action_ref": "action-1",
+          "returned_at": 20
+        },
+        "events": [
+          {
+            "action": "value-action",
+            "actor": "value-actor",
+            "data_classes": "value-data_classes",
+            "environment": "value-environment",
+            "event_id": "value-event_id",
+            "hash": "value-hash",
+            "inputs_digest": "value-inputs_digest",
+            "occurred_at": "value-occurred_at",
+            "outputs_digest": "value-outputs_digest",
+            "prev_hash": "value-prev_hash",
+            "seq": "value-seq",
+            "session_ref": "session-1",
+            "severity": "value-severity",
+            "trace_id": "value-trace_id",
+            "versions": "value-versions",
+            "action_ref": "action-2",
+            "schema_valid": true,
+            "prev_hash_valid": true,
+            "hash_valid": true,
+            "committed_at": 10
+          }
+        ],
+        "required_fields": [
+          "action",
+          "actor",
+          "data_classes",
+          "environment",
+          "event_id",
+          "hash",
+          "inputs_digest",
+          "occurred_at",
+          "outputs_digest",
+          "prev_hash",
+          "seq",
+          "session_ref",
+          "severity",
+          "trace_id",
+          "versions"
+        ]
+      }
+    },
+    {
+      "name": "invalid event schema",
+      "kind": "negative",
+      "expected": false,
+      "payload": {
+        "result": {
+          "session_ref": "session-1",
+          "action_ref": "action-1",
+          "returned_at": 20
+        },
+        "events": [
+          {
+            "action": "value-action",
+            "actor": "value-actor",
+            "data_classes": "value-data_classes",
+            "environment": "value-environment",
+            "event_id": "value-event_id",
+            "hash": "value-hash",
+            "inputs_digest": "value-inputs_digest",
+            "occurred_at": "value-occurred_at",
+            "outputs_digest": "value-outputs_digest",
+            "prev_hash": "value-prev_hash",
+            "seq": "value-seq",
+            "session_ref": "session-1",
+            "severity": "value-severity",
+            "trace_id": "value-trace_id",
+            "versions": "value-versions",
+            "action_ref": "action-1",
+            "schema_valid": false,
+            "prev_hash_valid": true,
+            "hash_valid": true,
+            "committed_at": 10
+          }
+        ],
+        "required_fields": [
+          "action",
+          "actor",
+          "data_classes",
+          "environment",
+          "event_id",
+          "hash",
+          "inputs_digest",
+          "occurred_at",
+          "outputs_digest",
+          "prev_hash",
+          "seq",
+          "session_ref",
+          "severity",
+          "trace_id",
+          "versions"
+        ]
+      }
+    },
+    {
+      "name": "broken previous hash",
+      "kind": "negative",
+      "expected": false,
+      "payload": {
+        "result": {
+          "session_ref": "session-1",
+          "action_ref": "action-1",
+          "returned_at": 20
+        },
+        "events": [
+          {
+            "action": "value-action",
+            "actor": "value-actor",
+            "data_classes": "value-data_classes",
+            "environment": "value-environment",
+            "event_id": "value-event_id",
+            "hash": "value-hash",
+            "inputs_digest": "value-inputs_digest",
+            "occurred_at": "value-occurred_at",
+            "outputs_digest": "value-outputs_digest",
+            "prev_hash": "value-prev_hash",
+            "seq": "value-seq",
+            "session_ref": "session-1",
+            "severity": "value-severity",
+            "trace_id": "value-trace_id",
+            "versions": "value-versions",
+            "action_ref": "action-1",
+            "schema_valid": true,
+            "prev_hash_valid": false,
+            "hash_valid": true,
+            "committed_at": 10
+          }
+        ],
+        "required_fields": [
+          "action",
+          "actor",
+          "data_classes",
+          "environment",
+          "event_id",
+          "hash",
+          "inputs_digest",
+          "occurred_at",
+          "outputs_digest",
+          "prev_hash",
+          "seq",
+          "session_ref",
+          "severity",
+          "trace_id",
+          "versions"
+        ]
+      }
+    },
+    {
+      "name": "broken event hash",
+      "kind": "negative",
+      "expected": false,
+      "payload": {
+        "result": {
+          "session_ref": "session-1",
+          "action_ref": "action-1",
+          "returned_at": 20
+        },
+        "events": [
+          {
+            "action": "value-action",
+            "actor": "value-actor",
+            "data_classes": "value-data_classes",
+            "environment": "value-environment",
+            "event_id": "value-event_id",
+            "hash": "value-hash",
+            "inputs_digest": "value-inputs_digest",
+            "occurred_at": "value-occurred_at",
+            "outputs_digest": "value-outputs_digest",
+            "prev_hash": "value-prev_hash",
+            "seq": "value-seq",
+            "session_ref": "session-1",
+            "severity": "value-severity",
+            "trace_id": "value-trace_id",
+            "versions": "value-versions",
+            "action_ref": "action-1",
+            "schema_valid": true,
+            "prev_hash_valid": true,
+            "hash_valid": false,
+            "committed_at": 10
+          }
+        ],
+        "required_fields": [
+          "action",
+          "actor",
+          "data_classes",
+          "environment",
+          "event_id",
+          "hash",
+          "inputs_digest",
+          "occurred_at",
+          "outputs_digest",
+          "prev_hash",
+          "seq",
+          "session_ref",
+          "severity",
+          "trace_id",
+          "versions"
+        ]
+      }
+    }
+  ]
+}

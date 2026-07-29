@@ -1,0 +1,19 @@
+{
+  "invariant": "INV-10",
+  "title": "No prohibited features in any triage feature schema",
+  "expressibility": "fully_expressible",
+  "strategy": "static_model",
+  "coverage": "full_executable_predicate",
+  "formal_predicate": "fields(S) INTERSECT {criminal_history, immigration_status, police_contact_history} == EMPTY   (reintroduction requires a schema change visible in C3 change control)",
+  "derived_from": [
+    "model/invariants/INV-10.json",
+    "model/data/DC-TRIAGE-FEATURES.json"
+  ],
+  "test_program": "generated/tests/invariants/INV-10/test_inv_10.py",
+  "fixtures": "generated/tests/invariants/INV-10/fixtures.json",
+  "positive_cases": 1,
+  "negative_cases": 3,
+  "residual_claim": null,
+  "residual_control": null,
+  "open_parameters": []
+}

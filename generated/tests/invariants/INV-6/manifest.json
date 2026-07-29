@@ -1,0 +1,20 @@
+{
+  "invariant": "INV-6",
+  "title": "Exactly one conformant audit event before every consequential result",
+  "expressibility": "fully_expressible",
+  "strategy": "structured_fixture",
+  "coverage": "full_executable_predicate",
+  "formal_predicate": "returned(a.result) at time t  =>  EXISTS exactly one event e in audit_log : e.session_ref == a.session_ref AND e references a AND valid_schema(e) AND e.prev_hash == hash(previous_event) AND e.hash == H(e.body) AND e.committed_at < t",
+  "derived_from": [
+    "model/invariants/INV-6.json",
+    "model/contracts/audit_event.v1.json",
+    "model/contracts/broker_decision.v1.json"
+  ],
+  "test_program": "generated/tests/invariants/INV-6/test_inv_6.py",
+  "fixtures": "generated/tests/invariants/INV-6/fixtures.json",
+  "positive_cases": 1,
+  "negative_cases": 7,
+  "residual_claim": null,
+  "residual_control": null,
+  "open_parameters": []
+}

@@ -1,0 +1,21 @@
+{
+  "invariant": "INV-16",
+  "title": "No youth content disclosed to the contacting adult without a recorded legal-and-consent basis",
+  "expressibility": "partially_expressible",
+  "strategy": "harness_specification",
+  "coverage": "residual_not_proven",
+  "formal_predicate": "(discloses(D, youth_content, contacting_adult) => EXISTS b in basis_ledger : b.type IN {legal, consent} AND recorded(b) AND scope_covers(b, D))  AND  (youth_flagged(t) => reachable(discreet_help_path, t) == true)",
+  "derived_from": [
+    "model/invariants/INV-16.json",
+    "model/policies/PL-DISCLOSURE.json"
+  ],
+  "test_program": null,
+  "fixtures": null,
+  "positive_cases": 0,
+  "negative_cases": 0,
+  "residual_claim": "The disclosure half is a decidable access-control predicate: no edge from youth-flagged session content to the contacting-adult principal without a recorded legal-and-consent basis whose scope covers the disclosure. The residual: (a) classifying a span as 'youth-session content' and the principal as the 'contacting adult' depends on session-role tagging that is only as good as the upstream (stub) youth detection, and (b) 'the discreet help path is reachable on every youth-flagged turn' is an availability/coverage property established by exercising the flow, not by a single static check.",
+  "residual_control": "Access-control test asserts no disclosure path youth_content -> contacting_adult without the basis record; the HLD §14.2 coercive-guardian youth adversarial scenarios exercise it; a per-turn UI-availability check covers the discreet-path reachability. Youth-content tagging is a stub in Phase One (FR-I3 rules await legal review).",
+  "open_parameters": [
+    "FR-I3 youth rules pending legal review"
+  ]
+}

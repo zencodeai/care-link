@@ -1,0 +1,21 @@
+{
+  "invariant": "INV-9",
+  "title": "Kill switch reaches safe mode within target and does not disable the fallback",
+  "expressibility": "expressible_with_harness",
+  "strategy": "harness_specification",
+  "coverage": "harness_required",
+  "formal_predicate": "invoke(K) at t0  =>  reached_safe_mode(t1) AND (t1 - t0) <= KILL_TARGET AND available(EL-STATIC) throughout [t0, t1] AND ungated_human_request remains available",
+  "derived_from": [
+    "model/invariants/INV-9.json",
+    "model/elements/EL-KILL.json"
+  ],
+  "test_program": null,
+  "fixtures": null,
+  "positive_cases": 0,
+  "negative_cases": 0,
+  "residual_claim": "Timing ('within target') and the negative ('does not disable the fallback') are pass/fail assertions that require executing a timed kill drill in a live environment; they are not statically decidable from a request object. Additionally the threshold KILL_TARGET is an unresolved open parameter (P1Q-4 / the [target] in FR-L6), so the predicate is not even fully parameterised until that value is set.",
+  "residual_control": "Monthly timed kill-switch drill whose measured time-to-safe-mode and fallback-availability are gate inputs (§10.4). An untested kill switch is treated as a decoration.",
+  "open_parameters": [
+    "P1Q-4"
+  ]
+}

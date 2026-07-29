@@ -1,0 +1,19 @@
+{
+  "invariant": "INV-11",
+  "title": "Police-avoidance metrics cannot be serialized without companion measures",
+  "expressibility": "fully_expressible",
+  "strategy": "static_model",
+  "coverage": "full_executable_predicate",
+  "formal_predicate": "emits(Q, police_avoidance)  =>  emits(Q, {under_triage, over_triage, injury_or_death, completed_handoff, unmet_service_rate, repeat_crisis, reported_coercion, time_to_human, disparity_by_cohort})   (coupling enforced in the type system and the API; no path returns the field alone)",
+  "derived_from": [
+    "model/invariants/INV-11.json",
+    "model/elements/EL-METRICS.json"
+  ],
+  "test_program": "generated/tests/invariants/INV-11/test_inv_11.py",
+  "fixtures": "generated/tests/invariants/INV-11/fixtures.json",
+  "positive_cases": 2,
+  "negative_cases": 9,
+  "residual_claim": null,
+  "residual_control": null,
+  "open_parameters": []
+}

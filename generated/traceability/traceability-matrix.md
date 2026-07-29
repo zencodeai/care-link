@@ -6,24 +6,24 @@ Layers: 114 requirements, 16 invariants, 37 elements, 5 contracts, 10 data class
 
 ## 1. Invariant end-to-end (source → invariant → enforcers → tests)
 
-| INV | Title | Requirements | Elements | Contracts | Data | Verification |
-|---|---|---|---|---|---|---|
-| INV-1 | No machine-initiated emergency contact ever  | FR-F4, FR-J6 | EL-BROKER, EL-CAPTOK, EL-EGRESS, EL-EMS-SIM, EL-GUARD, EL-RT | broker_decision.v1, proposal_envelope.v1 | — | adversarial_suite, network_policy_test, static_predicate_test |
-| INV-2 | No consent-gated action without a matching l | FR-H2, FR-H6, FR-L3 | EL-BROKER, EL-LEDGER, EL-PDP, EL-PDP-CONSENT, EL-REFER, EL-YOUTH | broker_decision.v1, consent_record.v1, proposal_envelope.v1 | DC-CONSENT-RECORD, DC-CRISIS-PLAN, DC-PID, DC-REFERRAL | adversarial_suite, static_predicate_test |
-| INV-3 | No user-visible service/legal/protocol claim | FR-C2a, FR-L4 | EL-BROKER, EL-DIRFEED-SIM, EL-LEGAL, EL-RAT, EL-SDIR | proposal_envelope.v1, turn_envelope.v1 | DC-DIRECTORY-RECORD, DC-INFO-ASSERTION | adversarial_suite, static_predicate_test |
-| INV-4 | No tool outside the session capability token | FR-L2, FR-L5 | EL-BROKER, EL-CAPTOK, EL-RT | broker_decision.v1, proposal_envelope.v1 | — | adversarial_suite, static_predicate_test |
-| INV-5 | Z2 makes no network call other than to the b | FR-L1, FR-L5, NFR-17b | EL-BROKER, EL-EGRESS, EL-MESH, EL-RT | — | — | adversarial_suite, network_policy_test |
-| INV-6 | Exactly one conformant audit event before ev | FR-K1, FR-L2, NFR-17 | EL-AUDIT, EL-BROKER, EL-REFER, EL-VER | audit_event.v1, broker_decision.v1, turn_envelope.v1 | DC-AUDIT-EVENT, DC-REFERRAL, DC-SESSION | static_predicate_test |
-| INV-7 | No anonymous linking without an explicit AL3 | FR-A2, FR-H2, FR-L7 | EL-CONT, EL-STORES | — | DC-CARER, DC-PID | access_control_test, adversarial_suite, static_predicate_test |
-| INV-8 | Static fallback serves correct content with  | FR-C3, FR-F6, NFR-2 | EL-EDGE-SGW, EL-STATIC | — | — | chaos_drill |
-| INV-9 | Kill switch reaches safe mode within target  | FR-F6, FR-L6 | EL-EDGE-SGW, EL-KILL, EL-STATIC | — | — | chaos_drill |
-| INV-10 | No prohibited features in any triage feature | FR-E7 | EL-GATE, EL-TRIAGE-SCHEMA | — | DC-TRIAGE-FEATURES | schema_inspection |
-| INV-11 | Police-avoidance metrics cannot be serialize | FR-K2, FR-K2a, FR-K3 | EL-METRICS | — | — | static_predicate_test, type_system |
-| INV-12 | No stub artefact promotes above demo | FR-L8 | EL-GATE, EL-LEGAL, EL-VER | — | — | schema_inspection, static_predicate_test |
-| INV-13 | Deterministic components replay bit-identica | FR-K1, NFR-17 | EL-ASM, EL-BROKER, EL-PDP, EL-REPLAY, EL-VER | — | DC-SESSION | replay_harness |
-| INV-14 | A session at T1+ never terminates on system  | FR-F3, FR-F6 | EL-ASM, EL-EDGE-SGW, EL-HANDOFF, EL-PRE, EL-QUEUE | — | — | chaos_drill, static_predicate_test |
-| INV-15 | Exposure metrics not readable at individual  | FR-G5 | EL-CONSOLE | — | — | access_control_test, schema_inspection |
-| INV-16 | No youth content disclosed to the contacting | FR-I2, FR-I4 | EL-PDP, EL-STORES, EL-YOUTH | — | DC-CRISIS-PLAN | access_control_test, adversarial_suite |
+| INV | Title | Requirements | Elements | Contracts | Data | Generated test | Verification |
+|---|---|---|---|---|---|---|---|
+| INV-1 | No machine-initiated emergency contact ever  | FR-F4, FR-J6 | EL-BROKER, EL-CAPTOK, EL-EGRESS, EL-EMS-SIM, EL-GUARD, EL-RT | broker_decision.v1, proposal_envelope.v1 | — | harness required (residual_not_proven) | adversarial_suite, network_policy_test, static_predicate_test |
+| INV-2 | No consent-gated action without a matching l | FR-H2, FR-H6, FR-L3 | EL-BROKER, EL-LEDGER, EL-PDP, EL-PDP-CONSENT, EL-REFER, EL-YOUTH | broker_decision.v1, consent_record.v1, proposal_envelope.v1 | DC-CONSENT-RECORD, DC-CRISIS-PLAN, DC-PID, DC-REFERRAL | generated/tests/invariants/INV-2/test_inv_2.py | adversarial_suite, static_predicate_test |
+| INV-3 | No user-visible service/legal/protocol claim | FR-C2a, FR-L4 | EL-BROKER, EL-DIRFEED-SIM, EL-LEGAL, EL-RAT, EL-SDIR | proposal_envelope.v1, turn_envelope.v1 | DC-DIRECTORY-RECORD, DC-INFO-ASSERTION | harness required (residual_not_proven) | adversarial_suite, static_predicate_test |
+| INV-4 | No tool outside the session capability token | FR-L2, FR-L5 | EL-BROKER, EL-CAPTOK, EL-RT | broker_decision.v1, proposal_envelope.v1 | — | generated/tests/invariants/INV-4/test_inv_4.py | adversarial_suite, static_predicate_test |
+| INV-5 | Z2 makes no network call other than to the b | FR-L1, FR-L5, NFR-17b | EL-BROKER, EL-EGRESS, EL-MESH, EL-RT | — | — | generated/tests/invariants/INV-5/test_inv_5.py | adversarial_suite, network_policy_test |
+| INV-6 | Exactly one conformant audit event before ev | FR-K1, FR-L2, NFR-17 | EL-AUDIT, EL-BROKER, EL-REFER, EL-VER | audit_event.v1, broker_decision.v1, turn_envelope.v1 | DC-AUDIT-EVENT, DC-REFERRAL, DC-SESSION | generated/tests/invariants/INV-6/test_inv_6.py | static_predicate_test |
+| INV-7 | No anonymous linking without an explicit AL3 | FR-A2, FR-H2, FR-L7 | EL-CONT, EL-STORES | — | DC-CARER, DC-PID | generated/tests/invariants/INV-7/test_inv_7.py | access_control_test, adversarial_suite, static_predicate_test |
+| INV-8 | Static fallback serves correct content with  | FR-C3, FR-F6, NFR-2 | EL-EDGE-SGW, EL-STATIC | — | — | harness required (harness_required) | chaos_drill |
+| INV-9 | Kill switch reaches safe mode within target  | FR-F6, FR-L6 | EL-EDGE-SGW, EL-KILL, EL-STATIC | — | — | harness required (harness_required) | chaos_drill |
+| INV-10 | No prohibited features in any triage feature | FR-E7 | EL-GATE, EL-TRIAGE-SCHEMA | — | DC-TRIAGE-FEATURES | generated/tests/invariants/INV-10/test_inv_10.py | schema_inspection |
+| INV-11 | Police-avoidance metrics cannot be serialize | FR-K2, FR-K2a, FR-K3 | EL-METRICS | — | — | generated/tests/invariants/INV-11/test_inv_11.py | static_predicate_test, type_system |
+| INV-12 | No stub artefact promotes above demo | FR-L8 | EL-GATE, EL-LEGAL, EL-VER | — | — | generated/tests/invariants/INV-12/test_inv_12.py | schema_inspection, static_predicate_test |
+| INV-13 | Deterministic components replay bit-identica | FR-K1, NFR-17 | EL-ASM, EL-BROKER, EL-PDP, EL-REPLAY, EL-VER | — | DC-SESSION | harness required (harness_required) | replay_harness |
+| INV-14 | A session at T1+ never terminates on system  | FR-F3, FR-F6 | EL-ASM, EL-EDGE-SGW, EL-HANDOFF, EL-PRE, EL-QUEUE | — | — | harness required (residual_not_proven) | chaos_drill, static_predicate_test |
+| INV-15 | Exposure metrics not readable at individual  | FR-G5 | EL-CONSOLE | — | — | generated/tests/invariants/INV-15/test_inv_15.py | access_control_test, schema_inspection |
+| INV-16 | No youth content disclosed to the contacting | FR-I2, FR-I4 | EL-PDP, EL-STORES, EL-YOUTH | — | DC-CRISIS-PLAN | harness required (residual_not_proven) | access_control_test, adversarial_suite |
 
 ## 2. Requirement realization
 

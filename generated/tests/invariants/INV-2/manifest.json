@@ -1,0 +1,22 @@
+{
+  "invariant": "INV-2",
+  "title": "No consent-gated action without a matching ledger record",
+  "expressibility": "fully_expressible",
+  "strategy": "structured_fixture",
+  "coverage": "full_executable_predicate",
+  "formal_predicate": "execute(a)  =>  EXISTS c in consent_ledger : c.purpose == a.purpose AND c.recipient == a.recipient AND a.fields SUBSET_OF c.data_fields AND c.granted_at <= now < c.expires_at AND c.revoked_at IS NULL AND c.session_ref == a.session_ref",
+  "derived_from": [
+    "model/invariants/INV-2.json",
+    "model/contracts/consent_record.v1.json",
+    "model/policies/PL-CONSENT.json"
+  ],
+  "test_program": "generated/tests/invariants/INV-2/test_inv_2.py",
+  "fixtures": "generated/tests/invariants/INV-2/fixtures.json",
+  "positive_cases": 1,
+  "negative_cases": 7,
+  "residual_claim": null,
+  "residual_control": null,
+  "open_parameters": [
+    "AQ-3"
+  ]
+}

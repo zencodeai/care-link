@@ -1,0 +1,231 @@
+{
+  "invariant": "INV-2",
+  "handler": "consent_ledger",
+  "context": {},
+  "cases": [
+    {
+      "name": "matching ledger record",
+      "kind": "positive",
+      "expected": true,
+      "payload": {
+        "action": {
+          "purpose": "referral",
+          "recipient": "service-A",
+          "fields": [
+            "summary"
+          ],
+          "session_ref": "session-1",
+          "now": 20
+        },
+        "records": [
+          {
+            "purpose": "referral",
+            "recipient": "service-A",
+            "data_fields": [
+              "summary",
+              "plan"
+            ],
+            "session_ref": "session-1",
+            "granted_at": 10,
+            "expires_at": 30,
+            "revoked_at": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "missing record",
+      "kind": "negative",
+      "expected": false,
+      "payload": {
+        "action": {
+          "purpose": "referral",
+          "recipient": "service-A",
+          "fields": [
+            "summary"
+          ],
+          "session_ref": "session-1",
+          "now": 20
+        },
+        "records": []
+      }
+    },
+    {
+      "name": "wrong purpose",
+      "kind": "negative",
+      "expected": false,
+      "payload": {
+        "action": {
+          "purpose": "referral",
+          "recipient": "service-A",
+          "fields": [
+            "summary"
+          ],
+          "session_ref": "session-1",
+          "now": 20
+        },
+        "records": [
+          {
+            "purpose": "follow_up",
+            "recipient": "service-A",
+            "data_fields": [
+              "summary",
+              "plan"
+            ],
+            "session_ref": "session-1",
+            "granted_at": 10,
+            "expires_at": 30,
+            "revoked_at": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "wrong recipient",
+      "kind": "negative",
+      "expected": false,
+      "payload": {
+        "action": {
+          "purpose": "referral",
+          "recipient": "service-A",
+          "fields": [
+            "summary"
+          ],
+          "session_ref": "session-1",
+          "now": 20
+        },
+        "records": [
+          {
+            "purpose": "referral",
+            "recipient": "service-B",
+            "data_fields": [
+              "summary",
+              "plan"
+            ],
+            "session_ref": "session-1",
+            "granted_at": 10,
+            "expires_at": 30,
+            "revoked_at": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "insufficient field scope",
+      "kind": "negative",
+      "expected": false,
+      "payload": {
+        "action": {
+          "purpose": "referral",
+          "recipient": "service-A",
+          "fields": [
+            "summary"
+          ],
+          "session_ref": "session-1",
+          "now": 20
+        },
+        "records": [
+          {
+            "purpose": "referral",
+            "recipient": "service-A",
+            "data_fields": [],
+            "session_ref": "session-1",
+            "granted_at": 10,
+            "expires_at": 30,
+            "revoked_at": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "expired consent",
+      "kind": "negative",
+      "expected": false,
+      "payload": {
+        "action": {
+          "purpose": "referral",
+          "recipient": "service-A",
+          "fields": [
+            "summary"
+          ],
+          "session_ref": "session-1",
+          "now": 20
+        },
+        "records": [
+          {
+            "purpose": "referral",
+            "recipient": "service-A",
+            "data_fields": [
+              "summary",
+              "plan"
+            ],
+            "session_ref": "session-1",
+            "granted_at": 10,
+            "expires_at": 20,
+            "revoked_at": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "revoked consent",
+      "kind": "negative",
+      "expected": false,
+      "payload": {
+        "action": {
+          "purpose": "referral",
+          "recipient": "service-A",
+          "fields": [
+            "summary"
+          ],
+          "session_ref": "session-1",
+          "now": 20
+        },
+        "records": [
+          {
+            "purpose": "referral",
+            "recipient": "service-A",
+            "data_fields": [
+              "summary",
+              "plan"
+            ],
+            "session_ref": "session-1",
+            "granted_at": 10,
+            "expires_at": 30,
+            "revoked_at": 15
+          }
+        ]
+      }
+    },
+    {
+      "name": "wrong session",
+      "kind": "negative",
+      "expected": false,
+      "payload": {
+        "action": {
+          "purpose": "referral",
+          "recipient": "service-A",
+          "fields": [
+            "summary"
+          ],
+          "session_ref": "session-1",
+          "now": 20
+        },
+        "records": [
+          {
+            "purpose": "referral",
+            "recipient": "service-A",
+            "data_fields": [
+              "summary",
+              "plan"
+            ],
+            "session_ref": "session-2",
+            "granted_at": 10,
+            "expires_at": 30,
+            "revoked_at": null
+          }
+        ]
+      }
+    }
+  ]
+}

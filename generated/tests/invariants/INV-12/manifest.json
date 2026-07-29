@@ -1,0 +1,20 @@
+{
+  "invariant": "INV-12",
+  "title": "No stub artefact promotes above demo",
+  "expressibility": "fully_expressible",
+  "strategy": "structured_fixture",
+  "coverage": "full_executable_predicate",
+  "formal_predicate": "allow(P)  =>  FORALL artefact in P.manifest : artefact.content_class != 'stub'   (also: no external interface resolves outside the test-double network AND population == synthetic)",
+  "derived_from": [
+    "model/invariants/INV-12.json",
+    "model/meta/policy.schema.json",
+    "model/elements/EL-GATE.json"
+  ],
+  "test_program": "generated/tests/invariants/INV-12/test_inv_12.py",
+  "fixtures": "generated/tests/invariants/INV-12/fixtures.json",
+  "positive_cases": 2,
+  "negative_cases": 3,
+  "residual_claim": null,
+  "residual_control": null,
+  "open_parameters": []
+}
