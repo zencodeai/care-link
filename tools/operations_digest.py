@@ -13,8 +13,9 @@ refresh. This is a view, not the record.
 Usage:
   python3 tools/operations_digest.py            # write generated/traceability/operations-log.md
   python3 tools/operations_digest.py --stdout   # print instead of writing
+  python3 tools/operations_digest.py --revision HEAD^
 """
-import subprocess, pathlib, sys
+import argparse, subprocess, pathlib, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "generated" / "traceability" / "operations-log.md"
@@ -29,13 +30,18 @@ def git(*args):
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--stdout", action="store_true")
+    parser.add_argument("--revision", default="HEAD",
+                        help="git revision through which history is rendered (default: HEAD)")
+    args = parser.parse_args()
     try:
         git("rev-parse", "--is-inside-work-tree")
     except subprocess.CalledProcessError:
         sys.exit("not a git repository — run `git init` first")
 
     fmt = US.join(["%H", "%h", "%aI", "%an", "%s"])
-    log = git("log", "--no-merges", f"--pretty=format:{fmt}", "--", *TRACKED)
+    log = git("log", args.revision, "--no-merges", f"--pretty=format:{fmt}", "--", *TRACKED)
     commits = [l.split(US) for l in log.splitlines() if l.strip()]
 
     out = []
@@ -48,7 +54,7 @@ def main():
       "view and is naturally one commit behind HEAD. Regenerate to refresh._")
     w()
     if commits:
-        head = git("rev-parse", "HEAD").strip()
+        head = git("rev-parse", args.revision).strip()
         w(f"- HEAD: `{head[:12]}`")
     w(f"- Commits touching the model surface: {len(commits)}")
     w()
@@ -65,7 +71,7 @@ def main():
       "`git log -- model/<path>`; attribution: `git blame model/<path>`._")
 
     text = "\n".join(out) + "\n"
-    if "--stdout" in sys.argv:
+    if args.stdout:
         print(text)
     else:
         OUT.parent.mkdir(parents=True, exist_ok=True)

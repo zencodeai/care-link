@@ -21,10 +21,11 @@ Once the file is committed with its executable bit set, other clones only need t
 
 1. Runs `tools/gate.py`. If any **hard** check fails (schema validity, requirement
    completeness vs source, invariant verbatim fidelity, trace resolution, statement
-   fidelity, question source coverage) the commit is **blocked**. Modality (R3) is a
-   warning, not a block.
-2. On success, regenerates `generated/traceability/operations-log.md` from `git log`
-   and stages it, so the operations digest stays current.
+   fidelity, question source coverage, generator execution, or generated-file drift)
+   the commit is **blocked**. Modality (R3) is a warning, not a block.
+2. The gate rebuilds `generated/` in a temporary replica and compares exact paths and
+   bytes. It does not rewrite or stage the working tree. Run
+   `python3 tools/regenerate.py` explicitly when artifacts need refreshing.
 
 Emergency bypass (records nothing — use only in a real incident and note why):
 
@@ -37,5 +38,6 @@ git commit --no-verify
 - The gate validates the **working tree**, not the staged snapshot. For this repo's
   full-tree commits (`git add -A`) that is equivalent; if you ever stage a partial
   change, run `python3 tools/gate.py` against the staged state yourself.
-- The hook does not yet assert `generated/` has no drift against its generators. Add
-  that check here if/when regeneration is made side-effect-free.
+- `operations-log.md` is compared against `HEAD` while model/tooling inputs are dirty,
+  and against `HEAD^` in a clean tree, preserving its intentional one-commit-behind
+  behavior after a commit.

@@ -13,10 +13,14 @@ Exit codes:
 
 Writes generated/traceability/authority-graph.md.
 """
-import json, glob, pathlib, sys, collections
+import argparse, json, glob, pathlib, sys, collections
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "generated" / "traceability" / "authority-graph.md"
+ARGS = argparse.ArgumentParser()
+ARGS.add_argument("--no-write", action="store_true",
+                  help="validate and print the summary without updating the generated report")
+args = ARGS.parse_args()
 
 # §3 legal edge graph: source class -> set of permitted target classes.
 LEGAL = {
@@ -107,15 +111,17 @@ if hard:
         w(f"- {h}")
     w()
 
-OUT.parent.mkdir(parents=True, exist_ok=True)
-OUT.write_text("\n".join(L) + "\n")
+if not args.no_write:
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    OUT.write_text("\n".join(L) + "\n")
 
 print("=" * 60)
 print("AUTHORITY TYPECHECK (§3)")
 print("=" * 60)
 print(f"classed {sum(by_class.values())}/{len(elems)} | legal edges {legal_edges} | "
       f"unclassed {len(unclassed)} | edge findings {len(findings)} | hard {len(hard)}")
-print(f"report -> {OUT.relative_to(ROOT)}")
+print(("report checked (not written): " if args.no_write else "report -> ")
+      + str(OUT.relative_to(ROOT)))
 if hard:
     print("HARD ERRORS:")
     for h in hard:

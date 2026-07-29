@@ -6,7 +6,8 @@ single command decides whether the model is releasable (PP-2: every claim is a t
 
 Hard checks (block): schema validity of every node; requirement/invariant/question
 cross-reference integrity; requirement completeness vs source; invariant verbatim
-fidelity; trace resolution; statement fidelity; question source coverage.
+fidelity; trace resolution; statement fidelity; question source coverage; generator
+success; and exact generated-artifact fidelity.
 
 Soft checks (warn only): FR modality encoding (R3) — a documented judgement call.
 
@@ -30,16 +31,25 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 HARD = {"R1", "R2", "R4", "I1", "I2", "I3", "Q1"}   # coverage summary rows that block
 SOFT = {"R3"}
 
-def run(script):
-    r = subprocess.run([sys.executable, str(ROOT / "tools" / script)],
+def run(script, *args):
+    r = subprocess.run([sys.executable, str(ROOT / "tools" / script), *args],
                        capture_output=True, text=True)
     return r.returncode, r.stdout + r.stderr
 
 fail, warn = [], []
 
 # 1. registry + questions validators (exit 0 required)
-for s in ("validate_registry.py", "validate_questions.py", "validate_authority.py", "validate_contracts.py", "validate_data.py", "validate_policies.py", "validate_bindings.py"):
-    code, out = run(s)
+validators = (
+    ("validate_registry.py", ()),
+    ("validate_questions.py", ()),
+    ("validate_authority.py", ("--no-write",)),
+    ("validate_contracts.py", ()),
+    ("validate_data.py", ()),
+    ("validate_policies.py", ()),
+    ("validate_bindings.py", ()),
+)
+for s, args in validators:
+    code, out = run(s, *args)
     tag = "PASS" if code == 0 else "FAIL"
     print(f"[{tag}] {s}")
     if code != 0:
@@ -54,22 +64,20 @@ bad = [pathlib.Path(f).name for f in glob.glob(str(ROOT / "model/requirements/*.
 print(f"[{'PASS' if not bad else 'FAIL'}] requirements schema ({len(bad)} invalid)")
 if bad: fail.append(f"requirements schema: {bad}")
 
-# 2b. generated INV-5 test from the authority graph (§3): regenerate, then run it
-code, out = run("gen_inv5_test.py")
-if code != 0:
-    print("[FAIL] gen_inv5_test.py"); fail.append("gen_inv5_test.py")
-else:
-    r = subprocess.run([sys.executable, str(ROOT / "generated/tests/test_inv5.py")],
-                       capture_output=True, text=True)
-    ok = r.returncode == 0
-    print(f"[{'PASS' if ok else 'FAIL'}] generated INV-5 test")
-    if not ok:
-        fail.append("INV-5 test")
-        print("\n".join("      " + l for l in r.stdout.strip().splitlines()))
+# 2b. execute the committed INV-5 test. Exact generator fidelity is checked below.
+r = subprocess.run([sys.executable, str(ROOT / "generated/tests/test_inv5.py")],
+                   capture_output=True, text=True)
+ok = r.returncode == 0
+print(f"[{'PASS' if ok else 'FAIL'}] generated INV-5 test")
+if not ok:
+    fail.append("INV-5 test")
+    print("\n".join("      " + l for l in (r.stdout + r.stderr).strip().splitlines()))
 
-# 3. coverage audit -> parse summary table
-code, out = run("coverage_report.py")
-report = (ROOT / "generated/traceability/coverage-report.md").read_text()
+# 3. coverage audit -> parse its in-memory report without writing generated/
+code, report = run("coverage_report.py", "--no-write")
+if code != 0:
+    print("[FAIL] coverage_report.py")
+    fail.append("coverage_report.py")
 summary = dict(re.findall(r"\|\s*(R\d|I\d|Q\d)[^|]*\|\s*\*\*(PASS|REVIEW)\*\*\s*\|", report))
 for cid, res in sorted(summary.items()):
     hard = cid in HARD
@@ -78,6 +86,13 @@ for cid, res in sorted(summary.items()):
     print(f"[{tag}] coverage {cid} = {res}")
     if not ok:
         (fail if hard else warn).append(f"coverage {cid}")
+
+# 4. Rebuild all generated outputs in a temporary replica and compare exact trees.
+code, out = run("check_generated.py")
+print(f"[{'PASS' if code == 0 else 'FAIL'}] generated artifact drift")
+if code != 0:
+    fail.append("generated artifact drift")
+    print("\n".join("      " + line for line in out.strip().splitlines()))
 
 print("-" * 60)
 if warn:

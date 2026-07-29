@@ -298,10 +298,11 @@ would rot.
   if governed, a superseding record — never amend published history.
 
 Every session that changes the model ends with one ready-to-paste commit, regenerating
-the digest first:
+all derived artifacts first:
 
 ```
-python3 tools/operations_digest.py
+python3 tools/regenerate.py
+python3 tools/gate.py
 git add -A
 git commit -m "<what changed, one line>" \
            -m "<detail: nodes/files touched, why>" \

@@ -3,8 +3,7 @@
 #
 # Blocks the commit unless tools/gate.py passes (schema validity, requirement
 # completeness, invariant verbatim fidelity, trace resolution, statement fidelity,
-# and question source coverage). On success it refreshes the operations digest and
-# stages it so the committed log stays current.
+# question source coverage, generator success, and generated-artifact fidelity).
 #
 # Enable once per clone (see .githooks/README.md):
 #   git config core.hooksPath .githooks
@@ -21,24 +20,6 @@ if ! python3 tools/gate.py; then
   echo "  Fix the model node / generator (never hand-edit generated/), then commit again."
   echo "  Emergency bypass only, with a recorded reason: git commit --no-verify"
   exit 1
-fi
-
-# Refresh generated views from the model (CLAUDE.md §13: generated, never hand-drawn).
-echo "pre-commit: refreshing generated diagrams + traceability..."
-python3 tools/build_diagrams.py >/dev/null || true
-python3 tools/build_traceability.py >/dev/null || true
-# The gate above regenerated coverage, authority-graph, and the INV-5 test; stage every
-# derived artefact so generated/ can't be committed stale.
-git add generated 2>/dev/null || true
-
-# Refresh the operations digest (a derived view of git log). Skipped on the very
-# first commit, when there is no HEAD yet. The digest is one commit behind by
-# nature (CLAUDE.md §15); regenerating here keeps it current for the *next* commit.
-if git rev-parse HEAD >/dev/null 2>&1; then
-  echo "pre-commit: refreshing operations digest..."
-  if python3 tools/operations_digest.py; then
-    git add generated/traceability/operations-log.md 2>/dev/null || true
-  fi
 fi
 
 echo "pre-commit: gate passed."

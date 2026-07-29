@@ -14,12 +14,15 @@ Reads the authoritative source (docs/source/*.md) and the model nodes, then chec
 
 Deterministic; writes generated/traceability/coverage-report.md and prints a summary.
 """
-import json, re, glob, pathlib, collections
+import argparse, json, re, glob, pathlib, collections
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / "docs" / "source"
 OUT = ROOT / "generated" / "traceability" / "coverage-report.md"
-OUT.parent.mkdir(parents=True, exist_ok=True)
+ARGS = argparse.ArgumentParser()
+ARGS.add_argument("--no-write", action="store_true",
+                  help="audit and print the report without updating generated/")
+args = ARGS.parse_args()
 
 def norm(s):
     return re.sub(r"\s+", " ", s or "").strip()
@@ -285,7 +288,10 @@ w("---")
 w(f"_Checks run: {len(checks)} · "
   f"REVIEW: {[n for n,ok in checks if not ok] or 'none'}_")
 
-OUT.write_text("\n".join(L) + "\n")
+report_text = "\n".join(L) + "\n"
+if not args.no_write:
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    OUT.write_text(report_text)
 
 # ---------- stdout summary ----------
 print("=" * 66)
@@ -298,4 +304,7 @@ print(f"statement mismatches: {len(stmt_mismatch)} | priority mismatches: {len(p
       f"| modality flags: {len(mod_flags)}")
 print(f"invariant verbatim diffs: {len(inv_verbatim)} | missing invariants: {len(inv_missing)}")
 print(f"unresolved traces: {len(trace_unresolved['MISSING'])} | uncovered requirements: {len(uncovered)}")
-print(f"report -> {OUT.relative_to(ROOT)}")
+print(("report checked (not written): " if args.no_write else "report -> ")
+      + str(OUT.relative_to(ROOT)))
+if args.no_write:
+    print(report_text)

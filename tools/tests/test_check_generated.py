@@ -1,0 +1,79 @@
+#!/usr/bin/env python3
+import pathlib
+import tempfile
+import unittest
+from unittest import mock
+
+import sys
+
+TOOLS = pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(TOOLS))
+import check_generated  # noqa: E402
+
+
+class CompareTreesTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        root = pathlib.Path(self.temp.name)
+        self.actual = root / "actual"
+        self.expected = root / "expected"
+        self.actual.mkdir()
+        self.expected.mkdir()
+
+    def tearDown(self):
+        self.temp.cleanup()
+
+    def write(self, root, name, content):
+        path = root / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(content)
+
+    def test_clean_trees(self):
+        self.write(self.actual, "a.txt", "same")
+        self.write(self.expected, "a.txt", "same")
+        self.assertEqual(
+            check_generated.compare_trees(self.actual, self.expected),
+            {"missing": [], "unexpected": [], "modified": []},
+        )
+
+    def test_modified_file(self):
+        self.write(self.actual, "a.txt", "old")
+        self.write(self.expected, "a.txt", "new")
+        self.assertEqual(
+            check_generated.compare_trees(self.actual, self.expected)["modified"],
+            ["a.txt"],
+        )
+
+    def test_missing_file(self):
+        self.write(self.expected, "nested/a.txt", "expected")
+        self.assertEqual(
+            check_generated.compare_trees(self.actual, self.expected)["missing"],
+            ["nested/a.txt"],
+        )
+
+    def test_unexpected_file(self):
+        self.write(self.actual, "extra.txt", "extra")
+        self.assertEqual(
+            check_generated.compare_trees(self.actual, self.expected)["unexpected"],
+            ["extra.txt"],
+        )
+
+
+class GeneratorFailureTests(unittest.TestCase):
+    def test_generator_failure_is_reported(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = pathlib.Path(tmp)
+            (repo / "generated").mkdir()
+            with mock.patch.object(check_generated, "GENERATORS", (("broken.py",),)), \
+                 mock.patch.object(check_generated, "run_command",
+                                   return_value=(False, "synthetic failure")), \
+                 mock.patch.object(check_generated, "operations_revision",
+                                   return_value="HEAD"):
+                ok, error = check_generated.generate_expected(repo)
+        self.assertFalse(ok)
+        self.assertIn("broken.py failed", error)
+        self.assertIn("synthetic failure", error)
+
+
+if __name__ == "__main__":
+    unittest.main()

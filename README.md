@@ -76,9 +76,9 @@ invariant) is an owner-authorised, recorded event.
 
 ## Tooling and the gate
 
-A single command decides releasability: **`python3 tools/gate.py`** runs every validator
-plus the coverage audit and the generated INV-5 test, and exits non-zero on any hard
-failure.
+A single command decides releasability: **`python3 tools/gate.py`** runs every validator,
+the coverage audit, the generated INV-5 test, and a side-effect-free regeneration in a
+temporary replica. It exits non-zero on any hard failure or generated-file drift.
 
 | Tool | Role |
 |---|---|
@@ -94,9 +94,11 @@ failure.
 | `build_registry.py` / `build_questions.py` / `extract_nfr_requirements.py` | Generators for the model nodes |
 | `build_diagrams.py` / `build_traceability.py` | Generated views (diagrams, traceability matrix) |
 | `operations_digest.py` | Renders `git log` into `generated/traceability/operations-log.md` |
+| `regenerate.py` | Explicitly refreshes every artifact under `generated/` |
+| `check_generated.py` | Rebuilds in a temporary replica and reports missing, unexpected, or modified artifacts without changing the working tree |
 
-A **pre-commit hook** (`.githooks/pre-commit`) runs the gate, refreshes the generated
-views, and blocks the commit on any hard failure. Enable it once per clone:
+A **pre-commit hook** (`.githooks/pre-commit`) runs the read-only gate and blocks the
+commit on any hard failure or stale generated view. Enable it once per clone:
 
 ```bash
 pip3 install --user -r tools/requirements.txt   # gate needs jsonschema>=4.18
@@ -119,12 +121,12 @@ chmod +x .githooks/pre-commit
 1. **Read the source and the spec node** you're changing; changes to `model/` must trace
    to a source change.
 2. **Edit the model** (or its generator) — never a file in `generated/`.
-3. **Regenerate**: run the relevant generator (`build_registry.py`, etc.) — the model is
-   authoritative, artefacts are regenerated.
+3. **Regenerate**: run `python3 tools/regenerate.py` after changing model inputs or
+   generators — the model is authoritative, artefacts are regenerated explicitly.
 4. **Run the gate**: `python3 tools/gate.py` must be green.
 5. **Commit host-side.** The sandbox can't write git history, so commits are made on the
    host with the agent recorded as `Co-authored-by` (`CLAUDE.md` §15). The pre-commit
-   hook re-runs the gate and refreshes the generated views.
+   hook re-runs the side-effect-free gate.
 
 Governed changes (C1–C3) additionally carry their rationale as an ADR in `decisions/`.
 
