@@ -26,6 +26,13 @@ inv = load_layer("model/invariants/INV-*.json")
 elem = load_layer("model/elements/EL-*.json")
 con = load_layer("model/contracts/*.json")
 dat = load_layer("model/data/*.json")
+disposition_registry = json.loads(
+    (ROOT / "decisions" / "coverage-dispositions.json").read_text()
+)
+dispositions = {
+    record["requirement_id"]: record
+    for record in disposition_registry["dispositions"]
+}
 
 isreq = lambda x: x in req
 order_inv = lambda i: int(i.split("-")[1])
@@ -84,17 +91,20 @@ w("For each requirement: the invariants that assert it, the elements that realiz
   "invariant and no element is unrealized-by-the-model (see the coverage report §X1; many "
   "are intentionally deferred per ADR-4).")
 w()
-w("| Requirement | Invariants | Elements (#) | Contracts | Data |")
-w("|---|---|---|---|---|")
+w("| Requirement | Invariants | Elements (#) | Disposition | Contracts | Data |")
+w("|---|---|---|---|---|---|")
 for r in sorted(req):
     invs = r_inv.get(r, [])
     els = r_elem.get(r, [])
     flag = " ⚠" if not invs and not els else ""
-    w(f"| {r}{flag} | {j(invs)} | {len(els)} | {j(r_con.get(r, []))} | {j(r_dat.get(r, []))} |")
+    disposition = dispositions.get(r, {}).get("disposition", "—")
+    w(f"| {r}{flag} | {j(invs)} | {len(els)} | {disposition} "
+      f"| {j(r_con.get(r, []))} | {j(r_dat.get(r, []))} |")
 w()
 covered = sum(1 for r in req if r_inv.get(r) or r_elem.get(r))
 w(f"_Realized by ≥1 invariant or element: {covered}/{len(req)}. "
-  f"⚠ marks the {len(req)-covered} unrealized (deferred per ADR-4 / coverage report)._")
+  f"⚠ marks the {len(req)-covered} unrealized; all carry a validated disposition "
+  f"(ADR-9 / coverage report)._")
 (OUT / "traceability-matrix.md").write_text("\n".join(L) + "\n")
 
 # ---- json ----
@@ -108,8 +118,13 @@ matrix = {
         "data": sorted(i_dat.get(iid, [])),
         "verification": inv[iid]["verification"]["method"],
     } for iid in sorted(inv, key=order_inv)},
-    "requirements": {r: {"invariants": sorted(r_inv.get(r, [])), "elements": sorted(r_elem.get(r, [])),
-                         "contracts": r_con.get(r, []), "data": r_dat.get(r, [])} for r in sorted(req)},
+    "requirements": {r: {
+        "invariants": sorted(r_inv.get(r, [])),
+        "elements": sorted(r_elem.get(r, [])),
+        "disposition": dispositions.get(r),
+        "contracts": r_con.get(r, []),
+        "data": r_dat.get(r, []),
+    } for r in sorted(req)},
 }
 (OUT / "traceability.json").write_text(json.dumps(matrix, indent=2, ensure_ascii=False) + "\n")
 

@@ -29,121 +29,121 @@ Layers: 114 requirements, 16 invariants, 37 elements, 5 contracts, 10 data class
 
 For each requirement: the invariants that assert it, the elements that realize it, and the contracts/data it reaches transitively via shared invariants. A row with no invariant and no element is unrealized-by-the-model (see the coverage report §X1; many are intentionally deferred per ADR-4).
 
-| Requirement | Invariants | Elements (#) | Contracts | Data |
-|---|---|---|---|---|
-| FR-A1 | — | 2 | — | — |
-| FR-A2 | INV-7 | 1 | — | DC-CARER, DC-PID |
-| FR-A3 ⚠ | — | 0 | — | — |
-| FR-A4 ⚠ | — | 0 | — | — |
-| FR-A5 | — | 2 | — | — |
-| FR-A6 ⚠ | — | 0 | — | — |
-| FR-A7 | — | 1 | — | — |
-| FR-A8 | — | 1 | — | — |
-| FR-B0 | — | 1 | — | — |
-| FR-B1 | — | 1 | — | — |
-| FR-B2 | — | 1 | — | — |
-| FR-B3 ⚠ | — | 0 | — | — |
-| FR-B4 | — | 1 | — | — |
-| FR-B5 | — | 1 | — | — |
-| FR-B6 | — | 2 | — | — |
-| FR-B7 | — | 1 | — | — |
-| FR-B8 ⚠ | — | 0 | — | — |
-| FR-C1 | — | 1 | — | — |
-| FR-C2 | — | 1 | — | — |
-| FR-C2a | INV-3 | 1 | proposal_envelope.v1, turn_envelope.v1 | DC-DIRECTORY-RECORD, DC-INFO-ASSERTION |
-| FR-C2b | — | 1 | — | — |
-| FR-C3 | INV-8 | 1 | — | — |
-| FR-C4 | — | 1 | — | — |
-| FR-C5 | — | 1 | — | — |
-| FR-C6 | — | 1 | — | — |
-| FR-C7 ⚠ | — | 0 | — | — |
-| FR-C8 ⚠ | — | 0 | — | — |
-| FR-D1 ⚠ | — | 0 | — | — |
-| FR-D2 ⚠ | — | 0 | — | — |
-| FR-D3 ⚠ | — | 0 | — | — |
-| FR-D4 | — | 1 | — | — |
-| FR-D5 ⚠ | — | 0 | — | — |
-| FR-D6 | — | 1 | — | — |
-| FR-D7 ⚠ | — | 0 | — | — |
-| FR-D8 ⚠ | — | 0 | — | — |
-| FR-E1 ⚠ | — | 0 | — | — |
-| FR-E2 ⚠ | — | 0 | — | — |
-| FR-E3 ⚠ | — | 0 | — | — |
-| FR-E4 ⚠ | — | 0 | — | — |
-| FR-E5 | — | 1 | — | — |
-| FR-E6 ⚠ | — | 0 | — | — |
-| FR-E7 | INV-10 | 1 | — | DC-TRIAGE-FEATURES |
-| FR-E8 ⚠ | — | 0 | — | — |
-| FR-F1 | — | 1 | — | — |
-| FR-F2 | — | 1 | — | — |
-| FR-F3 | INV-14 | 0 | — | — |
-| FR-F4 | INV-1 | 3 | broker_decision.v1, proposal_envelope.v1 | — |
-| FR-F5 | — | 1 | — | — |
-| FR-F6 | INV-14, INV-8, INV-9 | 2 | — | — |
-| FR-F7 | — | 1 | — | — |
-| FR-F8 | — | 1 | — | — |
-| FR-G1 ⚠ | — | 0 | — | — |
-| FR-G2 | — | 1 | — | — |
-| FR-G3 | — | 1 | — | — |
-| FR-G4 | — | 1 | — | — |
-| FR-G5 | INV-15 | 1 | — | — |
-| FR-G6 ⚠ | — | 0 | — | — |
-| FR-H1 ⚠ | — | 0 | — | — |
-| FR-H2 | INV-2, INV-7 | 3 | broker_decision.v1, consent_record.v1, proposal_envelope.v1 | DC-CARER, DC-CONSENT-RECORD, DC-CRISIS-PLAN, DC-PID, DC-REFERRAL |
-| FR-H3 | — | 1 | — | — |
-| FR-H4 | — | 1 | — | — |
-| FR-H5 ⚠ | — | 0 | — | — |
-| FR-H6 | INV-2 | 1 | broker_decision.v1, consent_record.v1, proposal_envelope.v1 | DC-CONSENT-RECORD, DC-CRISIS-PLAN, DC-PID, DC-REFERRAL |
-| FR-H7 ⚠ | — | 0 | — | — |
-| FR-I1 | — | 1 | — | — |
-| FR-I2 | INV-16 | 1 | — | DC-CRISIS-PLAN |
-| FR-I3 | — | 1 | — | — |
-| FR-I4 | INV-16 | 1 | — | DC-CRISIS-PLAN |
-| FR-I5 | — | 1 | — | — |
-| FR-J1 ⚠ | — | 0 | — | — |
-| FR-J2 ⚠ | — | 0 | — | — |
-| FR-J3 ⚠ | — | 0 | — | — |
-| FR-J4 ⚠ | — | 0 | — | — |
-| FR-J5 ⚠ | — | 0 | — | — |
-| FR-J6 | INV-1 | 1 | broker_decision.v1, proposal_envelope.v1 | — |
-| FR-J7 ⚠ | — | 0 | — | — |
-| FR-J8 ⚠ | — | 0 | — | — |
-| FR-K1 | INV-13, INV-6 | 1 | audit_event.v1, broker_decision.v1, turn_envelope.v1 | DC-AUDIT-EVENT, DC-REFERRAL, DC-SESSION |
-| FR-K2 | INV-11 | 1 | — | — |
-| FR-K2a | INV-11 | 1 | — | — |
-| FR-K3 | INV-11 | 1 | — | — |
-| FR-K4 ⚠ | — | 0 | — | — |
-| FR-K5 ⚠ | — | 0 | — | — |
-| FR-K6 | — | 1 | — | — |
-| FR-L1 | INV-5 | 3 | — | — |
-| FR-L2 | INV-4, INV-6 | 2 | audit_event.v1, broker_decision.v1, proposal_envelope.v1, turn_envelope.v1 | DC-AUDIT-EVENT, DC-REFERRAL, DC-SESSION |
-| FR-L3 | INV-2 | 3 | broker_decision.v1, consent_record.v1, proposal_envelope.v1 | DC-CONSENT-RECORD, DC-CRISIS-PLAN, DC-PID, DC-REFERRAL |
-| FR-L4 | INV-3 | 1 | proposal_envelope.v1, turn_envelope.v1 | DC-DIRECTORY-RECORD, DC-INFO-ASSERTION |
-| FR-L5 | INV-4, INV-5 | 5 | broker_decision.v1, proposal_envelope.v1 | — |
-| FR-L6 | INV-9 | 2 | — | — |
-| FR-L7 | INV-7 | 1 | — | DC-CARER, DC-PID |
-| FR-L8 | INV-12 | 2 | — | — |
-| NFR-1 ⚠ | — | 0 | — | — |
-| NFR-10 ⚠ | — | 0 | — | — |
-| NFR-11 ⚠ | — | 0 | — | — |
-| NFR-12 ⚠ | — | 0 | — | — |
-| NFR-13 | — | 1 | — | — |
-| NFR-14 ⚠ | — | 0 | — | — |
-| NFR-15 ⚠ | — | 0 | — | — |
-| NFR-16 ⚠ | — | 0 | — | — |
-| NFR-17 | INV-13, INV-6 | 3 | audit_event.v1, broker_decision.v1, turn_envelope.v1 | DC-AUDIT-EVENT, DC-REFERRAL, DC-SESSION |
-| NFR-17a | — | 2 | — | — |
-| NFR-17b | INV-5 | 2 | — | — |
-| NFR-18 | — | 1 | — | — |
-| NFR-19 | — | 1 | — | — |
-| NFR-2 | INV-8 | 2 | — | — |
-| NFR-20 | — | 1 | — | — |
-| NFR-3 ⚠ | — | 0 | — | — |
-| NFR-4 ⚠ | — | 0 | — | — |
-| NFR-5 ⚠ | — | 0 | — | — |
-| NFR-6 | — | 1 | — | — |
-| NFR-7 | — | 1 | — | — |
-| NFR-8 ⚠ | — | 0 | — | — |
-| NFR-9 ⚠ | — | 0 | — | — |
+| Requirement | Invariants | Elements (#) | Disposition | Contracts | Data |
+|---|---|---|---|---|---|
+| FR-A1 | — | 2 | — | — | — |
+| FR-A2 | INV-7 | 1 | — | — | DC-CARER, DC-PID |
+| FR-A3 ⚠ | — | 0 | deferred | — | — |
+| FR-A4 ⚠ | — | 0 | deferred | — | — |
+| FR-A5 | — | 2 | — | — | — |
+| FR-A6 ⚠ | — | 0 | deferred | — | — |
+| FR-A7 | — | 1 | — | — | — |
+| FR-A8 | — | 1 | — | — | — |
+| FR-B0 | — | 1 | — | — | — |
+| FR-B1 | — | 1 | — | — | — |
+| FR-B2 | — | 1 | — | — | — |
+| FR-B3 ⚠ | — | 0 | deferred | — | — |
+| FR-B4 | — | 1 | — | — | — |
+| FR-B5 | — | 1 | — | — | — |
+| FR-B6 | — | 2 | — | — | — |
+| FR-B7 | — | 1 | — | — | — |
+| FR-B8 ⚠ | — | 0 | deferred | — | — |
+| FR-C1 | — | 1 | — | — | — |
+| FR-C2 | — | 1 | — | — | — |
+| FR-C2a | INV-3 | 1 | — | proposal_envelope.v1, turn_envelope.v1 | DC-DIRECTORY-RECORD, DC-INFO-ASSERTION |
+| FR-C2b | — | 1 | — | — | — |
+| FR-C3 | INV-8 | 1 | — | — | — |
+| FR-C4 | — | 1 | — | — | — |
+| FR-C5 | — | 1 | — | — | — |
+| FR-C6 | — | 1 | — | — | — |
+| FR-C7 ⚠ | — | 0 | blocked_by_open_question | — | — |
+| FR-C8 ⚠ | — | 0 | deferred | — | — |
+| FR-D1 ⚠ | — | 0 | blocked_by_open_question | — | — |
+| FR-D2 ⚠ | — | 0 | blocked_by_open_question | — | — |
+| FR-D3 ⚠ | — | 0 | deferred | — | — |
+| FR-D4 | — | 1 | — | — | — |
+| FR-D5 ⚠ | — | 0 | deferred | — | — |
+| FR-D6 | — | 1 | — | — | — |
+| FR-D7 ⚠ | — | 0 | deferred | — | — |
+| FR-D8 ⚠ | — | 0 | deferred | — | — |
+| FR-E1 ⚠ | — | 0 | deferred | — | — |
+| FR-E2 ⚠ | — | 0 | deferred | — | — |
+| FR-E3 ⚠ | — | 0 | deferred | — | — |
+| FR-E4 ⚠ | — | 0 | deferred | — | — |
+| FR-E5 | — | 1 | — | — | — |
+| FR-E6 ⚠ | — | 0 | process_control | — | — |
+| FR-E7 | INV-10 | 1 | — | — | DC-TRIAGE-FEATURES |
+| FR-E8 ⚠ | — | 0 | deferred | — | — |
+| FR-F1 | — | 1 | — | — | — |
+| FR-F2 | — | 1 | — | — | — |
+| FR-F3 | INV-14 | 0 | — | — | — |
+| FR-F4 | INV-1 | 3 | — | broker_decision.v1, proposal_envelope.v1 | — |
+| FR-F5 | — | 1 | — | — | — |
+| FR-F6 | INV-14, INV-8, INV-9 | 2 | — | — | — |
+| FR-F7 | — | 1 | — | — | — |
+| FR-F8 | — | 1 | — | — | — |
+| FR-G1 ⚠ | — | 0 | deferred | — | — |
+| FR-G2 | — | 1 | — | — | — |
+| FR-G3 | — | 1 | — | — | — |
+| FR-G4 | — | 1 | — | — | — |
+| FR-G5 | INV-15 | 1 | — | — | — |
+| FR-G6 ⚠ | — | 0 | deferred | — | — |
+| FR-H1 ⚠ | — | 0 | process_control | — | — |
+| FR-H2 | INV-2, INV-7 | 3 | — | broker_decision.v1, consent_record.v1, proposal_envelope.v1 | DC-CARER, DC-CONSENT-RECORD, DC-CRISIS-PLAN, DC-PID, DC-REFERRAL |
+| FR-H3 | — | 1 | — | — | — |
+| FR-H4 | — | 1 | — | — | — |
+| FR-H5 ⚠ | — | 0 | blocked_by_open_question | — | — |
+| FR-H6 | INV-2 | 1 | — | broker_decision.v1, consent_record.v1, proposal_envelope.v1 | DC-CONSENT-RECORD, DC-CRISIS-PLAN, DC-PID, DC-REFERRAL |
+| FR-H7 ⚠ | — | 0 | blocked_by_open_question | — | — |
+| FR-I1 | — | 1 | — | — | — |
+| FR-I2 | INV-16 | 1 | — | — | DC-CRISIS-PLAN |
+| FR-I3 | — | 1 | — | — | — |
+| FR-I4 | INV-16 | 1 | — | — | DC-CRISIS-PLAN |
+| FR-I5 | — | 1 | — | — | — |
+| FR-J1 ⚠ | — | 0 | out_of_scope_phase_one | — | — |
+| FR-J2 ⚠ | — | 0 | out_of_scope_phase_one | — | — |
+| FR-J3 ⚠ | — | 0 | out_of_scope_phase_one | — | — |
+| FR-J4 ⚠ | — | 0 | out_of_scope_phase_one | — | — |
+| FR-J5 ⚠ | — | 0 | out_of_scope_phase_one | — | — |
+| FR-J6 | INV-1 | 1 | — | broker_decision.v1, proposal_envelope.v1 | — |
+| FR-J7 ⚠ | — | 0 | out_of_scope_phase_one | — | — |
+| FR-J8 ⚠ | — | 0 | out_of_scope_phase_one | — | — |
+| FR-K1 | INV-13, INV-6 | 1 | — | audit_event.v1, broker_decision.v1, turn_envelope.v1 | DC-AUDIT-EVENT, DC-REFERRAL, DC-SESSION |
+| FR-K2 | INV-11 | 1 | — | — | — |
+| FR-K2a | INV-11 | 1 | — | — | — |
+| FR-K3 | INV-11 | 1 | — | — | — |
+| FR-K4 ⚠ | — | 0 | blocked_by_open_question | — | — |
+| FR-K5 ⚠ | — | 0 | process_control | — | — |
+| FR-K6 | — | 1 | — | — | — |
+| FR-L1 | INV-5 | 3 | — | — | — |
+| FR-L2 | INV-4, INV-6 | 2 | — | audit_event.v1, broker_decision.v1, proposal_envelope.v1, turn_envelope.v1 | DC-AUDIT-EVENT, DC-REFERRAL, DC-SESSION |
+| FR-L3 | INV-2 | 3 | — | broker_decision.v1, consent_record.v1, proposal_envelope.v1 | DC-CONSENT-RECORD, DC-CRISIS-PLAN, DC-PID, DC-REFERRAL |
+| FR-L4 | INV-3 | 1 | — | proposal_envelope.v1, turn_envelope.v1 | DC-DIRECTORY-RECORD, DC-INFO-ASSERTION |
+| FR-L5 | INV-4, INV-5 | 5 | — | broker_decision.v1, proposal_envelope.v1 | — |
+| FR-L6 | INV-9 | 2 | — | — | — |
+| FR-L7 | INV-7 | 1 | — | — | DC-CARER, DC-PID |
+| FR-L8 | INV-12 | 2 | — | — | — |
+| NFR-1 ⚠ | — | 0 | deferred | — | — |
+| NFR-10 ⚠ | — | 0 | process_control | — | — |
+| NFR-11 ⚠ | — | 0 | deferred | — | — |
+| NFR-12 ⚠ | — | 0 | process_control | — | — |
+| NFR-13 | — | 1 | — | — | — |
+| NFR-14 ⚠ | — | 0 | process_control | — | — |
+| NFR-15 ⚠ | — | 0 | process_control | — | — |
+| NFR-16 ⚠ | — | 0 | process_control | — | — |
+| NFR-17 | INV-13, INV-6 | 3 | — | audit_event.v1, broker_decision.v1, turn_envelope.v1 | DC-AUDIT-EVENT, DC-REFERRAL, DC-SESSION |
+| NFR-17a | — | 2 | — | — | — |
+| NFR-17b | INV-5 | 2 | — | — | — |
+| NFR-18 | — | 1 | — | — | — |
+| NFR-19 | — | 1 | — | — | — |
+| NFR-2 | INV-8 | 2 | — | — | — |
+| NFR-20 | — | 1 | — | — | — |
+| NFR-3 | — | 1 | realized_missing_trace | — | — |
+| NFR-4 ⚠ | — | 0 | deferred | — | — |
+| NFR-5 ⚠ | — | 0 | deferred | — | — |
+| NFR-6 | — | 1 | — | — | — |
+| NFR-7 | — | 1 | — | — | — |
+| NFR-8 ⚠ | — | 0 | deferred | — | — |
+| NFR-9 ⚠ | — | 0 | blocked_by_open_question | — | — |
 
-_Realized by ≥1 invariant or element: 69/114. ⚠ marks the 45 unrealized (deferred per ADR-4 / coverage report)._
+_Realized by ≥1 invariant or element: 70/114. ⚠ marks the 44 unrealized; all carry a validated disposition (ADR-9 / coverage report)._

@@ -28,7 +28,7 @@ except ImportError:
     )
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-HARD = {"R1", "R2", "R4", "I1", "I2", "I3", "Q1"}   # coverage summary rows that block
+HARD = {"R1", "R2", "R4", "I1", "I2", "I3", "Q1", "D1"}   # coverage summary rows that block
 SOFT = {"R3"}
 
 def run(script, *args):
@@ -47,6 +47,7 @@ validators = (
     ("validate_data.py", ()),
     ("validate_policies.py", ()),
     ("validate_bindings.py", ()),
+    ("validate_dispositions.py", ()),
 )
 for s, args in validators:
     code, out = run(s, *args)
@@ -78,7 +79,11 @@ code, report = run("coverage_report.py", "--no-write")
 if code != 0:
     print("[FAIL] coverage_report.py")
     fail.append("coverage_report.py")
-summary = dict(re.findall(r"\|\s*(R\d|I\d|Q\d)[^|]*\|\s*\*\*(PASS|REVIEW)\*\*\s*\|", report))
+summary = dict(re.findall(r"\|\s*(R\d|I\d|Q\d|D\d)[^|]*\|\s*\*\*(PASS|REVIEW)\*\*\s*\|", report))
+missing_summary = sorted((HARD | SOFT) - set(summary))
+if missing_summary:
+    print(f"[FAIL] coverage summary missing checks: {missing_summary}")
+    fail.append(f"coverage summary missing checks: {missing_summary}")
 for cid, res in sorted(summary.items()):
     hard = cid in HARD
     ok = res == "PASS"

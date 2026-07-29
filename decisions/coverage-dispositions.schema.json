@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://care-link.example/schemas/coverage-dispositions.schema.json",
+  "title": "CARE-Link requirement coverage disposition registry",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "decision_ref", "reviewed_at", "review_scope", "dispositions"],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "decision_ref": {
+      "type": "string",
+      "pattern": "^ADR-[0-9]+$"
+    },
+    "reviewed_at": {
+      "type": "string",
+      "format": "date"
+    },
+    "review_scope": {
+      "type": "string",
+      "minLength": 1
+    },
+    "dispositions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/disposition"
+      }
+    }
+  },
+  "$defs": {
+    "disposition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "requirement_id",
+        "disposition",
+        "rationale",
+        "evidence",
+        "owner",
+        "needed_by",
+        "follow_up",
+        "question_refs"
+      ],
+      "properties": {
+        "requirement_id": {
+          "type": "string",
+          "pattern": "^(FR-[A-L][0-9]+[a-z]?|NFR-[0-9]+[a-z]?)$"
+        },
+        "disposition": {
+          "enum": [
+            "realized_missing_trace",
+            "deferred",
+            "out_of_scope_phase_one",
+            "process_control",
+            "blocked_by_open_question",
+            "missing_model_element",
+            "source_conflict"
+          ]
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 30
+        },
+        "evidence": {
+          "type": "array",
+          "minItems": 2,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 3
+          }
+        },
+        "owner": {
+          "type": "string",
+          "minLength": 2,
+          "not": {
+            "const": "TBD"
+          }
+        },
+        "needed_by": {
+          "type": "string",
+          "minLength": 2,
+          "not": {
+            "const": "TBD"
+          }
+        },
+        "follow_up": {
+          "type": "string",
+          "minLength": 15
+        },
+        "question_refs": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^AQ-[0-9]+$"
+          }
+        }
+      }
+    }
+  }
+}

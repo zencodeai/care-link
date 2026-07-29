@@ -6,10 +6,11 @@ Reads the authoritative source (docs/source/*.md) and the model nodes, then chec
   R2 priority fidelity             (FR node priority == source priority column)
   R3 modality fidelity             (node modality present in source statement; flag weaker-than-binding)
   R4 statement fidelity            (node statement == source requirement text, normalized)
-  I1 invariant completeness        (INV-1..15 present)
+  I1 invariant completeness        (INV-1..16 present)
   I2 invariant verbatim fidelity   (statement_verbatim == HLD §14.1 text, normalized)
   I3 trace resolution              (invariant/element traces_to classified: requirement | risk | hazard | principle | missing)
   Q1 question source coverage      (all 43 named Q/AQ/P1Q represented once)
+  D1 disposition completeness      (every unrealized requirement has an explicit review disposition)
   X1 cross-layer coverage          (each requirement: # invariants + # elements that trace to it; uncovered list)
 
 Deterministic; writes generated/traceability/coverage-report.md and prints a summary.
@@ -58,6 +59,13 @@ inv = load_all("model/invariants/INV-*.json")
 elem = load_all("model/elements/EL-*.json")
 ques = {json.loads(p.read_text())["id"]: json.loads(p.read_text())
         for p in ROOT.glob("model/questions/AQ-*.json")}
+disposition_registry = json.loads(
+    (ROOT / "decisions" / "coverage-dispositions.json").read_text()
+)
+dispositions = {
+    record["requirement_id"]: record
+    for record in disposition_registry["dispositions"]
+}
 
 req_fr = {k: v for k, v in req.items() if k.startswith("FR-")}
 req_nfr = {k: v for k, v in req.items() if k.startswith("NFR-")}
@@ -122,6 +130,8 @@ for eid, n in elem.items():
         if ref in cov: cov[ref]["elem"].append(eid)
 uncovered = sorted([r for r, c in cov.items() if not c["inv"] and not c["elem"]])
 inv_covered = sorted([r for r, c in cov.items() if c["inv"]])
+unexplained = sorted(set(uncovered) - set(dispositions))
+reviewed_unrealized = sorted(set(uncovered) & set(dispositions))
 
 # ---------- Q1 question coverage ----------
 q_src = collections.Counter(n["source"]["source_ref"] for n in ques.values())
@@ -139,6 +149,7 @@ checks = [
     ("I2 invariant verbatim fidelity", not inv_verbatim),
     ("I3 trace resolution (no MISSING)", not trace_unresolved["MISSING"]),
     ("Q1 question source coverage", not q_missing),
+    ("D1 unrealized-requirement dispositions", not unexplained),
 ]
 
 # ---------- write report ----------
@@ -166,7 +177,8 @@ w(f"- Requirements: {len(req_fr)} FR + {len(req_nfr)} NFR nodes vs "
 w(f"- Invariants: {len(inv)} nodes vs {len(src_inv)} in HLD §14.1.")
 w(f"- Questions: {len(ques)} nodes; {sum(q_src[s] for s in q_expected)}/43 named source items covered.")
 w(f"- Cross-layer: {len(inv_covered)} requirements traced by ≥1 invariant; "
-  f"{len(uncovered)} requirements traced by neither an invariant nor an element.")
+  f"{len(uncovered)} requirements traced by neither an invariant nor an element "
+  f"({len(reviewed_unrealized)} reviewed, {len(unexplained)} unexplained).")
 w()
 
 w("## R1 — Requirement completeness")
@@ -217,7 +229,7 @@ w()
 
 w("## I1/I2 — Invariant fidelity")
 w()
-w(f"Missing invariants: {inv_missing or 'none (all INV-1..15 present)'}")
+w(f"Missing invariants: {inv_missing or 'none (all INV-1..16 present)'}")
 w()
 if inv_verbatim:
     w("`statement_verbatim` differs from HLD §14.1 for:")
@@ -263,18 +275,23 @@ w(f"- Traced by element(s) only: {sum(1 for c in cov.values() if c['elem'] and n
 w(f"- Traced by invariant(s) only: {sum(1 for c in cov.values() if c['inv'] and not c['elem'])}")
 w(f"- Traced by neither: {len(uncovered)}")
 w()
-w("### Requirements traced by neither an invariant nor an element")
+w("### Reviewed but intentionally unrealized requirements")
 w()
-if uncovered:
-    # group by prefix group for readability
-    groups = collections.OrderedDict()
-    for r in uncovered:
-        g = re.match(r"^(FR-[A-L]|NFR)", r).group(1)
-        groups.setdefault(g, []).append(r)
-    for g, ids in groups.items():
-        w(f"- **{g}** ({len(ids)}): {', '.join(ids)}")
+if reviewed_unrealized:
+    by_disposition = collections.OrderedDict()
+    for rid in reviewed_unrealized:
+        by_disposition.setdefault(dispositions[rid]["disposition"], []).append(rid)
+    for disposition, ids in sorted(by_disposition.items()):
+        w(f"- **{disposition}** ({len(ids)}): {', '.join(ids)}")
 else:
     w("None.")
+w()
+w("### Unexplained unrealized requirements")
+w()
+w(", ".join(unexplained) if unexplained else "None.")
+w()
+w("The full evidence, owner, deadline, and follow-up for each reviewed requirement "
+  "is validated from `decisions/coverage-dispositions.json`.")
 w()
 
 w("## Q1 — Question source coverage")
@@ -303,7 +320,8 @@ print("-" * 66)
 print(f"statement mismatches: {len(stmt_mismatch)} | priority mismatches: {len(prio_mismatch)} "
       f"| modality flags: {len(mod_flags)}")
 print(f"invariant verbatim diffs: {len(inv_verbatim)} | missing invariants: {len(inv_missing)}")
-print(f"unresolved traces: {len(trace_unresolved['MISSING'])} | uncovered requirements: {len(uncovered)}")
+print(f"unresolved traces: {len(trace_unresolved['MISSING'])} | "
+      f"reviewed unrealized: {len(reviewed_unrealized)} | unexplained: {len(unexplained)}")
 print(("report checked (not written): " if args.no_write else "report -> ")
       + str(OUT.relative_to(ROOT)))
 if args.no_write:

@@ -276,7 +276,7 @@ ELEMENTS = [
          role_in_enforcement={
              "INV-8": "Serves correct content with the entire runtime account down because it shares no failure domain.",
              "INV-9": "Not reachable by the kill switch, so safe mode disables the agent without disabling the fallback."},
-         traces_to=["FR-F6", "FR-C3", "NFR-2", "PH-1"], phase_one_fidelity="full",
+         traces_to=["FR-F6", "FR-C3", "NFR-2", "NFR-3", "PH-1"], phase_one_fidelity="full",
          sources=[dict(doc="HLD", ref="§2.4, §12.5, §4.2 item 4"), dict(doc="SAD", ref="§8")]),
 
     # --- Observability / audit (Z6) ---

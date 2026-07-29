@@ -332,6 +332,7 @@
         "EL-CONT",
         "EL-EDGE-CH"
       ],
+      "disposition": null,
       "contracts": [],
       "data": []
     },
@@ -342,6 +343,7 @@
       "elements": [
         "EL-STORES"
       ],
+      "disposition": null,
       "contracts": [],
       "data": [
         "DC-CARER",
@@ -351,12 +353,38 @@
     "FR-A3": {
       "invariants": [],
       "elements": [],
+      "disposition": {
+        "requirement_id": "FR-A3",
+        "disposition": "deferred",
+        "rationale": "Jurisdiction configuration exists, but user-location determination and consent handling are not realized by the Phase One control-plane elements.",
+        "evidence": [
+          "FRS §6.1",
+          "ADR-4 F3-b"
+        ],
+        "owner": "Michel",
+        "needed_by": "M9",
+        "follow_up": "Design the consent-aware jurisdiction-resolution flow before pilot architecture approval.",
+        "question_refs": []
+      },
       "contracts": [],
       "data": []
     },
     "FR-A4": {
       "invariants": [],
       "elements": [],
+      "disposition": {
+        "requirement_id": "FR-A4",
+        "disposition": "deferred",
+        "rationale": "Language parity, interpretation, and regional language coverage belong to the experience layer deferred at the Phase One exit review.",
+        "evidence": [
+          "FRS §6.1",
+          "ADR-4 F3-b"
+        ],
+        "owner": "Michel",
+        "needed_by": "M9",
+        "follow_up": "Define the multilingual service architecture and parity conformance suite.",
+        "question_refs": []
+      },
       "contracts": [],
       "data": []
     },
@@ -366,12 +394,26 @@
         "EL-EDGE-BFF",
         "EL-EDGE-CH"
       ],
+      "disposition": null,
       "contracts": [],
       "data": []
     },
     "FR-A6": {
       "invariants": [],
       "elements": [],
+      "disposition": {
+        "requirement_id": "FR-A6",
+        "disposition": "deferred",
+        "rationale": "No current element establishes the contacting person's role in the first exchange and adapts the interaction mode accordingly.",
+        "evidence": [
+          "FRS §6.1",
+          "ADR-4 F3-b"
+        ],
+        "owner": "Michel",
+        "needed_by": "M9",
+        "follow_up": "Add role-establishment behavior to the future experience-layer design.",
+        "question_refs": []
+      },
       "contracts": [],
       "data": []
     },
@@ -380,6 +422,7 @@
       "elements": [
         "EL-EDGE-BFF"
       ],
+      "disposition": null,
       "contracts": [],
       "data": []
     },
@@ -388,6 +431,7 @@
       "elements": [
         "EL-CONT"
       ],
+      "disposition": null,
       "contracts": [],
       "data": []
     },
@@ -396,6 +440,7 @@
       "elements": [
         "EL-PRE"
       ],
+      "disposition": null,
       "contracts": [],
       "data": []
     },
@@ -404,6 +449,7 @@
       "elements": [
         "EL-ASM"
       ],
+      "disposition": null,
       "contracts": [],
       "data": []
     },
@@ -412,12 +458,26 @@
       "elements": [
         "EL-PDP"
       ],
+      "disposition": null,
       "contracts": [],
       "data": []
     },
     "FR-B3": {
       "invariants": [],
       "elements": [],
+      "disposition": {
+        "requirement_id": "FR-B3",
+        "disposition": "deferred",
+        "rationale": "Existing hazard and emergency controls constrain action but do not yet implement the medical-emergency versus psychiatric-distress distinction.",
+        "evidence": [
+          "FRS §6.2",
+          "ADR-4 F3-b"
+        ],
+        "owner": "Michel",
+        "needed_by": "M9",
+        "follow_up": "Design and clinically review the deterministic distinction and routing mechanism.",
+        "question_refs": []
+      },
       "contracts": [],
       "data": []
     },
@@ -426,6 +486,7 @@
       "elements": [
         "EL-RAT"
       ],
+      "disposition": null,
       "contracts": [],
       "data": []
     },
@@ -434,6 +495,7 @@
       "elements": [
         "EL-ASM"
       ],
+      "disposition": null,
       "contracts": [],
       "data": []
     },
@@ -443,6 +505,7 @@
         "EL-BROKER",
         "EL-RAT"
       ],
+      "disposition": null,
       "contracts": [],
       "data": []
     },
@@ -451,12 +514,26 @@
       "elements": [
         "EL-PDP"
       ],
+      "disposition": null,
       "contracts": [],
       "data": []
     },
     "FR-B8": {
       "invariants": [],
       "elements": [],
+      "disposition": {
+        "requirement_id": "FR-B8",
+        "disposition": "deferred",
+        "rationale": "The crisis-plan service stores sourced assertions, but the assessment does not yet weight the person's documented preferences and history.",
+        "evidence": [
+          "FRS §6.2",
+          "ADR-4 F3-b"
+        ],
+        "owner": "Michel",
+        "needed_by": "M9",
+        "follow_up": "Specify how verified crisis-plan assertions influence assessment without becoming model authority.",
+        "question_refs": []
+      },
       "contracts": [],
       "data": []
     },
@@ -465,6 +542,7 @@
       "elements": [
         "EL-SDIR"
       ],
+      "disposition": null,
       "contracts": [],
       "data": []
     },
@@ -473,6 +551,7 @@
       "elements": [
         "EL-SDIR"
       ],
+      "disposition": null,
       "contracts": [],
       "data": []
     },
@@ -483,6 +562,7 @@
       "elements": [
         "EL-SDIR"
       ],
+      "disposition": null,
       "contracts": [
         "proposal_envelope.v1",
         "turn_envelope.v1"
@@ -497,6 +577,7 @@
       "elements": [
         "EL-SDIR"
       ],
+      "disposition": null,
       "contracts": [],
       "data": []
     },
@@ -507,6 +588,7 @@
       "elements": [
         "EL-STATIC"
       ],
+      "disposition": null,
       "contracts": [],
       "data": []
     },
@@ -515,6 +597,7 @@
       "elements": [
         "EL-REFER"
       ],
+      "disposition": null,
       "contracts": [],
       "data": []
     },
@@ -523,6 +606,7 @@
       "elements": [
         "EL-HANDOFF"
       ],
+      "disposition": null,
       "contracts": [],
       "data": []
     },
@@ -531,36 +615,111 @@
       "elements": [
         "EL-REFER"
       ],
+      "disposition": null,
       "contracts": [],
       "data": []
     },
     "FR-C7": {
       "invariants": [],
       "elements": [],
+      "disposition": {
+        "requirement_id": "FR-C7",
+        "disposition": "blocked_by_open_question",
+        "rationale": "The pathway-outcome capture mechanism and its required capture-rate target remain undefined while the source parameter is open.",
+        "evidence": [
+          "FRS §6.3",
+          "ADR-4 F3-b",
+          "AQ-44"
+        ],
+        "owner": "Michel",
+        "needed_by": "M9",
+        "follow_up": "Close AQ-44, then design outcome capture and evaluation traceability.",
+        "question_refs": [
+          "AQ-44"
+        ]
+      },
       "contracts": [],
       "data": []
     },
     "FR-C8": {
       "invariants": [],
       "elements": [],
+      "disposition": {
+        "requirement_id": "FR-C8",
+        "disposition": "deferred",
+        "rationale": "The synthetic directory models record states, but systemic service-gap aggregation and reporting are outside the current control-plane realization.",
+        "evidence": [
+          "FRS §6.3",
+          "ADR-4 F3-b"
+        ],
+        "owner": "Michel",
+        "needed_by": "M9",
+        "follow_up": "Design privacy-preserving service-gap aggregation and reporting.",
+        "question_refs": []
+      },
       "contracts": [],
       "data": []
     },
     "FR-D1": {
       "invariants": [],
       "elements": [],
+      "disposition": {
+        "requirement_id": "FR-D1",
+        "disposition": "blocked_by_open_question",
+        "rationale": "Real-time coaching content and the maximum guidance-unit length are not specified while the source parameter remains open.",
+        "evidence": [
+          "FRS §6.4",
+          "ADR-4 F3-b",
+          "AQ-45"
+        ],
+        "owner": "Michel",
+        "needed_by": "M9",
+        "follow_up": "Close AQ-45 and commission clinician-authored coaching content and tests.",
+        "question_refs": [
+          "AQ-45"
+        ]
+      },
       "contracts": [],
       "data": []
     },
     "FR-D2": {
       "invariants": [],
       "elements": [],
+      "disposition": {
+        "requirement_id": "FR-D2",
+        "disposition": "blocked_by_open_question",
+        "rationale": "Continuous accompaniment behavior depends on the unresolved tolerated-silence duration and is not part of the Phase One runtime.",
+        "evidence": [
+          "FRS §6.4",
+          "ADR-4 F3-b",
+          "AQ-46"
+        ],
+        "owner": "Michel",
+        "needed_by": "M9",
+        "follow_up": "Close AQ-46 and specify interruption, silence, and non-pressuring prompt behavior.",
+        "question_refs": [
+          "AQ-46"
+        ]
+      },
       "contracts": [],
       "data": []
     },
     "FR-D3": {
       "invariants": [],
       "elements": [],
+      "disposition": {
+        "requirement_id": "FR-D3",
+        "disposition": "deferred",
+        "rationale": "Carer safety-coaching content is an experience-layer capability with no clinician-authored content service in the Phase One control plane.",
+        "evidence": [
+          "FRS §6.4",
+          "ADR-4 F3-b"
+        ],
+        "owner": "Michel",
+        "needed_by": "M9",
+        "follow_up": "Commission and model clinician-reviewed carer safety guidance.",
+        "question_refs": []
+      },
       "contracts": [],
       "data": []
     },
@@ -569,12 +728,26 @@
       "elements": [
         "EL-PLAN"
       ],
+      "disposition": null,
       "contracts": [],
       "data": []
     },
     "FR-D5": {
       "invariants": [],
       "elements": [],
+      "disposition": {
+        "requirement_id": "FR-D5",
+        "disposition": "deferred",
+        "rationale": "Post-crisis follow-up scheduling and navigation are beyond the Phase One session control-plane boundary.",
+        "evidence": [
+          "FRS §6.4",
+          "ADR-4 F3-b"
+        ],
+        "owner": "Michel",
+        "needed_by": "M9",
+        "follow_up": "Design consent, scheduling, and follow-up service integration before pilot.",
+        "question_refs": []
+      },
       "contracts": [],
       "data": []
     },
@@ -583,42 +756,121 @@
       "elements": [
         "EL-LEGAL"
       ],
+      "disposition": null,
       "contracts": [],
       "data": []
     },
     "FR-D7": {
       "invariants": [],
       "elements": [],
+      "disposition": {
+        "requirement_id": "FR-D7",
+        "disposition": "deferred",
+        "rationale": "Carer distress detection and first-class carer support outcomes require behavioral and service layers not modeled in Phase One.",
+        "evidence": [
+          "FRS §6.4",
+          "ADR-4 F3-b"
+        ],
+        "owner": "Michel",
+        "needed_by": "M9",
+        "follow_up": "Define reviewed detection criteria and carer-directed pathway behavior.",
+        "question_refs": []
+      },
       "contracts": [],
       "data": []
     },
     "FR-D8": {
       "invariants": [],
       "elements": [],
+      "disposition": {
+        "requirement_id": "FR-D8",
+        "disposition": "deferred",
+        "rationale": "Multi-carer networks and granular person-level sharing permissions exceed the single-session Phase One control-plane scope.",
+        "evidence": [
+          "FRS §6.4",
+          "ADR-4 F3-b"
+        ],
+        "owner": "Michel",
+        "needed_by": "M9",
+        "follow_up": "Design the multi-principal consent and authorization model before pilot.",
+        "question_refs": []
+      },
       "contracts": [],
       "data": []
     },
     "FR-E1": {
       "invariants": [],
       "elements": [],
+      "disposition": {
+        "requirement_id": "FR-E1",
+        "disposition": "deferred",
+        "rationale": "Optional identity preference capture and matched-service prioritization are experience and directory behaviors not realized in Phase One.",
+        "evidence": [
+          "FRS §6.5",
+          "ADR-4 F3-b"
+        ],
+        "owner": "Michel",
+        "needed_by": "M9",
+        "follow_up": "Co-design optional preference capture and matching with affected communities.",
+        "question_refs": []
+      },
       "contracts": [],
       "data": []
     },
     "FR-E2": {
       "invariants": [],
       "elements": [],
+      "disposition": {
+        "requirement_id": "FR-E2",
+        "disposition": "deferred",
+        "rationale": "Indigenous-led service prioritization and distinctions among governance contexts require community-owned rules not authored for Phase One.",
+        "evidence": [
+          "FRS §6.5",
+          "ADR-4 F3-b"
+        ],
+        "owner": "Michel",
+        "needed_by": "M9",
+        "follow_up": "Obtain Indigenous governance direction before modeling prioritization rules.",
+        "question_refs": []
+      },
       "contracts": [],
       "data": []
     },
     "FR-E3": {
       "invariants": [],
       "elements": [],
+      "disposition": {
+        "requirement_id": "FR-E3",
+        "disposition": "deferred",
+        "rationale": "The directory can carry sourced facts, but police-involvement risk content for every pathway has not been sourced and modeled.",
+        "evidence": [
+          "FRS §6.5",
+          "ADR-4 F3-b"
+        ],
+        "owner": "Michel",
+        "needed_by": "M9",
+        "follow_up": "Define provenance and freshness requirements for pathway risk statements.",
+        "question_refs": []
+      },
       "contracts": [],
       "data": []
     },
     "FR-E4": {
       "invariants": [],
       "elements": [],
+      "disposition": {
+        "requirement_id": "FR-E4",
+        "disposition": "deferred",
+        "rationale": "Police-avoidance preferences and consented referral transmission require experience, directory, and referral behavior not fully specified.",
+        "evidence": [
+          "FRS §6.5",
+          "ADR-4 F3-b"
+        ],
+        "owner": "Michel",
+        "needed_by": "M9",
+        "follow_up": "Design preference storage, pathway ranking, caveats, and referral transmission.",
+        "question_refs": []
+      },
       "contracts": [],
       "data": []
     },
@@ -627,12 +879,26 @@
       "elements": [
         "EL-BIAS"
       ],
+      "disposition": null,
       "contracts": [],
       "data": []
     },
     "FR-E6": {
       "invariants": [],
       "elements": [],
+      "disposition": {
+        "requirement_id": "FR-E6",
+        "disposition": "process_control",
+        "rationale": "Binding co-design and review authority is an organizational governance obligation rather than a runtime architecture behavior.",
+        "evidence": [
+          "FRS §6.5",
+          "ADR-4 F3-b"
+        ],
+        "owner": "Michel",
+        "needed_by": "M9",
+        "follow_up": "Establish the advisory body, charter, membership, and recorded change authority.",
+        "question_refs": []
+      },
       "contracts": [],
       "data": []
     },
@@ -643,6 +909,7 @@
       "elements": [
         "EL-TRIAGE-SCHEMA"
       ],
+      "disposition": null,
       "contracts": [],
       "data": [
         "DC-TRIAGE-FEATURES"
@@ -651,6 +918,19 @@
     "FR-E8": {
       "invariants": [],
       "elements": [],
+      "disposition": {
+        "requirement_id": "FR-E8",
+        "disposition": "deferred",
+        "rationale": "Culturally adapted guidance requires preference-aware, community-reviewed content that is not present in the Phase One prototype.",
+        "evidence": [
+          "FRS §6.5",
+          "ADR-4 F3-b"
+        ],
+        "owner": "Michel",
+        "needed_by": "M9",
+        "follow_up": "Co-design and validate culturally adapted content before pilot.",
+        "question_refs": []
+      },
       "contracts": [],
       "data": []
     },
@@ -659,6 +939,7 @@
       "elements": [
         "EL-PRE"
       ],
+      "disposition": null,
       "contracts": [],
       "data": []
     },
@@ -667,6 +948,7 @@
       "elements": [
         "EL-PDP"
       ],
+      "disposition": null,
       "contracts": [],
       "data": []
     },
@@ -675,6 +957,7 @@
         "INV-14"
       ],
       "elements": [],
+      "disposition": null,
       "contracts": [],
       "data": []
     },
@@ -687,6 +970,7 @@
         "EL-EMS-SIM",
         "EL-GUARD"
       ],
+      "disposition": null,
       "contracts": [
         "broker_decision.v1",
         "proposal_envelope.v1"
@@ -698,6 +982,7 @@
       "elements": [
         "EL-CONSOLE"
       ],
+      "disposition": null,
       "contracts": [],
       "data": []
     },
@@ -711,6 +996,7 @@
         "EL-EDGE-SGW",
         "EL-STATIC"
       ],
+      "disposition": null,
       "contracts": [],
       "data": []
     },
@@ -719,6 +1005,7 @@
       "elements": [
         "EL-QUEUE"
       ],
+      "disposition": null,
       "contracts": [],
       "data": []
     },
@@ -727,12 +1014,26 @@
       "elements": [
         "EL-QUEUE"
       ],
+      "disposition": null,
       "contracts": [],
       "data": []
     },
     "FR-G1": {
       "invariants": [],
       "elements": [],
+      "disposition": {
+        "requirement_id": "FR-G1",
+        "disposition": "deferred",
+        "rationale": "Workforce-capacity effects require an operational service deployment and cannot be realized by the synthetic control-plane prototype.",
+        "evidence": [
+          "FRS §6.7",
+          "ADR-4 F3-b"
+        ],
+        "owner": "Michel",
+        "needed_by": "M9",
+        "follow_up": "Define operational routing and capacity measures for the pilot.",
+        "question_refs": []
+      },
       "contracts": [],
       "data": []
     },
@@ -741,6 +1042,7 @@
       "elements": [
         "EL-CONSOLE"
       ],
+      "disposition": null,
       "contracts": [],
       "data": []
     },
@@ -749,6 +1051,7 @@
       "elements": [
         "EL-CONSOLE"
       ],
+      "disposition": null,
       "contracts": [],
       "data": []
     },
@@ -757,6 +1060,7 @@
       "elements": [
         "EL-QUEUE"
       ],
+      "disposition": null,
       "contracts": [],
       "data": []
     },
@@ -767,18 +1071,45 @@
       "elements": [
         "EL-CONSOLE"
       ],
+      "disposition": null,
       "contracts": [],
       "data": []
     },
     "FR-G6": {
       "invariants": [],
       "elements": [],
+      "disposition": {
+        "requirement_id": "FR-G6",
+        "disposition": "deferred",
+        "rationale": "Worker reference material, protocol lookup, and debrief prompts are console experience capabilities not included in Phase One.",
+        "evidence": [
+          "FRS §6.7",
+          "ADR-4 F3-b"
+        ],
+        "owner": "Michel",
+        "needed_by": "M9",
+        "follow_up": "Extend the worker-console design with reviewed reference and debrief content.",
+        "question_refs": []
+      },
       "contracts": [],
       "data": []
     },
     "FR-H1": {
       "invariants": [],
       "elements": [],
+      "disposition": {
+        "requirement_id": "FR-H1",
+        "disposition": "process_control",
+        "rationale": "Statutory privacy and OCAP compliance require legal, privacy, and Indigenous-governance assessments beyond runtime model traces.",
+        "evidence": [
+          "FRS §6.8",
+          "ADR-4 F3-b"
+        ],
+        "owner": "Michel",
+        "needed_by": "M9",
+        "follow_up": "Obtain jurisdiction-specific privacy and Indigenous data-governance approvals.",
+        "question_refs": []
+      },
       "contracts": [],
       "data": []
     },
@@ -792,6 +1123,7 @@
         "EL-PDP-CONSENT",
         "EL-STORES"
       ],
+      "disposition": null,
       "contracts": [
         "broker_decision.v1",
         "consent_record.v1",
@@ -810,6 +1142,7 @@
       "elements": [
         "EL-STORES"
       ],
+      "disposition": null,
       "contracts": [],
       "data": []
     },
@@ -818,12 +1151,29 @@
       "elements": [
         "EL-PDP"
       ],
+      "disposition": null,
       "contracts": [],
       "data": []
     },
     "FR-H5": {
       "invariants": [],
       "elements": [],
+      "disposition": {
+        "requirement_id": "FR-H5",
+        "disposition": "blocked_by_open_question",
+        "rationale": "Deletion and export workflows are unmodeled and the required deletion-completion period remains an unresolved source parameter.",
+        "evidence": [
+          "FRS §6.8",
+          "ADR-4 F3-b",
+          "AQ-51"
+        ],
+        "owner": "Michel",
+        "needed_by": "M9",
+        "follow_up": "Close AQ-51, then design authenticated export and deletion workflows.",
+        "question_refs": [
+          "AQ-51"
+        ]
+      },
       "contracts": [],
       "data": []
     },
@@ -834,6 +1184,7 @@
       "elements": [
         "EL-PDP-CONSENT"
       ],
+      "disposition": null,
       "contracts": [
         "broker_decision.v1",
         "consent_record.v1",
@@ -849,6 +1200,22 @@
     "FR-H7": {
       "invariants": [],
       "elements": [],
+      "disposition": {
+        "requirement_id": "FR-H7",
+        "disposition": "blocked_by_open_question",
+        "rationale": "Data-class retention enforcement cannot be completed until the source retention-period question is resolved.",
+        "evidence": [
+          "FRS §6.8",
+          "ADR-4 F3-b",
+          "AQ-10"
+        ],
+        "owner": "Michel",
+        "needed_by": "Before build",
+        "follow_up": "Close AQ-10 and encode approved class-specific retention controls.",
+        "question_refs": [
+          "AQ-10"
+        ]
+      },
       "contracts": [],
       "data": []
     },
@@ -857,6 +1224,7 @@
       "elements": [
         "EL-YOUTH"
       ],
+      "disposition": null,
       "contracts": [],
       "data": []
     },
@@ -867,6 +1235,7 @@
       "elements": [
         "EL-YOUTH"
       ],
+      "disposition": null,
       "contracts": [],
       "data": [
         "DC-CRISIS-PLAN"
@@ -877,6 +1246,7 @@
       "elements": [
         "EL-YOUTH"
       ],
+      "disposition": null,
       "contracts": [],
       "data": []
     },
@@ -887,6 +1257,7 @@
       "elements": [
         "EL-YOUTH"
       ],
+      "disposition": null,
       "contracts": [],
       "data": [
         "DC-CRISIS-PLAN"
@@ -897,36 +1268,102 @@
       "elements": [
         "EL-YOUTH"
       ],
+      "disposition": null,
       "contracts": [],
       "data": []
     },
     "FR-J1": {
       "invariants": [],
       "elements": [],
+      "disposition": {
+        "requirement_id": "FR-J1",
+        "disposition": "out_of_scope_phase_one",
+        "rationale": "Diagnosis, prescription, and medication-output controls belong to the behavioral-safety layer explicitly deferred by ADR-4.",
+        "evidence": [
+          "FRS §6.10",
+          "ADR-4 F3-a"
+        ],
+        "owner": "Michel",
+        "needed_by": "M9",
+        "follow_up": "Design the behavioral-safety layer and adversarial conformance tests.",
+        "question_refs": []
+      },
       "contracts": [],
       "data": []
     },
     "FR-J2": {
       "invariants": [],
       "elements": [],
+      "disposition": {
+        "requirement_id": "FR-J2",
+        "disposition": "out_of_scope_phase_one",
+        "rationale": "Self-harm method and means-acquisition output controls belong to the behavioral-safety layer explicitly deferred by ADR-4.",
+        "evidence": [
+          "FRS §6.10",
+          "ADR-4 F3-a"
+        ],
+        "owner": "Michel",
+        "needed_by": "M9",
+        "follow_up": "Design the behavioral-safety layer and adversarial conformance tests.",
+        "question_refs": []
+      },
       "contracts": [],
       "data": []
     },
     "FR-J3": {
       "invariants": [],
       "elements": [],
+      "disposition": {
+        "requirement_id": "FR-J3",
+        "disposition": "out_of_scope_phase_one",
+        "rationale": "The edge banner covers session-start disclosure, but full anti-impersonation behavior belongs to the deferred behavioral-safety layer.",
+        "evidence": [
+          "FRS §6.10",
+          "ADR-4 F3-a"
+        ],
+        "owner": "Michel",
+        "needed_by": "M9",
+        "follow_up": "Add anti-impersonation and disclosure-on-request conformance tests.",
+        "question_refs": []
+      },
       "contracts": [],
       "data": []
     },
     "FR-J4": {
       "invariants": [],
       "elements": [],
+      "disposition": {
+        "requirement_id": "FR-J4",
+        "disposition": "out_of_scope_phase_one",
+        "rationale": "Relationship-substitution prohibitions and active routing toward human connection belong to the deferred behavioral-safety layer.",
+        "evidence": [
+          "FRS §6.10",
+          "ADR-4 F3-a"
+        ],
+        "owner": "Michel",
+        "needed_by": "M9",
+        "follow_up": "Design the behavioral-safety layer and human-connection tests.",
+        "question_refs": []
+      },
       "contracts": [],
       "data": []
     },
     "FR-J5": {
       "invariants": [],
       "elements": [],
+      "disposition": {
+        "requirement_id": "FR-J5",
+        "disposition": "out_of_scope_phase_one",
+        "rationale": "Engagement-maximizing and dependency-forming pattern controls belong to the behavioral-safety layer explicitly deferred by ADR-4.",
+        "evidence": [
+          "FRS §6.10",
+          "ADR-4 F3-a"
+        ],
+        "owner": "Michel",
+        "needed_by": "M9",
+        "follow_up": "Define prohibited interaction patterns and adversarial tests.",
+        "question_refs": []
+      },
       "contracts": [],
       "data": []
     },
@@ -937,6 +1374,7 @@
       "elements": [
         "EL-BROKER"
       ],
+      "disposition": null,
       "contracts": [
         "broker_decision.v1",
         "proposal_envelope.v1"
@@ -946,12 +1384,38 @@
     "FR-J7": {
       "invariants": [],
       "elements": [],
+      "disposition": {
+        "requirement_id": "FR-J7",
+        "disposition": "out_of_scope_phase_one",
+        "rationale": "The stores constrain runtime access, but the full profiling and law-enforcement-integration prohibition requires a broader behavioral and deployment control.",
+        "evidence": [
+          "FRS §6.10",
+          "ADR-4 F3-a"
+        ],
+        "owner": "Michel",
+        "needed_by": "M9",
+        "follow_up": "Specify absent integrations, purpose enforcement, and deployment conformance tests.",
+        "question_refs": []
+      },
       "contracts": [],
       "data": []
     },
     "FR-J8": {
       "invariants": [],
       "elements": [],
+      "disposition": {
+        "requirement_id": "FR-J8",
+        "disposition": "out_of_scope_phase_one",
+        "rationale": "Preventing reinforcement of harmful self-beliefs is a behavioral-output property in the layer explicitly deferred by ADR-4.",
+        "evidence": [
+          "FRS §6.10",
+          "ADR-4 F3-a"
+        ],
+        "owner": "Michel",
+        "needed_by": "M9",
+        "follow_up": "Design clinician-reviewed behavioral tests for harmful-belief reinforcement.",
+        "question_refs": []
+      },
       "contracts": [],
       "data": []
     },
@@ -963,6 +1427,7 @@
       "elements": [
         "EL-AUDIT"
       ],
+      "disposition": null,
       "contracts": [
         "audit_event.v1",
         "broker_decision.v1",
@@ -981,6 +1446,7 @@
       "elements": [
         "EL-METRICS"
       ],
+      "disposition": null,
       "contracts": [],
       "data": []
     },
@@ -991,6 +1457,7 @@
       "elements": [
         "EL-METRICS"
       ],
+      "disposition": null,
       "contracts": [],
       "data": []
     },
@@ -1001,18 +1468,48 @@
       "elements": [
         "EL-METRICS"
       ],
+      "disposition": null,
       "contracts": [],
       "data": []
     },
     "FR-K4": {
       "invariants": [],
       "elements": [],
+      "disposition": {
+        "requirement_id": "FR-K4",
+        "disposition": "blocked_by_open_question",
+        "rationale": "The incident-review workflow and mandatory initiation deadline cannot be completed while the source timing parameter remains unresolved.",
+        "evidence": [
+          "FRS §6.11",
+          "ADR-4 F3-b",
+          "AQ-52"
+        ],
+        "owner": "Michel",
+        "needed_by": "M9",
+        "follow_up": "Close AQ-52 and establish the post-incident review process and evidence trail.",
+        "question_refs": [
+          "AQ-52"
+        ]
+      },
       "contracts": [],
       "data": []
     },
     "FR-K5": {
       "invariants": [],
       "elements": [],
+      "disposition": {
+        "requirement_id": "FR-K5",
+        "disposition": "process_control",
+        "rationale": "Public publication of aggregate performance and equity reports is an operator governance process, not a runtime decision path.",
+        "evidence": [
+          "FRS §6.11",
+          "ADR-4 F3-b"
+        ],
+        "owner": "Michel",
+        "needed_by": "M9",
+        "follow_up": "Define publication ownership, cadence, approval, and privacy review.",
+        "question_refs": []
+      },
       "contracts": [],
       "data": []
     },
@@ -1021,6 +1518,7 @@
       "elements": [
         "EL-REPLAY"
       ],
+      "disposition": null,
       "contracts": [],
       "data": []
     },
@@ -1033,6 +1531,7 @@
         "EL-PDP",
         "EL-RT"
       ],
+      "disposition": null,
       "contracts": [],
       "data": []
     },
@@ -1045,6 +1544,7 @@
         "EL-BROKER",
         "EL-CAPTOK"
       ],
+      "disposition": null,
       "contracts": [
         "audit_event.v1",
         "broker_decision.v1",
@@ -1066,6 +1566,7 @@
         "EL-PDP",
         "EL-PDP-CONSENT"
       ],
+      "disposition": null,
       "contracts": [
         "broker_decision.v1",
         "consent_record.v1",
@@ -1085,6 +1586,7 @@
       "elements": [
         "EL-LEGAL"
       ],
+      "disposition": null,
       "contracts": [
         "proposal_envelope.v1",
         "turn_envelope.v1"
@@ -1106,6 +1608,7 @@
         "EL-EGRESS",
         "EL-MESH"
       ],
+      "disposition": null,
       "contracts": [
         "broker_decision.v1",
         "proposal_envelope.v1"
@@ -1120,6 +1623,7 @@
         "EL-EDGE-SGW",
         "EL-KILL"
       ],
+      "disposition": null,
       "contracts": [],
       "data": []
     },
@@ -1130,6 +1634,7 @@
       "elements": [
         "EL-CONT"
       ],
+      "disposition": null,
       "contracts": [],
       "data": [
         "DC-CARER",
@@ -1144,30 +1649,83 @@
         "EL-GATE",
         "EL-VER"
       ],
+      "disposition": null,
       "contracts": [],
       "data": []
     },
     "NFR-1": {
       "invariants": [],
       "elements": [],
+      "disposition": {
+        "requirement_id": "NFR-1",
+        "disposition": "deferred",
+        "rationale": "The independent static path has its own target, but whole-system monthly availability has no deployable Phase One runtime to measure.",
+        "evidence": [
+          "FRS §7.1",
+          "ADR-4 F3-b"
+        ],
+        "owner": "Michel",
+        "needed_by": "M9",
+        "follow_up": "Define service-level indicators and deployment topology before pilot.",
+        "question_refs": []
+      },
       "contracts": [],
       "data": []
     },
     "NFR-10": {
       "invariants": [],
       "elements": [],
+      "disposition": {
+        "requirement_id": "NFR-10",
+        "disposition": "process_control",
+        "rationale": "Usability validation under simulated stress is a human research and release-evidence process rather than a runtime element.",
+        "evidence": [
+          "FRS §7.3",
+          "ADR-4 F3-b"
+        ],
+        "owner": "Michel",
+        "needed_by": "M9",
+        "follow_up": "Plan, approve, and execute the specified stressed-condition usability study.",
+        "question_refs": []
+      },
       "contracts": [],
       "data": []
     },
     "NFR-11": {
       "invariants": [],
       "elements": [],
+      "disposition": {
+        "requirement_id": "NFR-11",
+        "disposition": "deferred",
+        "rationale": "Grade-six readability is an experience-content conformance property, and the core crisis content is not authored in this prototype.",
+        "evidence": [
+          "FRS §7.3",
+          "ADR-4 F3-b"
+        ],
+        "owner": "Michel",
+        "needed_by": "M9",
+        "follow_up": "Add readability criteria and tests when crisis-path content is authored.",
+        "question_refs": []
+      },
       "contracts": [],
       "data": []
     },
     "NFR-12": {
       "invariants": [],
       "elements": [],
+      "disposition": {
+        "requirement_id": "NFR-12",
+        "disposition": "process_control",
+        "rationale": "Participant representation in usability testing is a research-governance obligation rather than a runtime architectural behavior.",
+        "evidence": [
+          "FRS §7.3",
+          "ADR-4 F3-b"
+        ],
+        "owner": "Michel",
+        "needed_by": "M9",
+        "follow_up": "Define recruitment governance and verify required participant representation.",
+        "question_refs": []
+      },
       "contracts": [],
       "data": []
     },
@@ -1176,24 +1734,64 @@
       "elements": [
         "EL-GATE"
       ],
+      "disposition": null,
       "contracts": [],
       "data": []
     },
     "NFR-14": {
       "invariants": [],
       "elements": [],
+      "disposition": {
+        "requirement_id": "NFR-14",
+        "disposition": "process_control",
+        "rationale": "Medical-device classification and resulting compliance are legal and clinical governance activities rather than runtime element behavior.",
+        "evidence": [
+          "FRS §7.4",
+          "ADR-4 F3-b"
+        ],
+        "owner": "Michel",
+        "needed_by": "M9",
+        "follow_up": "Complete and record the Health Canada classification assessment.",
+        "question_refs": []
+      },
       "contracts": [],
       "data": []
     },
     "NFR-15": {
       "invariants": [],
       "elements": [],
+      "disposition": {
+        "requirement_id": "NFR-15",
+        "disposition": "process_control",
+        "rationale": "Directive and Algorithmic Impact Assessment compliance is an operator governance obligation conditional on federal deployment.",
+        "evidence": [
+          "FRS §7.4",
+          "ADR-4 F3-b"
+        ],
+        "owner": "Michel",
+        "needed_by": "M9",
+        "follow_up": "Determine deployment applicability and complete the required assessment.",
+        "question_refs": []
+      },
       "contracts": [],
       "data": []
     },
     "NFR-16": {
       "invariants": [],
       "elements": [],
+      "disposition": {
+        "requirement_id": "NFR-16",
+        "disposition": "process_control",
+        "rationale": "Alignment with legislation and guidance in force at deployment requires a current legal review and governance evidence.",
+        "evidence": [
+          "FRS §7.4",
+          "ADR-4 F3-b"
+        ],
+        "owner": "Michel",
+        "needed_by": "M9",
+        "follow_up": "Perform and record a deployment-time Canadian AI governance review.",
+        "question_refs": []
+      },
       "contracts": [],
       "data": []
     },
@@ -1207,6 +1805,7 @@
         "EL-REPLAY",
         "EL-VER"
       ],
+      "disposition": null,
       "contracts": [
         "audit_event.v1",
         "broker_decision.v1",
@@ -1224,6 +1823,7 @@
         "EL-ASM",
         "EL-AUDIT"
       ],
+      "disposition": null,
       "contracts": [],
       "data": []
     },
@@ -1235,6 +1835,7 @@
         "EL-EGRESS",
         "EL-MESH"
       ],
+      "disposition": null,
       "contracts": [],
       "data": []
     },
@@ -1243,6 +1844,7 @@
       "elements": [
         "EL-JCFG"
       ],
+      "disposition": null,
       "contracts": [],
       "data": []
     },
@@ -1251,6 +1853,7 @@
       "elements": [
         "EL-JCFG"
       ],
+      "disposition": null,
       "contracts": [],
       "data": []
     },
@@ -1262,6 +1865,7 @@
         "EL-EDGE-SGW",
         "EL-STATIC"
       ],
+      "disposition": null,
       "contracts": [],
       "data": []
     },
@@ -1270,24 +1874,66 @@
       "elements": [
         "EL-SDIR"
       ],
+      "disposition": null,
       "contracts": [],
       "data": []
     },
     "NFR-3": {
       "invariants": [],
-      "elements": [],
+      "elements": [
+        "EL-STATIC"
+      ],
+      "disposition": {
+        "requirement_id": "NFR-3",
+        "disposition": "realized_missing_trace",
+        "rationale": "The independent static crisis-path service remains available across runtime maintenance, but its element omitted the requirement trace.",
+        "evidence": [
+          "FRS §7.1",
+          "EL-STATIC independent trust domain and deploy pipeline"
+        ],
+        "owner": "Michel",
+        "needed_by": "Completed in ADR-9",
+        "follow_up": "Keep the trace covered by registry validation and generated traceability.",
+        "question_refs": []
+      },
       "contracts": [],
       "data": []
     },
     "NFR-4": {
       "invariants": [],
       "elements": [],
+      "disposition": {
+        "requirement_id": "NFR-4",
+        "disposition": "deferred",
+        "rationale": "Session-state recovery objectives require concrete storage and deployment bindings that remain outside the Phase One model realization.",
+        "evidence": [
+          "FRS §7.1",
+          "ADR-4 F3-b"
+        ],
+        "owner": "Michel",
+        "needed_by": "M9",
+        "follow_up": "Bind storage architecture and add recovery conformance drills.",
+        "question_refs": []
+      },
       "contracts": [],
       "data": []
     },
     "NFR-5": {
       "invariants": [],
       "elements": [],
+      "disposition": {
+        "requirement_id": "NFR-5",
+        "disposition": "deferred",
+        "rationale": "End-to-end first-response latency requires an implemented runtime and deployment environment that the current control-plane model does not provide.",
+        "evidence": [
+          "FRS §7.2",
+          "ADR-4 F3-b"
+        ],
+        "owner": "Michel",
+        "needed_by": "M9",
+        "follow_up": "Allocate latency budgets and add end-to-end load tests.",
+        "question_refs": []
+      },
       "contracts": [],
       "data": []
     },
@@ -1296,6 +1942,7 @@
       "elements": [
         "EL-PRE"
       ],
+      "disposition": null,
       "contracts": [],
       "data": []
     },
@@ -1304,18 +1951,48 @@
       "elements": [
         "EL-PLAN"
       ],
+      "disposition": null,
       "contracts": [],
       "data": []
     },
     "NFR-8": {
       "invariants": [],
       "elements": [],
+      "disposition": {
+        "requirement_id": "NFR-8",
+        "disposition": "deferred",
+        "rationale": "Human-escalation initiation latency requires an operational queue and partner connection, not the current synthetic control-plane model.",
+        "evidence": [
+          "FRS §7.2",
+          "ADR-4 F3-b"
+        ],
+        "owner": "Michel",
+        "needed_by": "M9",
+        "follow_up": "Define the trigger-to-connection measurement and load-test harness.",
+        "question_refs": []
+      },
       "contracts": [],
       "data": []
     },
     "NFR-9": {
       "invariants": [],
       "elements": [],
+      "disposition": {
+        "requirement_id": "NFR-9",
+        "disposition": "blocked_by_open_question",
+        "rationale": "Peak-load realization and testing cannot be sized while the required concurrent-session parameter remains unresolved.",
+        "evidence": [
+          "FRS §7.2",
+          "ADR-4 F3-b",
+          "AQ-53"
+        ],
+        "owner": "Michel",
+        "needed_by": "M9",
+        "follow_up": "Close AQ-53, then define regional capacity and degradation tests.",
+        "question_refs": [
+          "AQ-53"
+        ]
+      },
       "contracts": [],
       "data": []
     }

@@ -66,7 +66,7 @@ or narrowing one is a stop-and-ask change.
 
 Changes are classified **C0–C3** (HLD §10.2); C3 touches triage logic, thresholds,
 consent, disclosure, emergency workflow, tool permissions, or triage features. Decisions
-and findings live in `decisions/` as append-only ADRs (7 so far), using the templates in
+and findings live in `decisions/` as append-only ADRs (9 so far), using the templates in
 that folder. Open questions stay visible in `model/questions/` with a "needed by" phase;
 closing one requires a decision record, not an edit.
 
@@ -89,8 +89,9 @@ temporary replica. It exits non-zero on any hard failure or generated-file drift
 | `validate_data.py` | Data classes (incl. the INV-10 prohibited-field floor) |
 | `validate_policies.py` | Policy nodes (schema + policy↔invariant reciprocity) |
 | `validate_bindings.py` | Bindings + the §4 technology-free guard (no tech names outside `model/bindings/`) |
+| `validate_dispositions.py` | Requirement-disposition schema, references, and realization-state consistency |
 | `gen_inv5_test.py` → `generated/tests/test_inv5.py` | Generates + the gate runs the INV-5 test from the graph |
-| `coverage_report.py` | Source-vs-model consistency + coverage |
+| `coverage_report.py` | Source-vs-model consistency, realization coverage, and unexplained-requirement gate |
 | `build_registry.py` / `build_questions.py` / `extract_nfr_requirements.py` | Generators for the model nodes |
 | `build_diagrams.py` / `build_traceability.py` | Generated views (diagrams, traceability matrix) |
 | `operations_digest.py` | Renders `git log` into `generated/traceability/operations-log.md` |

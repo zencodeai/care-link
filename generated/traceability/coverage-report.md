@@ -16,11 +16,12 @@ Audits the model requirements, invariants and questions against the authoritativ
 | I2 invariant verbatim fidelity | **PASS** |
 | I3 trace resolution (no MISSING) | **PASS** |
 | Q1 question source coverage | **PASS** |
+| D1 unrealized-requirement dispositions | **PASS** |
 
 - Requirements: 92 FR + 22 NFR nodes vs 92 FR + 22 NFR in source.
 - Invariants: 16 nodes vs 16 in HLD §14.1.
 - Questions: 53 nodes; 43/43 named source items covered.
-- Cross-layer: 28 requirements traced by ≥1 invariant; 45 requirements traced by neither an invariant nor an element.
+- Cross-layer: 28 requirements traced by ≥1 invariant; 44 requirements traced by neither an invariant nor an element (44 reviewed, 0 unexplained).
 
 ## R1 — Requirement completeness
 
@@ -48,7 +49,7 @@ Every FR/NFR node statement matches its source text verbatim (normalized whitesp
 
 ## I1/I2 — Invariant fidelity
 
-Missing invariants: none (all INV-1..15 present)
+Missing invariants: none (all INV-1..16 present)
 
 Every invariant `statement_verbatim` matches HLD §14.1 verbatim (normalized whitespace).
 
@@ -58,7 +59,7 @@ Every `traces_to` id on an invariant or element, classified. `MISSING` = an id t
 
 | Target kind | Count |
 |---|---|
-| requirement | 127 |
+| requirement | 128 |
 | risk | 14 |
 | hazard | 8 |
 | principle/decision | 2 |
@@ -70,22 +71,22 @@ No unresolved references. Note: `risk` (R-*) and `hazard` (PH-*) targets are int
 Whether each requirement is traced by at least one invariant and/or element. A requirement traced by neither is not necessarily a defect — many are realized by elements only, or are process/NFR requirements no invariant asserts — but the list is the surface reviewers should confirm is intentional.
 
 - Traced by ≥1 invariant AND ≥1 element: 27
-- Traced by element(s) only: 41
+- Traced by element(s) only: 42
 - Traced by invariant(s) only: 1
-- Traced by neither: 45
+- Traced by neither: 44
 
-### Requirements traced by neither an invariant nor an element
+### Reviewed but intentionally unrealized requirements
 
-- **FR-A** (3): FR-A3, FR-A4, FR-A6
-- **FR-B** (2): FR-B3, FR-B8
-- **FR-C** (2): FR-C7, FR-C8
-- **FR-D** (6): FR-D1, FR-D2, FR-D3, FR-D5, FR-D7, FR-D8
-- **FR-E** (6): FR-E1, FR-E2, FR-E3, FR-E4, FR-E6, FR-E8
-- **FR-G** (2): FR-G1, FR-G6
-- **FR-H** (3): FR-H1, FR-H5, FR-H7
-- **FR-J** (7): FR-J1, FR-J2, FR-J3, FR-J4, FR-J5, FR-J7, FR-J8
-- **FR-K** (2): FR-K4, FR-K5
-- **NFR** (12): NFR-1, NFR-10, NFR-11, NFR-12, NFR-14, NFR-15, NFR-16, NFR-3, NFR-4, NFR-5, NFR-8, NFR-9
+- **blocked_by_open_question** (7): FR-C7, FR-D1, FR-D2, FR-H5, FR-H7, FR-K4, NFR-9
+- **deferred** (22): FR-A3, FR-A4, FR-A6, FR-B3, FR-B8, FR-C8, FR-D3, FR-D5, FR-D7, FR-D8, FR-E1, FR-E2, FR-E3, FR-E4, FR-E8, FR-G1, FR-G6, NFR-1, NFR-11, NFR-4, NFR-5, NFR-8
+- **out_of_scope_phase_one** (7): FR-J1, FR-J2, FR-J3, FR-J4, FR-J5, FR-J7, FR-J8
+- **process_control** (8): FR-E6, FR-H1, FR-K5, NFR-10, NFR-12, NFR-14, NFR-15, NFR-16
+
+### Unexplained unrealized requirements
+
+None.
+
+The full evidence, owner, deadline, and follow-up for each reviewed requirement is validated from `decisions/coverage-dispositions.json`.
 
 ## Q1 — Question source coverage
 
@@ -93,4 +94,4 @@ Named source open questions covered exactly once: 43/43.
 Anomalies: none
 
 ---
-_Checks run: 8 · REVIEW: none_
+_Checks run: 9 · REVIEW: none_
