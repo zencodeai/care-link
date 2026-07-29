@@ -1,0 +1,8 @@
+{
+  "schema_version": "1.0.0",
+  "layer": "implementation_conformance",
+  "status": "not_assessed",
+  "reason": "No runtime implementation is present in this repository, so component conformance has not been assessed.",
+  "implementation_inventory": [],
+  "evidence": []
+}

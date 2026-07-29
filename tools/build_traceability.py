@@ -40,6 +40,10 @@ invariant_tests = {
     entry["invariant"]: entry
     for entry in test_index["invariants"]
 }
+assurance = json.loads(
+    (ROOT / "generated" / "assurance" / "assurance-status.json").read_text()
+)
+assurance_by_invariant = assurance["invariant_evidence"]
 
 isreq = lambda x: x in req
 order_inv = lambda i: int(i.split("-")[1])
@@ -83,16 +87,17 @@ w(f"Layers: {len(req)} requirements, {len(inv)} invariants, {len(elem)} elements
 w()
 w("## 1. Invariant end-to-end (source → invariant → enforcers → tests)")
 w()
-w("| INV | Title | Requirements | Elements | Contracts | Data | Generated test | Verification |")
-w("|---|---|---|---|---|---|---|---|")
+w("| INV | Title | Requirements | Elements | Contracts | Data | Generated test | Strongest evidence | Verification |")
+w("|---|---|---|---|---|---|---|---|---|")
 for iid in sorted(inv, key=order_inv):
     i = inv[iid]
     reqs = [r for r in i.get("traces_to", []) if isreq(r)]
     test = invariant_tests[iid]
+    evidence = assurance_by_invariant[iid]
     test_ref = test["test_program"] or f"harness required ({test['coverage']})"
     w(f"| {iid} | {i['title'][:44]} | {j(reqs)} | {j(i['participating_elements'])} "
       f"| {j(i_con.get(iid, []))} | {j(i_dat.get(iid, []))} | {test_ref} "
-      f"| {j(i['verification']['method'])} |")
+      f"| {evidence['strongest_evidence']} | {j(i['verification']['method'])} |")
 w()
 w("## 2. Requirement realization")
 w()
@@ -130,6 +135,11 @@ matrix = {
         "generated_test": invariant_tests[iid]["test_program"],
         "test_manifest": f"generated/tests/invariants/{iid}/manifest.json",
         "test_coverage": invariant_tests[iid]["coverage"],
+        "strongest_evidence": assurance_by_invariant[iid]["strongest_evidence"],
+        "predicate_status": assurance_by_invariant[iid]["predicate_status"],
+        "implementation_status": assurance_by_invariant[iid]["implementation_status"],
+        "environment_status": assurance_by_invariant[iid]["environment_status"],
+        "residual_status": assurance_by_invariant[iid]["residual_status"],
     } for iid in sorted(inv, key=order_inv)},
     "requirements": {r: {
         "invariants": sorted(r_inv.get(r, [])),

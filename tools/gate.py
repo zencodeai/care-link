@@ -39,6 +39,8 @@ def run(script, *args):
 fail, warn = [], []
 
 # 1. registry + questions validators (exit 0 required)
+print("A. MODEL VALIDATION")
+print("=" * 60)
 validators = (
     ("validate_registry.py", ()),
     ("validate_questions.py", ()),
@@ -65,16 +67,6 @@ bad = [pathlib.Path(f).name for f in glob.glob(str(ROOT / "model/requirements/*.
 print(f"[{'PASS' if not bad else 'FAIL'}] requirements schema ({len(bad)} invalid)")
 if bad: fail.append(f"requirements schema: {bad}")
 
-# 2b. execute every indexed generated invariant predicate/core test.
-code, out = run("run_invariant_tests.py")
-print(f"[{'PASS' if code == 0 else 'FAIL'}] generated invariant tests")
-if code != 0:
-    fail.append("generated invariant tests")
-    print("\n".join("      " + line for line in out.strip().splitlines()))
-else:
-    for line in out.strip().splitlines():
-        print(f"      {line}")
-
 # 3. coverage audit -> parse its in-memory report without writing generated/
 code, report = run("coverage_report.py", "--no-write")
 if code != 0:
@@ -100,10 +92,67 @@ if code != 0:
     fail.append("generated artifact drift")
     print("\n".join("      " + line for line in out.strip().splitlines()))
 
+# 5. Execute predicate/core fixtures separately from model validation.
+print()
+print("B. GENERATED PREDICATE CONFORMANCE")
+print("=" * 60)
+code, out = run("run_invariant_tests.py")
+print(f"[{'PASS' if code == 0 else 'FAIL'}] generated invariant predicate/core tests")
+if code != 0:
+    fail.append("generated invariant tests")
+    print("\n".join("      " + line for line in out.strip().splitlines()))
+else:
+    for line in out.strip().splitlines():
+        print(f"      {line}")
+
+# 6. Report higher assurance layers without treating NOT ASSESSED as PASS or FAIL.
+assurance_path = ROOT / "generated" / "assurance" / "assurance-status.json"
+try:
+    assurance = json.loads(assurance_path.read_text())
+    assurance_schema = json.loads((ROOT / "tools" / "assurance_status.schema.json").read_text())
+    assurance_errors = list(_D(assurance_schema).iter_errors(assurance))
+except (OSError, json.JSONDecodeError) as error:
+    assurance = None
+    assurance_errors = [error]
+if assurance_errors:
+    fail.append("assurance report")
+    print("[FAIL] generated assurance report is missing or invalid")
+
+def assurance_layer(name, heading):
+    print()
+    print(heading)
+    print("=" * 60)
+    if assurance is None or assurance_errors:
+        print("INVALID — generated assurance report unavailable")
+        return
+    value = assurance["layers"][name]
+    print(f"{value['status'].upper()} — evidence level: {value['evidence_level']}")
+    print(value["proves"])
+    print(f"Does not prove: {value['does_not_prove']}")
+
+assurance_layer("implementation_conformance", "C. IMPLEMENTATION CONFORMANCE")
+assurance_layer("environment_assurance", "D. ENVIRONMENT ASSURANCE")
+
+print()
+print("E. RELEASE ELIGIBILITY")
+print("=" * 60)
+if assurance is None or assurance_errors:
+    print("INVALID — release ceiling unavailable")
+else:
+    model_status = assurance["layers"]["model_validation"]["status"]
+    predicate_status = assurance["layers"]["predicate_conformance"]["status"]
+    if model_status != "pass" or predicate_status != "pass":
+        fail.append("assurance layer inconsistency")
+    print(f"RELEASE CEILING: {assurance['release_ceiling'].upper()}")
+    print(assurance["layers"]["release_eligibility"]["does_not_prove"])
+
 print("-" * 60)
 if warn:
     print(f"WARNINGS (non-blocking): {warn}")
 if fail:
-    print(f"GATE BLOCKED — {len(fail)} hard failure(s): {fail}")
+    print(f"MODEL GATE BLOCKED — {len(fail)} hard failure(s): {fail}")
     sys.exit(1)
-print("GATE PASSED — all hard checks green" + (f" ({len(warn)} warning(s))" if warn else ""))
+print("MODEL GATE PASSED — model validation and predicate conformance are green"
+      + (f" ({len(warn)} warning(s))" if warn else ""))
+print("This does not establish implementation safety, environment assurance, pilot "
+      "eligibility, production readiness, or approval for real users.")

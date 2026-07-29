@@ -29,6 +29,7 @@ agreement** — read it before changing anything; where the two differ, `CLAUDE.
 | `model/questions/` | 53-node Open Questions register (Q / AQ / P1Q + parameters) | Hand-authored |
 | `model/policies/` | 5 PDP policy nodes (triage, escalation, consent, disclosure, tool-auth) — governed, stub content (§1.4) | Hand-authored (governed) |
 | `model/bindings/` | 8 technology bindings, unbound until P1Q-1/2/3 close (the only technology-aware layer, §4) | Hand-authored |
+| `evidence/` | Version-bound implementation and environment evidence registries (currently `not_assessed`) | Hand-authored evidence index |
 | `decisions/` | ADRs and change-class records (append-only) + templates | Append-only |
 | `tools/` | Generators, validators, the gate | Hand-authored |
 | `generated/` | Machine-only outputs (coverage, traceability, diagrams, invariant tests, operations log) | **Generated — never hand-edit** |
@@ -66,7 +67,7 @@ or narrowing one is a stop-and-ask change.
 
 Changes are classified **C0–C3** (HLD §10.2); C3 touches triage logic, thresholds,
 consent, disclosure, emergency workflow, tool permissions, or triage features. Decisions
-and findings live in `decisions/` as append-only ADRs (10 so far), using the templates in
+and findings live in `decisions/` as append-only ADRs (11 so far), using the templates in
 that folder. Open questions stay visible in `model/questions/` with a "needed by" phase;
 closing one requires a decision record, not an edit.
 
@@ -81,6 +82,12 @@ the coverage audit, all generated invariant predicate tests, and a side-effect-f
 regeneration in a temporary replica. It exits non-zero on any hard failure or
 generated-file drift.
 
+The result is deliberately layered. A passing **model gate** establishes model validity
+and generated predicate-fixture conformance only. It does not establish implementation
+safety, deployed-environment assurance, pilot eligibility, production readiness, or
+approval for real users. The current implementation and environment layers are
+`not_assessed`, and the mechanically supported release ceiling is `demo_model_only`.
+
 | Tool | Role |
 |---|---|
 | `validate_registry.py` | Element/invariant schema + reciprocal cross-references |
@@ -93,6 +100,7 @@ generated-file drift.
 | `validate_dispositions.py` | Requirement-disposition schema, references, and realization-state consistency |
 | `build_invariant_tests.py` | Generates manifests for all 16 invariants and executable predicate/core tests where supported |
 | `run_invariant_tests.py` | Runs the indexed generated suite and reports harness/residual obligations separately |
+| `build_assurance_report.py` | Separates model, predicate, component, environment, and release evidence into explicit statuses |
 | `coverage_report.py` | Source-vs-model consistency, realization coverage, and unexplained-requirement gate |
 | `build_registry.py` / `build_questions.py` / `extract_nfr_requirements.py` | Generators for the model nodes |
 | `build_diagrams.py` / `build_traceability.py` | Generated views (diagrams, traceability matrix) |
@@ -119,6 +127,8 @@ chmod +x .githooks/pre-commit
 - `generated/tests/invariants/` — per-invariant manifests, fixtures, and executable
   predicate/core tests. A passing core does not discharge a declared runtime harness
   or residual claim.
+- `generated/assurance/` — machine-readable and human-readable assurance status,
+  release ceiling, evidence levels, constraints, and explicit unsupported claims.
 - `generated/traceability/operations-log.md` — model change history (derived from git).
 
 ## The working loop (making a change)

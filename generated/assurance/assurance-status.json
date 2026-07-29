@@ -1,0 +1,288 @@
+{
+  "schema_version": "1.0.0",
+  "overall_status": "model_and_predicate_checks_passed",
+  "release_ceiling": "demo_model_only",
+  "layers": {
+    "model_validation": {
+      "status": "pass",
+      "evidence_level": "model_structure",
+      "evidence": [
+        "validate_registry.py",
+        "validate_questions.py",
+        "validate_authority.py",
+        "validate_contracts.py",
+        "validate_data.py",
+        "validate_policies.py",
+        "validate_bindings.py",
+        "validate_dispositions.py",
+        "coverage_report.py",
+        "requirements schema"
+      ],
+      "proves": "The authored model is source-faithful, schema-valid, type-consistent, and trace-consistent.",
+      "does_not_prove": "It does not prove that any runtime component or deployment implements the model."
+    },
+    "predicate_conformance": {
+      "status": "pass",
+      "evidence_level": "predicate_fixture",
+      "evidence": [
+        "[PASS] INV-2 PASS: 1 positive + 7 negative cases",
+        "[PASS] INV-4 PASS: 1 positive + 5 negative cases",
+        "[PASS] INV-5 PASS: 1 positive + 1 negative cases",
+        "[PASS] INV-6 PASS: 1 positive + 7 negative cases",
+        "[PASS] INV-7 PASS: 2 positive + 6 negative cases",
+        "[PASS] INV-10 PASS: 1 positive + 3 negative cases",
+        "[PASS] INV-11 PASS: 2 positive + 9 negative cases",
+        "[PASS] INV-12 PASS: 2 positive + 3 negative cases",
+        "[PASS] INV-15 PASS: 1 positive + 4 negative cases"
+      ],
+      "proves": "Generated fixtures conform to the encoded formal predicate evaluators.",
+      "does_not_prove": "Fixture conformance is not component, integration, runtime, or environment conformance."
+    },
+    "implementation_conformance": {
+      "status": "not_assessed",
+      "evidence_level": "none",
+      "evidence": [],
+      "proves": "No implementation-conformance result has been established.",
+      "does_not_prove": "It does not establish deployed-environment behavior or release approval."
+    },
+    "environment_assurance": {
+      "status": "not_assessed",
+      "evidence_level": "none",
+      "evidence": [],
+      "proves": "No environment-assurance result has been established.",
+      "does_not_prove": "It does not establish pilot or production approval."
+    },
+    "release_eligibility": {
+      "status": "blocked",
+      "evidence_level": "model_structure",
+      "evidence": [
+        "CLAUDE.md §0",
+        "model policy content classes",
+        "model binding states"
+      ],
+      "proves": "The strongest mechanically supported ceiling is demo_model_only.",
+      "does_not_prove": "It does not authorize pilot, production, real users, or real crisis data."
+    }
+  },
+  "invariant_evidence": {
+    "INV-1": {
+      "strongest_evidence": "model_structure",
+      "predicate_status": "not_executable",
+      "implementation_status": "not_assessed",
+      "environment_status": "not_assessed",
+      "test_program": null,
+      "residual_status": "residual_not_proven"
+    },
+    "INV-2": {
+      "strongest_evidence": "predicate_fixture",
+      "predicate_status": "pass",
+      "implementation_status": "not_assessed",
+      "environment_status": "not_assessed",
+      "test_program": "generated/tests/invariants/INV-2/test_inv_2.py",
+      "residual_status": "none"
+    },
+    "INV-3": {
+      "strongest_evidence": "model_structure",
+      "predicate_status": "not_executable",
+      "implementation_status": "not_assessed",
+      "environment_status": "not_assessed",
+      "test_program": null,
+      "residual_status": "residual_not_proven"
+    },
+    "INV-4": {
+      "strongest_evidence": "predicate_fixture",
+      "predicate_status": "pass",
+      "implementation_status": "not_assessed",
+      "environment_status": "not_assessed",
+      "test_program": "generated/tests/invariants/INV-4/test_inv_4.py",
+      "residual_status": "none"
+    },
+    "INV-5": {
+      "strongest_evidence": "predicate_fixture",
+      "predicate_status": "pass",
+      "implementation_status": "not_assessed",
+      "environment_status": "not_assessed",
+      "test_program": "generated/tests/invariants/INV-5/test_inv_5.py",
+      "residual_status": "harness_required"
+    },
+    "INV-6": {
+      "strongest_evidence": "predicate_fixture",
+      "predicate_status": "pass",
+      "implementation_status": "not_assessed",
+      "environment_status": "not_assessed",
+      "test_program": "generated/tests/invariants/INV-6/test_inv_6.py",
+      "residual_status": "none"
+    },
+    "INV-7": {
+      "strongest_evidence": "predicate_fixture",
+      "predicate_status": "pass",
+      "implementation_status": "not_assessed",
+      "environment_status": "not_assessed",
+      "test_program": "generated/tests/invariants/INV-7/test_inv_7.py",
+      "residual_status": "none"
+    },
+    "INV-8": {
+      "strongest_evidence": "model_structure",
+      "predicate_status": "not_executable",
+      "implementation_status": "not_assessed",
+      "environment_status": "not_assessed",
+      "test_program": null,
+      "residual_status": "harness_required"
+    },
+    "INV-9": {
+      "strongest_evidence": "model_structure",
+      "predicate_status": "not_executable",
+      "implementation_status": "not_assessed",
+      "environment_status": "not_assessed",
+      "test_program": null,
+      "residual_status": "harness_required"
+    },
+    "INV-10": {
+      "strongest_evidence": "predicate_fixture",
+      "predicate_status": "pass",
+      "implementation_status": "not_assessed",
+      "environment_status": "not_assessed",
+      "test_program": "generated/tests/invariants/INV-10/test_inv_10.py",
+      "residual_status": "none"
+    },
+    "INV-11": {
+      "strongest_evidence": "predicate_fixture",
+      "predicate_status": "pass",
+      "implementation_status": "not_assessed",
+      "environment_status": "not_assessed",
+      "test_program": "generated/tests/invariants/INV-11/test_inv_11.py",
+      "residual_status": "none"
+    },
+    "INV-12": {
+      "strongest_evidence": "predicate_fixture",
+      "predicate_status": "pass",
+      "implementation_status": "not_assessed",
+      "environment_status": "not_assessed",
+      "test_program": "generated/tests/invariants/INV-12/test_inv_12.py",
+      "residual_status": "none"
+    },
+    "INV-13": {
+      "strongest_evidence": "model_structure",
+      "predicate_status": "not_executable",
+      "implementation_status": "not_assessed",
+      "environment_status": "not_assessed",
+      "test_program": null,
+      "residual_status": "harness_required"
+    },
+    "INV-14": {
+      "strongest_evidence": "model_structure",
+      "predicate_status": "not_executable",
+      "implementation_status": "not_assessed",
+      "environment_status": "not_assessed",
+      "test_program": null,
+      "residual_status": "residual_not_proven"
+    },
+    "INV-15": {
+      "strongest_evidence": "predicate_fixture",
+      "predicate_status": "pass",
+      "implementation_status": "not_assessed",
+      "environment_status": "not_assessed",
+      "test_program": "generated/tests/invariants/INV-15/test_inv_15.py",
+      "residual_status": "none"
+    },
+    "INV-16": {
+      "strongest_evidence": "model_structure",
+      "predicate_status": "not_executable",
+      "implementation_status": "not_assessed",
+      "environment_status": "not_assessed",
+      "test_program": null,
+      "residual_status": "residual_not_proven"
+    }
+  },
+  "constraints": {
+    "stub_policies": [
+      "PL-CONSENT",
+      "PL-DISCLOSURE",
+      "PL-ESCALATION",
+      "PL-TOOL-AUTH",
+      "PL-TRIAGE"
+    ],
+    "unbound_bindings": [
+      "BND-CAPABILITY-TOKENS",
+      "BND-INFERENCE",
+      "BND-MESH-AUTHZ",
+      "BND-NETWORK-POLICY",
+      "BND-POLICY-ENGINE",
+      "BND-RESIDENCY",
+      "BND-SIGNING",
+      "BND-STORES"
+    ],
+    "open_invariant_parameters": [
+      "AQ-3",
+      "AQ-7",
+      "FR-I3 youth rules pending legal review",
+      "P1Q-12",
+      "P1Q-4"
+    ],
+    "person_data": "synthetic_only",
+    "real_user_use": "prohibited",
+    "machine_emergency_contact": "absent"
+  },
+  "non_claims": [
+    {
+      "claim": "implementation_conformant",
+      "status": "unsupported",
+      "reason": "No passing version-bound component-test evidence is registered."
+    },
+    {
+      "claim": "contracts_enforced_by_implementation",
+      "status": "unsupported",
+      "reason": "Generated predicate fixtures are not implementation contract tests."
+    },
+    {
+      "claim": "all_prohibitions_enforced_by_implementation",
+      "status": "unsupported",
+      "reason": "No runtime component prohibition evidence is registered."
+    },
+    {
+      "claim": "deployed_network_satisfies_INV-5",
+      "status": "unsupported",
+      "reason": "No version-bound deployed network probe evidence is registered."
+    },
+    {
+      "claim": "fallback_independence_demonstrated",
+      "status": "unsupported",
+      "reason": "No destructive fallback-independence drill evidence is registered."
+    },
+    {
+      "claim": "kill_switch_timing_demonstrated",
+      "status": "unsupported",
+      "reason": "No timed kill-switch drill evidence is registered."
+    },
+    {
+      "claim": "deterministic_replay_demonstrated",
+      "status": "unsupported",
+      "reason": "No runtime replay-harness evidence is registered."
+    },
+    {
+      "claim": "pilot_ready",
+      "status": "unsupported",
+      "reason": "Pilot eligibility criteria and required approvals are not satisfied."
+    },
+    {
+      "claim": "production_ready",
+      "status": "unsupported",
+      "reason": "Production eligibility criteria and required approvals are not satisfied."
+    },
+    {
+      "claim": "approved_for_real_users",
+      "status": "unsupported",
+      "reason": "Phase One is explicitly restricted to a synthetic demo model."
+    },
+    {
+      "claim": "approved_for_real_crisis_data",
+      "status": "unsupported",
+      "reason": "Person-related data is restricted to synthetic data in Phase One."
+    },
+    {
+      "claim": "emergency_integration_approved",
+      "status": "unsupported",
+      "reason": "Machine-initiated emergency contact is absent by design."
+    }
+  ]
+}

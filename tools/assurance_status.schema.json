@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://care-link.example/schemas/assurance-status.schema.json",
+  "title": "CARE-Link generated assurance status",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "overall_status",
+    "release_ceiling",
+    "layers",
+    "invariant_evidence",
+    "constraints",
+    "non_claims"
+  ],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "overall_status": {
+      "enum": ["model_and_predicate_checks_passed", "checks_failed"]
+    },
+    "release_ceiling": {
+      "enum": ["model_only", "demo_model_only", "demo_implementation", "pilot", "production"]
+    },
+    "layers": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "model_validation",
+        "predicate_conformance",
+        "implementation_conformance",
+        "environment_assurance",
+        "release_eligibility"
+      ],
+      "properties": {
+        "model_validation": {"$ref": "#/$defs/layer"},
+        "predicate_conformance": {"$ref": "#/$defs/layer"},
+        "implementation_conformance": {"$ref": "#/$defs/layer"},
+        "environment_assurance": {"$ref": "#/$defs/layer"},
+        "release_eligibility": {"$ref": "#/$defs/layer"}
+      }
+    },
+    "invariant_evidence": {
+      "type": "object",
+      "additionalProperties": {"$ref": "#/$defs/invariantEvidence"}
+    },
+    "constraints": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "stub_policies",
+        "unbound_bindings",
+        "open_invariant_parameters",
+        "person_data",
+        "real_user_use",
+        "machine_emergency_contact"
+      ],
+      "properties": {
+        "stub_policies": {"type": "array", "items": {"type": "string"}},
+        "unbound_bindings": {"type": "array", "items": {"type": "string"}},
+        "open_invariant_parameters": {"type": "array", "items": {"type": "string"}},
+        "person_data": {"const": "synthetic_only"},
+        "real_user_use": {"const": "prohibited"},
+        "machine_emergency_contact": {"const": "absent"}
+      }
+    },
+    "non_claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["claim", "status", "reason"],
+        "properties": {
+          "claim": {"type": "string", "minLength": 2},
+          "status": {"const": "unsupported"},
+          "reason": {"type": "string", "minLength": 15}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "layer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "evidence_level", "evidence", "proves", "does_not_prove"],
+      "properties": {
+        "status": {
+          "enum": ["pass", "fail", "not_assessed", "evidence_missing", "not_applicable", "blocked"]
+        },
+        "evidence_level": {
+          "enum": [
+            "none",
+            "model_structure",
+            "predicate_fixture",
+            "component_test",
+            "runtime_harness",
+            "environment_drill",
+            "human_approval"
+          ]
+        },
+        "evidence": {"type": "array", "items": {"type": "string"}},
+        "proves": {"type": "string", "minLength": 10},
+        "does_not_prove": {"type": "string", "minLength": 10}
+      }
+    },
+    "invariantEvidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "strongest_evidence",
+        "predicate_status",
+        "implementation_status",
+        "environment_status",
+        "test_program",
+        "residual_status"
+      ],
+      "properties": {
+        "strongest_evidence": {
+          "enum": ["model_structure", "predicate_fixture", "component_test", "runtime_harness", "environment_drill"]
+        },
+        "predicate_status": {"enum": ["pass", "not_executable"]},
+        "implementation_status": {"enum": ["pass", "fail", "not_assessed", "evidence_missing", "not_applicable", "blocked"]},
+        "environment_status": {"enum": ["pass", "fail", "not_assessed", "evidence_missing", "not_applicable", "blocked"]},
+        "test_program": {"type": ["string", "null"]},
+        "residual_status": {"enum": ["none", "harness_required", "residual_not_proven"]}
+      }
+    }
+  }
+}

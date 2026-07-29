@@ -15,15 +15,18 @@ import sys
 import tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-COPY_ENTRIES = ("docs", "model", "tools", "decisions", "generated", ".git", "CLAUDE.md")
+COPY_ENTRIES = (
+    "docs", "model", "tools", "decisions", "evidence", "generated", ".git", "CLAUDE.md"
+)
 GENERATORS = (
     ("validate_authority.py",),
     ("coverage_report.py",),
     ("build_invariant_tests.py",),
     ("build_diagrams.py",),
+    ("build_assurance_report.py",),
     ("build_traceability.py",),
 )
-OPERATIONS_INPUTS = ("model", "decisions", "tools", "docs/source", "CLAUDE.md")
+OPERATIONS_INPUTS = ("model", "decisions", "evidence", "tools", "docs/source", "CLAUDE.md")
 
 
 def files_under(root: pathlib.Path) -> dict[str, pathlib.Path]:

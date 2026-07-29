@@ -12,6 +12,7 @@ COMMANDS = (
     "coverage_report.py",
     "build_invariant_tests.py",
     "build_diagrams.py",
+    "build_assurance_report.py",
     "build_traceability.py",
     "operations_digest.py",
 )

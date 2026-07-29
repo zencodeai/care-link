@@ -1,0 +1,8 @@
+{
+  "schema_version": "1.0.0",
+  "layer": "environment_assurance",
+  "status": "not_assessed",
+  "reason": "No deployed CARE-Link environment is registered, so runtime and environment assurance have not been assessed.",
+  "deployment_identity": null,
+  "evidence": []
+}

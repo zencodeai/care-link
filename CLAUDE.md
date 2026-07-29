@@ -57,6 +57,7 @@ defect even when it makes the build pass.
 | `model/elements/` | Hand-authored | One file per node. Your main working surface. |
 | `model/data/` | Hand-authored | Data classes, purposes, retention, prohibited fields. |
 | `model/bindings/` | Hand-authored | The **only** technology-aware layer. See §4. |
+| `evidence/` | Hand-authored evidence index | Version-bound implementation/environment results; absence is `not_assessed`, never pass. |
 | `generated/` | **Machine-only** | Never hand-edit. CI asserts no drift. |
 | `tools/` | Hand-authored | Generators, validators, drift check. |
 | `decisions/` | Append-only | ADRs and change-class records. Never rewrite history. |

@@ -32,7 +32,12 @@
       ],
       "generated_test": null,
       "test_manifest": "generated/tests/invariants/INV-1/manifest.json",
-      "test_coverage": "residual_not_proven"
+      "test_coverage": "residual_not_proven",
+      "strongest_evidence": "model_structure",
+      "predicate_status": "not_executable",
+      "implementation_status": "not_assessed",
+      "environment_status": "not_assessed",
+      "residual_status": "residual_not_proven"
     },
     "INV-2": {
       "requirements": [
@@ -65,7 +70,12 @@
       ],
       "generated_test": "generated/tests/invariants/INV-2/test_inv_2.py",
       "test_manifest": "generated/tests/invariants/INV-2/manifest.json",
-      "test_coverage": "full_executable_predicate"
+      "test_coverage": "full_executable_predicate",
+      "strongest_evidence": "predicate_fixture",
+      "predicate_status": "pass",
+      "implementation_status": "not_assessed",
+      "environment_status": "not_assessed",
+      "residual_status": "none"
     },
     "INV-3": {
       "requirements": [
@@ -93,7 +103,12 @@
       ],
       "generated_test": null,
       "test_manifest": "generated/tests/invariants/INV-3/manifest.json",
-      "test_coverage": "residual_not_proven"
+      "test_coverage": "residual_not_proven",
+      "strongest_evidence": "model_structure",
+      "predicate_status": "not_executable",
+      "implementation_status": "not_assessed",
+      "environment_status": "not_assessed",
+      "residual_status": "residual_not_proven"
     },
     "INV-4": {
       "requirements": [
@@ -116,7 +131,12 @@
       ],
       "generated_test": "generated/tests/invariants/INV-4/test_inv_4.py",
       "test_manifest": "generated/tests/invariants/INV-4/manifest.json",
-      "test_coverage": "full_executable_predicate"
+      "test_coverage": "full_executable_predicate",
+      "strongest_evidence": "predicate_fixture",
+      "predicate_status": "pass",
+      "implementation_status": "not_assessed",
+      "environment_status": "not_assessed",
+      "residual_status": "none"
     },
     "INV-5": {
       "requirements": [
@@ -138,7 +158,12 @@
       ],
       "generated_test": "generated/tests/invariants/INV-5/test_inv_5.py",
       "test_manifest": "generated/tests/invariants/INV-5/manifest.json",
-      "test_coverage": "executable_core_harness_required"
+      "test_coverage": "executable_core_harness_required",
+      "strongest_evidence": "predicate_fixture",
+      "predicate_status": "pass",
+      "implementation_status": "not_assessed",
+      "environment_status": "not_assessed",
+      "residual_status": "harness_required"
     },
     "INV-6": {
       "requirements": [
@@ -167,7 +192,12 @@
       ],
       "generated_test": "generated/tests/invariants/INV-6/test_inv_6.py",
       "test_manifest": "generated/tests/invariants/INV-6/manifest.json",
-      "test_coverage": "full_executable_predicate"
+      "test_coverage": "full_executable_predicate",
+      "strongest_evidence": "predicate_fixture",
+      "predicate_status": "pass",
+      "implementation_status": "not_assessed",
+      "environment_status": "not_assessed",
+      "residual_status": "none"
     },
     "INV-7": {
       "requirements": [
@@ -191,7 +221,12 @@
       ],
       "generated_test": "generated/tests/invariants/INV-7/test_inv_7.py",
       "test_manifest": "generated/tests/invariants/INV-7/manifest.json",
-      "test_coverage": "full_executable_predicate"
+      "test_coverage": "full_executable_predicate",
+      "strongest_evidence": "predicate_fixture",
+      "predicate_status": "pass",
+      "implementation_status": "not_assessed",
+      "environment_status": "not_assessed",
+      "residual_status": "none"
     },
     "INV-8": {
       "requirements": [
@@ -210,7 +245,12 @@
       ],
       "generated_test": null,
       "test_manifest": "generated/tests/invariants/INV-8/manifest.json",
-      "test_coverage": "harness_required"
+      "test_coverage": "harness_required",
+      "strongest_evidence": "model_structure",
+      "predicate_status": "not_executable",
+      "implementation_status": "not_assessed",
+      "environment_status": "not_assessed",
+      "residual_status": "harness_required"
     },
     "INV-9": {
       "requirements": [
@@ -229,7 +269,12 @@
       ],
       "generated_test": null,
       "test_manifest": "generated/tests/invariants/INV-9/manifest.json",
-      "test_coverage": "harness_required"
+      "test_coverage": "harness_required",
+      "strongest_evidence": "model_structure",
+      "predicate_status": "not_executable",
+      "implementation_status": "not_assessed",
+      "environment_status": "not_assessed",
+      "residual_status": "harness_required"
     },
     "INV-10": {
       "requirements": [
@@ -248,7 +293,12 @@
       ],
       "generated_test": "generated/tests/invariants/INV-10/test_inv_10.py",
       "test_manifest": "generated/tests/invariants/INV-10/manifest.json",
-      "test_coverage": "full_executable_predicate"
+      "test_coverage": "full_executable_predicate",
+      "strongest_evidence": "predicate_fixture",
+      "predicate_status": "pass",
+      "implementation_status": "not_assessed",
+      "environment_status": "not_assessed",
+      "residual_status": "none"
     },
     "INV-11": {
       "requirements": [
@@ -267,7 +317,12 @@
       ],
       "generated_test": "generated/tests/invariants/INV-11/test_inv_11.py",
       "test_manifest": "generated/tests/invariants/INV-11/manifest.json",
-      "test_coverage": "full_executable_predicate"
+      "test_coverage": "full_executable_predicate",
+      "strongest_evidence": "predicate_fixture",
+      "predicate_status": "pass",
+      "implementation_status": "not_assessed",
+      "environment_status": "not_assessed",
+      "residual_status": "none"
     },
     "INV-12": {
       "requirements": [
@@ -286,7 +341,12 @@
       ],
       "generated_test": "generated/tests/invariants/INV-12/test_inv_12.py",
       "test_manifest": "generated/tests/invariants/INV-12/manifest.json",
-      "test_coverage": "full_executable_predicate"
+      "test_coverage": "full_executable_predicate",
+      "strongest_evidence": "predicate_fixture",
+      "predicate_status": "pass",
+      "implementation_status": "not_assessed",
+      "environment_status": "not_assessed",
+      "residual_status": "none"
     },
     "INV-13": {
       "requirements": [
@@ -309,7 +369,12 @@
       ],
       "generated_test": null,
       "test_manifest": "generated/tests/invariants/INV-13/manifest.json",
-      "test_coverage": "harness_required"
+      "test_coverage": "harness_required",
+      "strongest_evidence": "model_structure",
+      "predicate_status": "not_executable",
+      "implementation_status": "not_assessed",
+      "environment_status": "not_assessed",
+      "residual_status": "harness_required"
     },
     "INV-14": {
       "requirements": [
@@ -331,7 +396,12 @@
       ],
       "generated_test": null,
       "test_manifest": "generated/tests/invariants/INV-14/manifest.json",
-      "test_coverage": "residual_not_proven"
+      "test_coverage": "residual_not_proven",
+      "strongest_evidence": "model_structure",
+      "predicate_status": "not_executable",
+      "implementation_status": "not_assessed",
+      "environment_status": "not_assessed",
+      "residual_status": "residual_not_proven"
     },
     "INV-15": {
       "requirements": [
@@ -348,7 +418,12 @@
       ],
       "generated_test": "generated/tests/invariants/INV-15/test_inv_15.py",
       "test_manifest": "generated/tests/invariants/INV-15/manifest.json",
-      "test_coverage": "full_executable_predicate"
+      "test_coverage": "full_executable_predicate",
+      "strongest_evidence": "predicate_fixture",
+      "predicate_status": "pass",
+      "implementation_status": "not_assessed",
+      "environment_status": "not_assessed",
+      "residual_status": "none"
     },
     "INV-16": {
       "requirements": [
@@ -370,7 +445,12 @@
       ],
       "generated_test": null,
       "test_manifest": "generated/tests/invariants/INV-16/manifest.json",
-      "test_coverage": "residual_not_proven"
+      "test_coverage": "residual_not_proven",
+      "strongest_evidence": "model_structure",
+      "predicate_status": "not_executable",
+      "implementation_status": "not_assessed",
+      "environment_status": "not_assessed",
+      "residual_status": "residual_not_proven"
     }
   },
   "requirements": {
