@@ -109,13 +109,16 @@ approval for real users. The current implementation and environment layers are
 | `check_generated.py` | Rebuilds in a temporary replica and reports missing, unexpected, or modified artifacts without changing the working tree |
 
 A **pre-commit hook** (`.githooks/pre-commit`) runs the read-only gate and blocks the
-commit on any hard failure or stale generated view. Enable it once per clone:
+commit on any hard failure, stale generated view, or failed tooling unit test. Bootstrap
+the pinned local environment and enable the hook once per clone:
 
 ```bash
-pip3 install --user -r tools/requirements.txt   # gate needs jsonschema>=4.18
-git config core.hooksPath .githooks
-chmod +x .githooks/pre-commit
+./tools/setup-local.sh
 ```
+
+Continuous integration uses the same locked dependencies, model gate, and tooling unit
+suite on supported Python versions; local hooks are a fast feedback layer, not the
+sole enforcement mechanism.
 
 ## Generated views (regenerable, never hand-edited)
 

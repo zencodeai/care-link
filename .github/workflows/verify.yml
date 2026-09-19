@@ -1,0 +1,31 @@
+name: Verify model
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Gate and unit tests (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: tools/requirements.txt
+      - name: Install locked tooling dependencies
+        run: python -m pip install --requirement tools/requirements.txt
+      - name: Run release gate
+        run: python tools/gate.py
+      - name: Run tooling unit tests
+        run: python -m unittest discover -s tools/tests -v

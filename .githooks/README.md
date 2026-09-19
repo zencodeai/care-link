@@ -1,21 +1,19 @@
 # Git hooks
 
-Repo-tracked hooks that enforce the model gate at commit time. `core.hooksPath` is
-per-clone local config (not committed), so enable it **once per clone**:
+Repo-tracked hooks enforce the model gate and tooling unit suite at commit time.
+Bootstrap each clone once:
 
 ```bash
-pip3 install --user -r tools/requirements.txt   # the gate needs jsonschema>=4.18
-git config core.hooksPath .githooks
-chmod +x .githooks/pre-commit                    # git only runs hooks that are executable
+./tools/setup-local.sh
 ```
 
-Install the dependency into the **same `python3` the hook runs** (verify with
-`python3 -c "import jsonschema; print(jsonschema.__version__)"`). If macOS reports an
-"externally-managed-environment" error, either keep `--user` (usually allowed) or use
-a virtualenv whose `python3` is on the hook's PATH.
+The bootstrapper creates `.venv/`, installs the exact versions from
+`tools/requirements.txt`, configures `core.hooksPath`, and enables the hook. Override
+the interpreter only when needed, for example `PYTHON_BIN=python3.12
+./tools/setup-local.sh`.
 
-Once the file is committed with its executable bit set, other clones only need the
-`git config` line.
+The hook is tracked with its executable bit set; every clone still runs the bootstrapper
+once because the virtual environment and Git hook-path setting are local state.
 
 ## `pre-commit`
 
@@ -23,7 +21,8 @@ Once the file is committed with its executable bit set, other clones only need t
    completeness vs source, invariant verbatim fidelity, trace resolution, statement
    fidelity, question source coverage, generator execution, or generated-file drift)
    the commit is **blocked**. Modality (R3) is a warning, not a block.
-2. The gate rebuilds `generated/` in a temporary replica and compares exact paths and
+2. Runs the tooling `unittest` suite.
+3. The gate rebuilds `generated/` in a temporary replica and compares exact paths and
    bytes. It does not rewrite or stage the working tree. Run
    `python3 tools/regenerate.py` explicitly when artifacts need refreshing.
 

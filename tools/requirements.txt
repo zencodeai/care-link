@@ -1,4 +1,9 @@
-# Python dependencies for the CARE-Link model tooling (validators, gate, generators).
-# Install into the python3 that git's pre-commit hook runs under:
-#   pip3 install --user -r tools/requirements.txt
-jsonschema>=4.18
+# Locked Python dependencies for the CARE-Link model tooling.
+#
+# Regenerate deliberately after testing dependency updates across supported Python
+# versions; do not use an unbounded range for a release gate dependency.
+attrs==26.1.0
+jsonschema==4.26.0
+jsonschema-specifications==2025.9.1
+referencing==0.37.0
+rpds-py==2026.6.3

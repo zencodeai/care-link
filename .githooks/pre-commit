@@ -14,11 +14,24 @@ repo="$(git rev-parse --show-toplevel)"
 cd "$repo" || exit 1
 
 echo "pre-commit: running model gate (tools/gate.py)..."
-if ! python3 tools/gate.py; then
+PYTHON=".venv/bin/python"
+if [[ ! -x "$PYTHON" ]]; then
+  echo "ERROR: local tool environment is missing. Run: ./tools/setup-local.sh"
+  exit 1
+fi
+
+if ! "$PYTHON" tools/gate.py; then
   echo
   echo "ERROR: commit blocked - the model gate reported hard failures (see above)."
   echo "  Fix the model node / generator (never hand-edit generated/), then commit again."
   echo "  Emergency bypass only, with a recorded reason: git commit --no-verify"
+  exit 1
+fi
+
+echo "pre-commit: running tooling unit tests..."
+if ! "$PYTHON" -m unittest discover -s tools/tests -v; then
+  echo
+  echo "ERROR: commit blocked - tooling unit tests failed."
   exit 1
 fi
 
