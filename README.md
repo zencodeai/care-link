@@ -140,7 +140,8 @@ sole enforcement mechanism.
    to a source change.
 2. **Edit the model** (or its generator) — never a file in `generated/`.
 3. **Regenerate**: run `python3 tools/regenerate.py` after changing model inputs or
-   generators — the model is authoritative, artefacts are regenerated explicitly.
+   generators, and before every commit — the model is authoritative, artefacts are
+   regenerated explicitly and the operations log remains one commit behind HEAD.
 4. **Run the gate**: `python3 tools/gate.py` must be green.
 5. **Commit host-side.** The sandbox can't write git history, so commits are made on the
    host with the agent recorded as `Co-authored-by` (`AGENTS.md` §15). The pre-commit

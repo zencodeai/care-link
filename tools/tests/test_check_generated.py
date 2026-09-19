@@ -75,5 +75,19 @@ class GeneratorFailureTests(unittest.TestCase):
         self.assertIn("synthetic failure", error)
 
 
+class OperationsRevisionTests(unittest.TestCase):
+    def test_dirty_tree_uses_current_head_for_every_change(self):
+        result = mock.Mock(returncode=1)
+        with mock.patch.object(check_generated.subprocess, "run", return_value=result) as run:
+            self.assertEqual(check_generated.operations_revision(pathlib.Path("/repo")), "HEAD")
+        run.assert_called_once_with(["git", "-C", "/repo", "diff", "--quiet", "HEAD"])
+
+    def test_clean_tree_uses_parent_head(self):
+        clean = mock.Mock(returncode=0)
+        parent = mock.Mock(returncode=0)
+        with mock.patch.object(check_generated.subprocess, "run", side_effect=[clean, parent]):
+            self.assertEqual(check_generated.operations_revision(pathlib.Path("/repo")), "HEAD^")
+
+
 if __name__ == "__main__":
     unittest.main()

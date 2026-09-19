@@ -26,7 +26,6 @@ GENERATORS = (
     ("build_assurance_report.py",),
     ("build_traceability.py",),
 )
-OPERATIONS_INPUTS = ("model", "decisions", "evidence", "tools", "docs/source", "AGENTS.md")
 
 
 def files_under(root: pathlib.Path) -> dict[str, pathlib.Path]:
@@ -79,8 +78,15 @@ def run_command(repo: pathlib.Path, command: tuple[str, ...]) -> tuple[bool, str
 
 
 def operations_revision(repo: pathlib.Path) -> str:
+    """Return the history represented by a generated operations log.
+
+    A generated log committed with any change must represent the current HEAD so it
+    becomes exactly one commit behind after that commit. Check the entire working
+    tree: a workflow-only change still advances HEAD, even when it does not alter a
+    tracked model surface.
+    """
     dirty = subprocess.run(
-        ["git", "-C", str(repo), "diff", "--quiet", "HEAD", "--", *OPERATIONS_INPUTS]
+        ["git", "-C", str(repo), "diff", "--quiet", "HEAD"]
     ).returncode != 0
     if dirty:
         return "HEAD"
