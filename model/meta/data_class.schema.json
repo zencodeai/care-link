@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://care-link/model/meta/data_class.schema.json",
   "title": "CARE-Link Data Class",
-  "description": "Meta-schema for a hand-authored data-class node in model/data/, drawn from CARE-LINK-FRS-001 §8 (core entities + governance principles) and CARE-LINK-HLD-P1-001 §11 (Phase One data architecture). Captures each entity's attributes, sensitivity, purpose binding, retention, prohibited fields, and the invariants/contracts that touch it. Retention and other values that the source leaves [TBD] stay open — do not invent them (CLAUDE.md §12).",
+  "description": "Meta-schema for a hand-authored data-class node in model/data/, drawn from CARE-LINK-FRS-001 §8 (core entities + governance principles) and CARE-LINK-HLD-P1-001 §11 (Phase One data architecture). Captures each entity's attributes, sensitivity, purpose binding, retention, prohibited fields, and the invariants/contracts that touch it. Retention and other values that the source leaves [TBD] stay open — do not invent them (AGENTS.md §12).",
   "type": "object",
   "additionalProperties": false,
   "required": ["id", "schema_version", "name", "title", "sensitivity", "attributes", "purposes", "retention", "population", "source", "status"],

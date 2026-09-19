@@ -16,7 +16,7 @@ import tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 COPY_ENTRIES = (
-    "docs", "model", "tools", "decisions", "evidence", "generated", ".git", "CLAUDE.md"
+    "docs", "model", "tools", "decisions", "evidence", "generated", ".git", "AGENTS.md"
 )
 GENERATORS = (
     ("validate_authority.py",),
@@ -26,7 +26,7 @@ GENERATORS = (
     ("build_assurance_report.py",),
     ("build_traceability.py",),
 )
-OPERATIONS_INPUTS = ("model", "decisions", "evidence", "tools", "docs/source", "CLAUDE.md")
+OPERATIONS_INPUTS = ("model", "decisions", "evidence", "tools", "docs/source", "AGENTS.md")
 
 
 def files_under(root: pathlib.Path) -> dict[str, pathlib.Path]:

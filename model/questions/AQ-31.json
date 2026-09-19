@@ -30,5 +30,5 @@
     "post-pilot"
   ],
   "phase_scope": "indefinite",
-  "derivation_note": "Owner derived from linked Q-17. HLD §19.2: remains Phase Two or later; bounded by the CLAUDE.md §0 safety floor (no machine-initiated emergency contact)."
+  "derivation_note": "Owner derived from linked Q-17. HLD §19.2: remains Phase Two or later; bounded by the AGENTS.md §0 safety floor (no machine-initiated emergency contact)."
 }

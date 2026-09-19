@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://care-link/model/meta/policy.schema.json",
   "title": "CARE-Link Policy",
-  "description": "Meta-schema for a GOVERNED policy node in model/policies/ (CLAUDE.md §5 / §2). A policy describes a deterministic decision the PDP makes (HLD §6.3): its decision point, decision values, inputs, rule, fail mode, the invariants it enforces, and the elements that evaluate it. Phase One policy CONTENT is a clearly-marked stub (§1.4): `content_class` is `stub`, and any threshold/rule value the source leaves open stays open (do not invent it — §12). A policy node documents a decision shape; it must not change any decision outcome. INV-12 keeps stub policies out of production.",
+  "description": "Meta-schema for a GOVERNED policy node in model/policies/ (AGENTS.md §5 / §2). A policy describes a deterministic decision the PDP makes (HLD §6.3): its decision point, decision values, inputs, rule, fail mode, the invariants it enforces, and the elements that evaluate it. Phase One policy CONTENT is a clearly-marked stub (§1.4): `content_class` is `stub`, and any threshold/rule value the source leaves open stays open (do not invent it — §12). A policy node documents a decision shape; it must not change any decision outcome. INV-12 keeps stub policies out of production.",
   "type": "object",
   "additionalProperties": false,
   "required": ["id", "schema_version", "name", "title", "decision_point", "decision_values", "inputs", "rule", "fail_mode", "enforces_invariants", "evaluated_by", "content_class", "change_class", "owner", "source", "status"],

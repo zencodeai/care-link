@@ -4,7 +4,11 @@ This folder holds the **authoritative system model** for CARE-Link, an agentic
 mental-health crisis-response system. Code, infrastructure, tests and diagrams are
 *generated from* this model. The model is the product; everything else is output.
 
-Read this file completely before your first action in this repo.
+Codex automatically loads this file before work begins. Other agents must read it
+completely before their first action in this repository.
+
+Historical ADRs may cite `CLAUDE.md`; that was this agreement's filename when those
+immutable records were authored. `AGENTS.md` is its successor and authoritative form.
 
 ---
 
@@ -289,7 +293,7 @@ would rot.
   change-class record or ADR in `decisions/`. `generated/traceability/operations-log.md`
   is a **derived** view rendered from `git log` by `tools/operations_digest.py` — never
   hand-edited, and one commit behind by nature.
-- **Commits are made host-side; the agent co-authors.** The Cowork sandbox can create
+- **Commits are made host-side; the agent co-authors.** The workspace sandbox can create
   and overwrite working-tree files but cannot unlink them, so it cannot write git
   history — `git` runs on the host. The agent produces and stages a coherent change set;
   the human is the author/committer; the agent is recorded with a `Co-authored-by`
@@ -307,7 +311,7 @@ python3 tools/gate.py
 git add -A
 git commit -m "<what changed, one line>" \
            -m "<detail: nodes/files touched, why>" \
-           -m "Co-authored-by: Claude (Cowork) <noreply@anthropic.com>"
+           -m "Co-authored-by: Codex <noreply@openai.com>"
 ```
 
 ---

@@ -56,7 +56,7 @@
       "status": "blocked",
       "evidence_level": "model_structure",
       "evidence": [
-        "CLAUDE.md §0",
+        "AGENTS.md §0",
         "model policy content classes",
         "model binding states"
       ],

@@ -19,7 +19,7 @@ This register mints a **model `AQ-*` series that is distinct from SAD §16's own
 `AQ-1…14`**. That is the same collision ADR-1 raised for the `ADR-*` namespace
 (the model's `decisions/` log vs the SAD document's internal ADR-1…7). It was an
 explicit build choice, but minting an ID series that overlaps a read-only upstream
-one is a governed naming decision (CLAUDE.md §5/§13). **Recommendation:** ratify it
+one is a governed naming decision (AGENTS.md §5/§13). **Recommendation:** ratify it
 with an ADR before anything downstream cites a model `AQ-*` id, and keep
 `source.source_ref` as the authoritative back-reference in the meantime. To read a
 node against its source, always use `source.source_ref` — never assume model `AQ-7`
@@ -40,7 +40,7 @@ Four nodes are scoped beyond Phase One via `phase_scope`:
   de-escalation brief) — `phase_two_plus`; Phase One produces only a *candidate*
   against the test double, explicitly marked unnegotiated.
 - **AQ-31 ← SAD AQ-14** and **AQ-17 ← Q-17** (future autonomous emergency contact)
-  — `indefinite`; bounded by the CLAUDE.md §0 safety floor (no machine-initiated
+  — `indefinite`; bounded by the AGENTS.md §0 safety floor (no machine-initiated
   emergency contact exists — not disabled, absent).
 
 ## Mapping — product layer (FRS §13.3 Q-*)
@@ -125,7 +125,7 @@ _These centralize unresolved values that also remain in the owning requirement's
 ## Notes
 
 - Closing a question requires a decision record: author an ADR, then set
-  `status: closed` + `closed_by` on the node (CLAUDE.md §5). Do not edit the
+  `status: closed` + `closed_by` on the node (AGENTS.md §5). Do not edit the
   question text — it is the historical record.
 - `index.json` holds the machine-readable `source_ref → model_id` mapping.
 - Three bracketed values are *folded* into their named question rather than given

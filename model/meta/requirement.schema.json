@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://care-link/model/meta/requirement.schema.json",
   "title": "CARE-Link Requirement",
-  "description": "Meta-schema for a single requirement node in model/requirements/. Requirements are DERIVED and curated from docs/source/ (CARE-LINK-FRS-001 v1.1 §6-7); every instance must trace upstream to a source location, and per CLAUDE.md §2 any edit must trace to a source change. IDs are stable and immutable (CLAUDE.md §13); a superseded requirement is marked status: withdrawn, never deleted or renumbered (FRS §1.3). Downstream linkage (which invariants enforce a requirement, which elements satisfy it) is intentionally NOT stored here: it is derived from the `traces_to` arrays on invariant and element nodes, so it cannot rot out of sync (CLAUDE.md §8).",
+  "description": "Meta-schema for a single requirement node in model/requirements/. Requirements are DERIVED and curated from docs/source/ (CARE-LINK-FRS-001 v1.1 §6-7); every instance must trace upstream to a source location, and per AGENTS.md §2 any edit must trace to a source change. IDs are stable and immutable (AGENTS.md §13); a superseded requirement is marked status: withdrawn, never deleted or renumbered (FRS §1.3). Downstream linkage (which invariants enforce a requirement, which elements satisfy it) is intentionally NOT stored here: it is derived from the `traces_to` arrays on invariant and element nodes, so it cannot rot out of sync (AGENTS.md §8).",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -21,12 +21,12 @@
     "id": {
       "type": "string",
       "pattern": "^(FR-[A-L][0-9]+[a-z]?|NFR-[0-9]+[a-z]?)$",
-      "description": "Stable, immutable identifier. Functional: FR-<group letter><number>[suffix] (e.g. FR-A1, FR-B0, FR-C2a). Non-functional: NFR-<number>[suffix] (e.g. NFR-1, NFR-17b). Never reused or renumbered (CLAUDE.md §13)."
+      "description": "Stable, immutable identifier. Functional: FR-<group letter><number>[suffix] (e.g. FR-A1, FR-B0, FR-C2a). Non-functional: NFR-<number>[suffix] (e.g. NFR-1, NFR-17b). Never reused or renumbered (AGENTS.md §13)."
     },
     "schema_version": {
       "type": "string",
       "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
-      "description": "Version of THIS meta-schema the instance validates against (CLAUDE.md §13). Currently 1.0.0."
+      "description": "Version of THIS meta-schema the instance validates against (AGENTS.md §13). Currently 1.0.0."
     },
     "requirement_type": {
       "type": "string",
@@ -69,7 +69,7 @@
     "priority": {
       "type": "string",
       "enum": ["P0", "P1", "P2", "P3"],
-      "description": "FRS §1.3 priority. P0 = safety-critical or legally mandatory (blocks any release); P1 = core to objective (required for GA); P2 = important (within 12 months of GA); P3 = desirable/roadmap. The FRS assigns priorities to FR-* explicitly; for NFR-* (which carry no priority column) the extractor MUST record the priority it inferred and cite the basis in `derivation_note` rather than inventing a safety weighting (CLAUDE.md §12 'helpful defaults on safety parameters')."
+      "description": "FRS §1.3 priority. P0 = safety-critical or legally mandatory (blocks any release); P1 = core to objective (required for GA); P2 = important (within 12 months of GA); P3 = desirable/roadmap. The FRS assigns priorities to FR-* explicitly; for NFR-* (which carry no priority column) the extractor MUST record the priority it inferred and cite the basis in `derivation_note` rather than inventing a safety weighting (AGENTS.md §12 'helpful defaults on safety parameters')."
     },
     "statement": {
       "type": "string",
@@ -84,7 +84,7 @@
     "open_parameters": {
       "type": "array",
       "items": { "type": "string" },
-      "description": "Bracketed [TBD]/[target]/[N] values left unresolved in the FRS for this requirement, and/or the Q-*/AQ-*/P1Q-* open questions that must close them. Per CLAUDE.md §12 these stay open in the model; do not invent thresholds, retention periods, or latency targets."
+      "description": "Bracketed [TBD]/[target]/[N] values left unresolved in the FRS for this requirement, and/or the Q-*/AQ-*/P1Q-* open questions that must close them. Per AGENTS.md §12 these stay open in the model; do not invent thresholds, retention periods, or latency targets."
     },
     "addresses": {
       "type": "array",
@@ -115,7 +115,7 @@
         "decision_ref": {
           "type": "string",
           "pattern": "^ADR-[0-9]+$",
-          "description": "The decision record in decisions/ authorising the withdrawal (CLAUDE.md §13: closing/withdrawing is a decision record, not a silent edit)."
+          "description": "The decision record in decisions/ authorising the withdrawal (AGENTS.md §13: closing/withdrawing is a decision record, not a silent edit)."
         }
       },
       "description": "Present only when status == withdrawn."
@@ -139,11 +139,11 @@
           "description": "Section, table, or row reference, e.g. '§6.12' or '§7.1 NFR-1'."
         }
       },
-      "description": "Mandatory upstream provenance. A requirement with no source is a defect (CLAUDE.md §2)."
+      "description": "Mandatory upstream provenance. A requirement with no source is a defect (AGENTS.md §2)."
     },
     "derivation_note": {
       "type": "string",
-      "description": "How the node was derived from source when it is not a verbatim lift: inferred priority basis for NFRs, split of a compound FRS row into multiple nodes, or reconciliation of a source conflict. Conflicting sources must be recorded as a conflicting-sources state with both attributed, never silently resolved (CLAUDE.md §12)."
+      "description": "How the node was derived from source when it is not a verbatim lift: inferred priority basis for NFRs, split of a compound FRS row into multiple nodes, or reconciliation of a source conflict. Conflicting sources must be recorded as a conflicting-sources state with both attributed, never silently resolved (AGENTS.md §12)."
     },
     "notes": {
       "type": "string",

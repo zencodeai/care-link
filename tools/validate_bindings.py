@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate the bindings layer + enforce CLAUDE.md §4 ("technology stays in bindings").
+"""Validate the bindings layer + enforce AGENTS.md §4 ("technology stays in bindings").
 
 Two jobs:
   1. Validate every model/bindings/*.json against model/meta/binding.schema.json, and

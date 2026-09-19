@@ -15,7 +15,7 @@
     "schema_version": {
       "type": "string",
       "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
-      "description": "Version of this element meta-schema the instance validates against (CLAUDE.md §13). Currently 1.0.0."
+      "description": "Version of this element meta-schema the instance validates against (AGENTS.md §13). Currently 1.0.0."
     },
     "name": {
       "type": "string",
@@ -107,13 +107,13 @@
     "authority_class": {
       "type": "string",
       "enum": ["proposer", "enforcer", "disposer", "sourced_truth", "human_authority", "fallback", "control", "observer"],
-      "description": "CLAUDE.md §3 authority role. Optional and §3-faithful (ADR-5): present only on authority-bearing nodes; passive nodes (edge/channel, data stores, schema contracts, test doubles) omit it and are recorded as a design finding. Closed set (8 classes; `enforcer`=enforcement point, `disposer`=decision point, split per ADR-7) — do not invent values."
+      "description": "AGENTS.md §3 authority role. Optional and §3-faithful (ADR-5): present only on authority-bearing nodes; passive nodes (edge/channel, data stores, schema contracts, test doubles) omit it and are recorded as a design finding. Closed set (8 classes; `enforcer`=enforcement point, `disposer`=decision point, split per ADR-7) — do not invent values."
     },
     "consumes": {
       "type": "array",
       "items": { "type": "string", "pattern": "^EL-[A-Z0-9]+(?:-[A-Z0-9]+)*$" },
       "uniqueItems": true,
-      "description": "Directed authority edges (CLAUDE.md §3): the authority-classed nodes this node acts on. Each edge's legality (source.authority_class -> target.authority_class) is checked by tools/validate_authority.py against §3's legal edge graph. Undeclared edges do not exist. Data-only dependencies (e.g. reads of a store) are not authority edges and are omitted."
+      "description": "Directed authority edges (AGENTS.md §3): the authority-classed nodes this node acts on. Each edge's legality (source.authority_class -> target.authority_class) is checked by tools/validate_authority.py against §3's legal edge graph. Undeclared edges do not exist. Data-only dependencies (e.g. reads of a store) are not authority edges and are omitted."
     },
     "enforces": {
       "type": "array",

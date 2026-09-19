@@ -105,7 +105,7 @@ SRC = [
   "Owner derived from linked Q-16.", None),
  ("AQ-14", A, "Whether/how a future autonomous emergency-contact capability could ever be architected under independent approval",
   "Sponsor, Clinical Safety, Equity Council and Legal", "Post-pilot only", "lifecycle", ["Q-17", "§13.1"], ["FR-F4", "INV-1"], ["post-pilot"], "indefinite", "autonomous", "SAD", "§16",
-  "Owner derived from linked Q-17. HLD §19.2: remains Phase Two or later; bounded by the CLAUDE.md §0 safety floor (no machine-initiated emergency contact).", None),
+  "Owner derived from linked Q-17. HLD §19.2: remains Phase Two or later; bounded by the AGENTS.md §0 safety floor (no machine-initiated emergency contact).", None),
 
  # ---------- HLD §18  P1Q-* ----------
  ("P1Q-1", P, "Cloud provider and the two Canadian regions",

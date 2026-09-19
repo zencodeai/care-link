@@ -7,7 +7,7 @@ requirement_type, category, title, modality, priority, statement, status, source
 acceptance_criteria, open_parameters. NFRs additionally carry `derivation_note`
 because FRS §7 provides NO priority column and several statements carry no modal
 verb, so both `priority` and (where absent) `modality` are INFERRED and must cite a
-basis (requirement.schema.json + CLAUDE.md §12: no silent safety defaults).
+basis (requirement.schema.json + AGENTS.md §12: no silent safety defaults).
 
 Priority inference rule (stated once, applied per node, all provisional pending
 Clinical Safety Committee confirmation per FRS §2.3):

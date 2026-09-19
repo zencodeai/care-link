@@ -6,7 +6,6 @@ __pycache__/
 venv/
 
 # --- Local / machine-specific ---
-.claude/settings.local.json
 
 # --- OS / editor cruft ---
 .DS_Store

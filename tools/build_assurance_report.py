@@ -319,7 +319,7 @@ def build_report(root: pathlib.Path = ROOT) -> tuple[dict, list[str]]:
             "release_eligibility": layer(
                 "blocked" if ceiling in {"model_only", "demo_model_only"} else "not_assessed",
                 "model_structure",
-                ["CLAUDE.md §0", "model policy content classes", "model binding states"],
+                ["AGENTS.md §0", "model policy content classes", "model binding states"],
                 f"The strongest mechanically supported ceiling is {ceiling}.",
                 "It does not authorize pilot, production, real users, or real crisis data.",
             ),

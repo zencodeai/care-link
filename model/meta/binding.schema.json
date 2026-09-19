@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://care-link/model/meta/binding.schema.json",
   "title": "CARE-Link Binding",
-  "description": "Meta-schema for a node in model/bindings/ — the ONLY technology-aware layer (CLAUDE.md §4). A binding maps a technology-free model concept (an element, contract, data class, invariant, or requirement) onto concrete technology. It is the one place a framework/cloud/library name may appear. A binding is `unbound` until its gating open-question (P1Q-*) is decided; while unbound its `target_technology` is null and candidates are only advisory. Swapping infrastructure must be a binding change with zero model diff.",
+  "description": "Meta-schema for a node in model/bindings/ — the ONLY technology-aware layer (AGENTS.md §4). A binding maps a technology-free model concept (an element, contract, data class, invariant, or requirement) onto concrete technology. It is the one place a framework/cloud/library name may appear. A binding is `unbound` until its gating open-question (P1Q-*) is decided; while unbound its `target_technology` is null and candidates are only advisory. Swapping infrastructure must be a binding change with zero model diff.",
   "type": "object",
   "additionalProperties": false,
   "required": ["id", "schema_version", "name", "title", "binds", "concern", "binding_state", "target_technology", "decision_ref", "realizes", "source", "status"],

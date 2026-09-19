@@ -6,14 +6,14 @@ the product: code, infrastructure, tests and diagrams are *generated from* it, a
 generated artefact disagrees with the model, the model is right and the artefact is
 regenerated.
 
-This README is the human onboarding guide. **`CLAUDE.md` is the authoritative working
-agreement** — read it before changing anything; where the two differ, `CLAUDE.md` wins.
+This README is the human onboarding guide. **`AGENTS.md` is the authoritative working
+agreement** — read it before changing anything; where the two differ, `AGENTS.md` wins.
 
 > **Status:** Draft. Phase One is a control-plane prototype — **not** approved for build
 > against real users, real crisis data, or real emergency interfaces. All person-related
 > data is synthetic. The single exception is the static crisis-path service, which
 > carries real Canadian crisis-line contacts. No machine-initiated emergency contact
-> exists — not disabled, absent. See `CLAUDE.md` §0.
+> exists — not disabled, absent. See `AGENTS.md` §0.
 
 ## Layout
 
@@ -41,7 +41,7 @@ zone Z0–Z6, HLD §5), an **`enforcement_class`** (how strongly it enforces, pe
 preference order: absent capability > network/IAM > deterministic service > application
 code > prompt), and — where it is authority-bearing — an **`authority_class`**.
 
-`authority_class` is the load-bearing type (`CLAUDE.md` §3): a closed set of 8 —
+`authority_class` is the load-bearing type (`AGENTS.md` §3): a closed set of 8 —
 `proposer`, `enforcer` (enforcement point / PEP), `disposer` (decision point),
 `sourced_truth`, `human_authority`, `fallback`, `control`, `observer`. Each element's
 `consumes` list declares its directed authority edges, and the **legal edge graph is the
@@ -60,7 +60,7 @@ residual a predicate can't decide), its **participating elements**, its **requir
 trace**, and its **verification** method. INV-1…15 are verbatim from HLD §14.1; INV-16
 (youth non-disclosure) was added by the source owner per `decisions/ADR-6`.
 
-Invariants and policies are **governed** (`CLAUDE.md` §5): adding, removing, weakening,
+Invariants and policies are **governed** (`AGENTS.md` §5): adding, removing, weakening,
 or narrowing one is a stop-and-ask change.
 
 ## Governance
@@ -143,14 +143,14 @@ sole enforcement mechanism.
    generators — the model is authoritative, artefacts are regenerated explicitly.
 4. **Run the gate**: `python3 tools/gate.py` must be green.
 5. **Commit host-side.** The sandbox can't write git history, so commits are made on the
-   host with the agent recorded as `Co-authored-by` (`CLAUDE.md` §15). The pre-commit
+   host with the agent recorded as `Co-authored-by` (`AGENTS.md` §15). The pre-commit
    hook re-runs the side-effect-free gate.
 
 Governed changes (C1–C3) additionally carry their rationale as an ADR in `decisions/`.
 
 ## Where to start
 
-- `CLAUDE.md` — the working agreement (safety position, prime directive, type system,
+- `AGENTS.md` — the working agreement (safety position, prime directive, type system,
   governed changes, working loop). **Read this first.**
 - `docs/source/` — the three source documents, in precedence order.
 - `generated/diagrams/README.md` — the architecture at a glance.

@@ -20,7 +20,7 @@ import argparse, subprocess, pathlib, sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "generated" / "traceability" / "operations-log.md"
 # Surfaces whose change history is worth tracing (the model + its governance + tooling).
-TRACKED = ["model", "decisions", "tools", "docs/source", "generated", "CLAUDE.md"]
+TRACKED = ["model", "decisions", "tools", "docs/source", "generated", "AGENTS.md"]
 US = "\x1f"  # unit separator, safe field delimiter for git format
 
 

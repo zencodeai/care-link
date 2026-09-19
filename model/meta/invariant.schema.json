@@ -26,7 +26,7 @@
     "schema_version": {
       "type": "string",
       "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
-      "description": "Version of this invariant meta-schema the instance validates against (CLAUDE.md §13). Currently 1.0.0."
+      "description": "Version of this invariant meta-schema the instance validates against (AGENTS.md §13). Currently 1.0.0."
     },
     "title": {
       "type": "string",

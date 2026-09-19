@@ -733,7 +733,7 @@ INVARIANTS = [
 # ---------------------------------------------------------------------------
 SCHEMA_VERSION = "1.0.0"
 
-# --- CLAUDE.md §3 authority typing (ADR-5, §3-faithful "keep the set pure") ---
+# --- AGENTS.md §3 authority typing (ADR-5, §3-faithful "keep the set pure") ---
 # authority_class only on authority-bearing nodes; the 8 passive nodes (edge/channel,
 # stores, schema contract, test doubles) are intentionally unclassed (design finding).
 AUTHORITY = {
@@ -777,7 +777,7 @@ def fix_class(obj):
     return obj
 
 def stamp_version(d):
-    """Return d with schema_version inserted immediately after id (CLAUDE.md §13)."""
+    """Return d with schema_version inserted immediately after id (AGENTS.md §13)."""
     out = {"id": d["id"], "schema_version": SCHEMA_VERSION}
     for k, v in d.items():
         if k != "id":
