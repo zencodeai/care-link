@@ -97,14 +97,15 @@ def operations_revision(repo: pathlib.Path) -> str:
     return "HEAD^" if parent.returncode == 0 else "HEAD"
 
 
-def generate_expected(repo: pathlib.Path) -> tuple[bool, str]:
+def generate_expected(repo: pathlib.Path, operations_log_revision: str | None = None) -> tuple[bool, str]:
     generated = repo / "generated"
     if generated.exists():
         shutil.rmtree(generated)
     generated.mkdir()
 
     commands = list(GENERATORS)
-    commands.append(("operations_digest.py", "--revision", operations_revision(repo)))
+    commands.append(("operations_digest.py", "--revision",
+                     operations_log_revision or operations_revision(repo)))
     for command in commands:
         ok, output = run_command(repo, command)
         if not ok:
@@ -114,11 +115,15 @@ def generate_expected(repo: pathlib.Path) -> tuple[bool, str]:
 
 
 def check(root: pathlib.Path = ROOT) -> tuple[bool, dict[str, list[str]], str]:
+    # The replica deliberately contains only generator inputs. Resolve the revision
+    # before copying so omitted, unrelated repository files cannot make the replica
+    # look dirty and change the expected operations log.
+    operations_log_revision = operations_revision(root)
     with tempfile.TemporaryDirectory(prefix="care-link-generated-") as tmp:
         replica = pathlib.Path(tmp) / "repo"
         replica.mkdir()
         copy_repository(root, replica)
-        ok, error = generate_expected(replica)
+        ok, error = generate_expected(replica, operations_log_revision)
         if not ok:
             return False, {"missing": [], "unexpected": [], "modified": []}, error
         differences = compare_trees(root / "generated", replica / "generated")

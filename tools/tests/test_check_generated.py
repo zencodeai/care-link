@@ -88,6 +88,25 @@ class OperationsRevisionTests(unittest.TestCase):
         with mock.patch.object(check_generated.subprocess, "run", side_effect=[clean, parent]):
             self.assertEqual(check_generated.operations_revision(pathlib.Path("/repo")), "HEAD^")
 
+    def test_check_resolves_operations_revision_before_copying(self):
+        root = pathlib.Path("/source")
+        with tempfile.TemporaryDirectory() as tmp:
+            replica = pathlib.Path(tmp) / "repo"
+            replica.mkdir()
+            with mock.patch.object(check_generated, "operations_revision",
+                                   return_value="HEAD^") as revision, \
+                 mock.patch.object(check_generated, "copy_repository"), \
+                 mock.patch.object(check_generated, "generate_expected",
+                                   return_value=(True, "")) as generate, \
+                 mock.patch.object(check_generated, "compare_trees",
+                                   return_value={"missing": [], "unexpected": [], "modified": []}):
+                ok, differences, error = check_generated.check(root)
+        self.assertTrue(ok)
+        self.assertEqual(differences, {"missing": [], "unexpected": [], "modified": []})
+        self.assertEqual(error, "")
+        revision.assert_called_once_with(root)
+        self.assertEqual(generate.call_args.args[1], "HEAD^")
+
 
 if __name__ == "__main__":
     unittest.main()
