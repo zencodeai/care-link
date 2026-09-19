@@ -17,7 +17,11 @@ jobs:
       matrix:
         python-version: ["3.12", "3.13"]
     steps:
+      # The generated operations log intentionally represents HEAD^ on a clean tree.
+      # A shallow checkout has no parent revision and would falsely report drift.
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
