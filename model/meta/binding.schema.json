@@ -70,7 +70,7 @@
         "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
       }
     },
-    "endpoint": {
+    "cluster_endpoint": {
       "type": "object", "additionalProperties": false,
       "required": ["endpoint_id", "owner_ref", "kind", "namespace", "service_name", "protocol", "port", "workload_identity"],
       "properties": {
@@ -85,6 +85,54 @@
           "type": "string", "maxLength": 512,
           "pattern": "^spiffe://[a-z0-9.-]+/ns/[a-z0-9-]+/sa/[a-z0-9-]+$",
           "description": "Initial cluster renderer supports the documented mesh namespace/service-account form only; it never rewrites another approved identity into this form."
+        }
+      }
+    },
+    "external_endpoint": {
+      "type": "object", "additionalProperties": false,
+      "required": ["placement", "endpoint_id", "owner_ref", "kind", "address", "protocol", "port", "tls_identity", "binding_ref"],
+      "properties": {
+        "placement": {"const": "external_vm"},
+        "endpoint_id": {"$ref": "#/$defs/label"},
+        "owner_ref": {"type": "string", "pattern": "^EL-[A-Z0-9-]+$"},
+        "kind": {"type": "string", "enum": ["key_service", "audit_sink"]},
+        "address": {"type": "string", "maxLength": 15},
+        "protocol": {"const": "TCP"},
+        "port": {"type": "integer", "minimum": 1, "maximum": 65535},
+        "tls_identity": {
+          "type": "object", "additionalProperties": false, "required": ["kind", "value"],
+          "properties": {
+            "kind": {"type": "string", "enum": ["spiffe", "dns", "ip"]},
+            "value": {"type": "string", "minLength": 1, "maxLength": 512}
+          }
+        },
+        "binding_ref": {"$ref": "#/$defs/approval_ref"}
+      }
+    },
+    "endpoint": {
+      "oneOf": [{"$ref": "#/$defs/cluster_endpoint"}, {"$ref": "#/$defs/external_endpoint"}]
+    },
+    "dns": {
+      "type": "object", "additionalProperties": false,
+      "required": ["resolver_namespace", "resolver_labels", "cluster_domain", "queries"],
+      "properties": {
+        "cluster_domain": {"type": "string", "minLength": 3, "maxLength": 253},
+        "resolver_namespace": {"const": "kube-system"},
+        "resolver_labels": {
+          "type": "object", "additionalProperties": false, "required": ["k8s-app"],
+          "properties": {"k8s-app": {"const": "kube-dns"}}
+        },
+        "queries": {
+          "type": "array", "minItems": 1,
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["query_name", "target", "clients"],
+            "properties": {
+              "query_name": {"type": "string", "minLength": 1, "maxLength": 253},
+              "target": {"$ref": "#/$defs/label"},
+              "clients": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/label"}}
+            }
+          }
         }
       }
     },
@@ -109,6 +157,7 @@
         "content_class": {"const": "stub"},
         "population": {"const": "synthetic"},
         "approval_ref": {"$ref": "#/$defs/approval_ref"},
+        "dns": {"$ref": "#/$defs/dns"},
         "endpoints": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/endpoint"}},
         "paths": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/transport_path"}}
       }

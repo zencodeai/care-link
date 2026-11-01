@@ -9,6 +9,7 @@ from __future__ import annotations
 import hashlib
 from typing import Any
 
+from passive_external import external
 from passive_profiles import existing_endpoint, identity_parts, render
 
 Document = dict[str, Any]
@@ -48,7 +49,11 @@ def manifests(profile: Document, nodes: Document) -> list[Document]:
 
     result: list[Document] = []
     new_namespaces = sorted(
-        {e["namespace"] for e in by_id.values() if not existing_endpoint(e, nodes)}
+        {
+            e["namespace"]
+            for e in by_id.values()
+            if not external(e) and not existing_endpoint(e, nodes)
+        }
     )
     for namespace in new_namespaces:
         result.append(
@@ -92,6 +97,8 @@ def manifests(profile: Document, nodes: Document) -> list[Document]:
             )
         )
     for endpoint in by_id.values():
+        if external(endpoint):
+            continue
         eid, namespace = endpoint["endpoint_id"], endpoint["namespace"]
         if existing_endpoint(endpoint, nodes):
             # These are endpoint-scoped additional controls, never a replacement
@@ -201,6 +208,22 @@ def manifests(profile: Document, nodes: Document) -> list[Document]:
     for path in profile["paths"]:
         source, target = by_id[path["source"]], by_id[path["target"]]
         port = {"ports": [{"protocol": path["protocol"], "port": str(path["port"])}]}
+        if external(target):
+            result.append(
+                resource(
+                    "CiliumNetworkPolicy",
+                    "cilium.io/v2",
+                    path["path_id"] + "-out",
+                    source["namespace"],
+                    {
+                        "endpointSelector": cilium_selector(source),
+                        "egress": [
+                            {"toCIDR": [target["address"] + "/32"], "toPorts": [port]}
+                        ],
+                    },
+                )
+            )
+            continue
         result.extend(
             (
                 resource(
@@ -265,6 +288,58 @@ def manifests(profile: Document, nodes: Document) -> list[Document]:
                 ),
             )
         )
+    if "dns" in profile:
+        dns = profile["dns"]
+        clients: dict[str, set[str]] = {}
+        for query in dns["queries"]:
+            for client in query["clients"]:
+                clients.setdefault(client, set()).add(query["query_name"])
+        for client, names in sorted(clients.items()):
+            source = by_id[client]
+            result.append(
+                resource(
+                    "CiliumNetworkPolicy",
+                    "cilium.io/v2",
+                    client + "-dns",
+                    source["namespace"],
+                    {
+                        "endpointSelector": cilium_selector(source),
+                        "egress": [
+                            {
+                                "toEndpoints": [
+                                    {
+                                        "matchLabels": {
+                                            "k8s:io.kubernetes.pod.namespace": dns[
+                                                "resolver_namespace"
+                                            ],
+                                            **{
+                                                "k8s:" + key: value
+                                                for key, value in dns[
+                                                    "resolver_labels"
+                                                ].items()
+                                            },
+                                        }
+                                    }
+                                ],
+                                "toPorts": [
+                                    {
+                                        "ports": [
+                                            {"protocol": protocol, "port": "53"}
+                                            for protocol in ("UDP", "TCP")
+                                        ],
+                                        "rules": {
+                                            "dns": [
+                                                {"matchName": name}
+                                                for name in sorted(names)
+                                            ]
+                                        },
+                                    }
+                                ],
+                            }
+                        ],
+                    },
+                )
+            )
     order = {
         name: index
         for index, name in enumerate(

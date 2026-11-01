@@ -14,6 +14,13 @@ from pathlib import Path, PurePosixPath
 from typing import Any
 
 from jsonschema import Draft202012Validator
+from passive_external import (
+    dns_controls,
+    external,
+    external_controls,
+    validate_dns,
+    validate_external,
+)
 
 Document = dict[str, Any]
 LEGAL = {
@@ -58,6 +65,8 @@ def identity_parts(endpoint: Document) -> dict[str, str]:
 
 
 def existing_endpoint(endpoint: Document, nodes: Document) -> bool:
+    if external(endpoint):
+        return False
     owner = nodes[endpoint["owner_ref"]]
     parts = identity_parts(endpoint)
     return bool(
@@ -115,6 +124,13 @@ def validate_profile(
             raise ProfileError("profile.audit_kind_owner_mismatch")
         if endpoint["kind"] in {"database", "key_service"} and authority is not None:
             raise ProfileError("profile.passive_store_has_authority_owner")
+        if external(endpoint):
+            coordinate = (endpoint["address"], endpoint["port"])
+            if coordinate in services:
+                raise ProfileError("profile.ambiguous_endpoint")
+            services.add(coordinate)
+            endpoints[eid] = endpoint
+            continue
         parts = identity_parts(endpoint)
         if (
             parts["namespace"] != endpoint["namespace"]
@@ -145,6 +161,16 @@ def validate_profile(
         if node.get("authority_class")
     }
     for endpoint in endpoints.values():
+        if external(endpoint):
+            validate_external(endpoint, trust)
+            identity = (
+                endpoint["tls_identity"]["kind"],
+                endpoint["tls_identity"]["value"],
+            )
+            if identity in identities:
+                raise ProfileError("profile.ambiguous_endpoint")
+            identities.add(identity)
+            continue
         owner = canonical.get(endpoint["workload_identity"])
         if owner is not None and owner != endpoint["owner_ref"]:
             raise ProfileError("profile.identity_owner_mismatch")
@@ -187,6 +213,7 @@ def validate_profile(
                 _authority_edge(owner, target)
             else:
                 pending.extend(adjacency[current])
+    validate_dns(value, endpoints, trust)
     value["endpoints"] = sorted(
         value["endpoints"], key=lambda item: item["endpoint_id"]
     )
@@ -234,6 +261,10 @@ def graph_delta(before: Document | None, after: Document) -> Document:
         ),
         "before": before,
         "after": after,
+        "dns_change": {
+            "before": before.get("dns") if before else None,
+            "after": after.get("dns"),
+        },
     }
 
 
@@ -279,6 +310,12 @@ def render_graph(delta: Document) -> str:
                     if item["endpoint_id"] == endpoint_id
                 )
                 lines.append(f"  - before: `{json.dumps(prior, sort_keys=True)}`")
+    if delta["dns_change"]["before"] != delta["dns_change"]["after"]:
+        lines.append(
+            "- changed DNS candidate (not a destination grant): `"
+            + json.dumps(delta["dns_change"], sort_keys=True).replace("`", r"\u0060")
+            + "`"
+        )
     return "\n".join(lines) + "\n"
 
 
@@ -294,6 +331,8 @@ def compile_profile(
         "profile_sha256": hashlib.sha256(render(value)).hexdigest(),
         "runtime_activation_authorized": False,
         "environment_assurance": "not_assessed",
+        "external_controls": external_controls(value),
+        "dns_controls": dns_controls(value),
         "manifest": {
             "apiVersion": "v1",
             "kind": "List",
@@ -327,6 +366,14 @@ def manifest_delta(before: Document | None, after: Document) -> Document:
         return dict(zip(identities, items, strict=True))
 
     old, new = keyed(before), keyed(after)
+
+    def external_keyed(value):
+        items = value.get("external_controls", []) if value else []
+        if len({item["endpoint_id"] for item in items}) != len(items):
+            raise ProfileError("profile.ambiguous_external_delta")
+        return {item["endpoint_id"]: item for item in items}
+
+    old_external, new_external = external_keyed(before), external_keyed(after)
     return {
         "scope": "explicit_candidate_baseline_not_live_inventory",
         "added": [new[key] for key in sorted(new.keys() - old.keys())],
@@ -336,6 +383,25 @@ def manifest_delta(before: Document | None, after: Document) -> Document:
             for key in sorted(old.keys() & new.keys())
             if old[key] != new[key]
         ],
+        "external_controls": {
+            "added": [
+                new_external[key]
+                for key in sorted(new_external.keys() - old_external.keys())
+            ],
+            "removed": [
+                old_external[key]
+                for key in sorted(old_external.keys() - new_external.keys())
+            ],
+            "changed": [
+                {"before": old_external[key], "after": new_external[key]}
+                for key in sorted(old_external.keys() & new_external.keys())
+                if old_external[key] != new_external[key]
+            ],
+        },
+        "dns_controls": {
+            "before": before.get("dns_controls") if before else None,
+            "after": after.get("dns_controls"),
+        },
     }
 
 
@@ -346,6 +412,7 @@ def inventory(root: Path) -> Document:
         schema_path,
         root / "tools/passive_profiles.py",
         root / "tools/passive_profile_render.py",
+        root / "tools/passive_external.py",
         root / "tools/build_passive_profiles.py",
         *sorted((root / "model/elements").glob("*.json")),
         *sorted((root / "model/bindings").glob("*.json")),
@@ -359,6 +426,7 @@ def inventory(root: Path) -> Document:
         )
     }
     results, seen, namespaces = [], set(), set()
+    dns_names, external_addresses, external_identities = set(), set(), set()
     for path in paths:
         if path.parent.name != "bindings":
             continue
@@ -375,10 +443,33 @@ def inventory(root: Path) -> Document:
             owned_namespaces = {
                 endpoint["namespace"]
                 for endpoint in compiled["profile"]["endpoints"]
-                if not existing_endpoint(endpoint, nodes)
+                if not external(endpoint) and not existing_endpoint(endpoint, nodes)
             }
             if namespaces & owned_namespaces:
                 raise ProfileError("profile.overlapping_candidate_namespaces")
+            candidate_dns = {
+                query["query_name"]
+                for query in compiled["profile"].get("dns", {}).get("queries", [])
+            }
+            candidate_addresses = {
+                (endpoint["address"], endpoint["port"])
+                for endpoint in compiled["profile"]["endpoints"]
+                if external(endpoint)
+            }
+            candidate_identities = {
+                (endpoint["tls_identity"]["kind"], endpoint["tls_identity"]["value"])
+                for endpoint in compiled["profile"]["endpoints"]
+                if external(endpoint)
+            }
+            if (
+                dns_names & candidate_dns
+                or external_addresses & candidate_addresses
+                or external_identities & candidate_identities
+            ):
+                raise ProfileError("profile.overlapping_external_or_dns_candidates")
+            dns_names.update(candidate_dns)
+            external_addresses.update(candidate_addresses)
+            external_identities.update(candidate_identities)
             namespaces.update(owned_namespaces)
             results.append(compiled)
     return {
