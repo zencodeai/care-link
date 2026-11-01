@@ -14,6 +14,8 @@ are NOT technology names in the §4 sense and are allowed.
 """
 import json, glob, pathlib, sys, re
 
+from passive_profiles import ProfileError, inventory
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 try:
     from jsonschema import Draft202012Validator
@@ -49,6 +51,13 @@ for bid, b in bindings.items():
     for qr in b["decision_ref"]:
         if qr not in q_src:
             errors.append(f"[xref] {bid}.decision_ref -> unknown question {qr}")
+
+# Optional demo profiles are transport bindings, not permission to invent an
+# authority edge. Validate semantic ownership, identities, paths and rendering.
+try:
+    inventory(ROOT)
+except (ProfileError, ValueError) as error:
+    errors.append(f"[deployment_profiles] {error}")
 
 # ---- 2. §4 guard: no technology names in the design layers ----
 DENY = [
