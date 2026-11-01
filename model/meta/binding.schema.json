@@ -33,6 +33,12 @@
       "items": { "type": "string" },
       "description": "Advisory candidate technologies while unbound (naming them here is allowed; they are not a decision)."
     },
+    "deployment_profiles": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/deployment_profile"},
+      "description": "Optional, explicitly scoped demo candidate transport inputs. Neither presence nor an approval reference authorizes activation."
+    },
     "decision_ref": {
       "type": "array",
       "minItems": 1,
@@ -52,6 +58,61 @@
       }
     },
     "status": { "type": "string", "enum": ["active", "withdrawn"] }
+  },
+  "$defs": {
+    "label": {"type": "string", "pattern": "^[a-z][a-z0-9-]{0,38}[a-z0-9]$|^[a-z]$"},
+    "approval_ref": {
+      "type": "object", "additionalProperties": false,
+      "required": ["repository", "path", "sha256"],
+      "properties": {
+        "repository": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,62}$"},
+        "path": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._/-]*$"},
+        "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+      }
+    },
+    "endpoint": {
+      "type": "object", "additionalProperties": false,
+      "required": ["endpoint_id", "owner_ref", "kind", "namespace", "service_name", "protocol", "port", "workload_identity"],
+      "properties": {
+        "endpoint_id": {"$ref": "#/$defs/label"},
+        "owner_ref": {"type": "string", "pattern": "^EL-[A-Z0-9-]+$"},
+        "kind": {"type": "string", "enum": ["service", "database", "key_service", "audit_sink"]},
+        "namespace": {"$ref": "#/$defs/label"},
+        "service_name": {"$ref": "#/$defs/label"},
+        "protocol": {"const": "TCP"},
+        "port": {"type": "integer", "minimum": 1, "maximum": 65535},
+        "workload_identity": {
+          "type": "string", "maxLength": 512,
+          "pattern": "^spiffe://[a-z0-9.-]+/ns/[a-z0-9-]+/sa/[a-z0-9-]+$",
+          "description": "Initial cluster renderer supports the documented mesh namespace/service-account form only; it never rewrites another approved identity into this form."
+        }
+      }
+    },
+    "transport_path": {
+      "type": "object", "additionalProperties": false,
+      "required": ["path_id", "source", "target", "protocol", "port", "purpose"],
+      "properties": {
+        "path_id": {"$ref": "#/$defs/label"},
+        "source": {"$ref": "#/$defs/label"},
+        "target": {"$ref": "#/$defs/label"},
+        "protocol": {"const": "TCP"},
+        "port": {"type": "integer", "minimum": 1, "maximum": 65535},
+        "purpose": {"type": "string", "minLength": 1, "maxLength": 256}
+      }
+    },
+    "deployment_profile": {
+      "type": "object", "additionalProperties": false,
+      "required": ["profile_id", "environment", "content_class", "population", "approval_ref", "endpoints", "paths"],
+      "properties": {
+        "profile_id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,62}$"},
+        "environment": {"const": "demo"},
+        "content_class": {"const": "stub"},
+        "population": {"const": "synthetic"},
+        "approval_ref": {"$ref": "#/$defs/approval_ref"},
+        "endpoints": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/endpoint"}},
+        "paths": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/transport_path"}}
+      }
+    }
   },
   "allOf": [
     {
