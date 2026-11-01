@@ -1,0 +1,85 @@
+{
+  "$id": "https://care-link/contracts/surfaces/assertion_response.v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Field-surface check only; not complete contract or runtime conformance.",
+  "properties": {
+    "audit_event_ref": {
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "type": "string"
+    },
+    "code": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "conflicting_fields": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "content_class": {
+      "enum": [
+        "stub"
+      ],
+      "type": "string"
+    },
+    "deployment_ref": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "entries": {
+      "items": {
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "environment": {
+      "enum": [
+        "demo"
+      ],
+      "type": "string"
+    },
+    "outcome": {
+      "enum": [
+        "PERMIT",
+        "DENY",
+        "REQUIRE_HUMAN",
+        "UNAVAILABLE"
+      ],
+      "type": "string"
+    },
+    "parent_ref": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "population": {
+      "enum": [
+        "synthetic"
+      ],
+      "type": "string"
+    },
+    "request_id": {
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "type": "string"
+    },
+    "session_ref": {
+      "minLength": 1,
+      "type": "string"
+    }
+  },
+  "required": [
+    "request_id",
+    "deployment_ref",
+    "environment",
+    "population",
+    "content_class",
+    "session_ref",
+    "parent_ref",
+    "outcome",
+    "code",
+    "audit_event_ref"
+  ],
+  "type": "object"
+}

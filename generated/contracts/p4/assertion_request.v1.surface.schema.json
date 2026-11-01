@@ -1,0 +1,90 @@
+{
+  "$id": "https://care-link/contracts/surfaces/assertion_request.v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Field-surface check only; not complete contract or runtime conformance.",
+  "properties": {
+    "actor_ref": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "assertion": {
+      "type": "object"
+    },
+    "assertion_ref": {
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "type": "string"
+    },
+    "consent_ref": {
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "type": "string"
+    },
+    "content_class": {
+      "enum": [
+        "stub"
+      ],
+      "type": "string"
+    },
+    "data_fields": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "deployment_ref": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "environment": {
+      "enum": [
+        "demo"
+      ],
+      "type": "string"
+    },
+    "operation": {
+      "enum": [
+        "read",
+        "append"
+      ],
+      "type": "string"
+    },
+    "parent_ref": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "population": {
+      "enum": [
+        "synthetic"
+      ],
+      "type": "string"
+    },
+    "purpose": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "request_id": {
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "type": "string"
+    },
+    "session_ref": {
+      "minLength": 1,
+      "type": "string"
+    }
+  },
+  "required": [
+    "request_id",
+    "deployment_ref",
+    "environment",
+    "population",
+    "content_class",
+    "session_ref",
+    "actor_ref",
+    "operation",
+    "parent_ref",
+    "data_fields",
+    "purpose",
+    "consent_ref"
+  ],
+  "type": "object"
+}

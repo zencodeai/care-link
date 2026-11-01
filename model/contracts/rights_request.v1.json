@@ -1,0 +1,28 @@
+{
+  "id": "rights_request.v1", "schema_version": "1.0.0", "name": "rights_request", "version": 1,
+  "title": "Scoped synthetic export or deletion request", "status": "active",
+  "producers": ["EL-EDGE-BFF"], "consumers": ["EL-STORES"],
+  "description": "Passive data-plane facade contract, not a new authority node or transport grant. Concrete placement and disposition dependencies require an approved binding.",
+  "fields": [
+    {"name": "request_id", "type": "uuid", "required": true},
+    {"name": "deployment_ref", "type": "opaque-string", "required": true},
+    {"name": "environment", "type": "enum{demo}", "required": true},
+    {"name": "population", "type": "enum{synthetic}", "required": true},
+    {"name": "content_class", "type": "enum{stub}", "required": true},
+    {"name": "session_ref", "type": "opaque-string", "required": true},
+    {"name": "actor_ref", "type": "opaque-string", "required": true},
+    {"name": "subject_ref", "type": "opaque-string", "required": true},
+    {"name": "operation", "type": "enum{export,delete,status}", "required": true},
+    {"name": "data_class", "type": "opaque-string", "required": true},
+    {"name": "purpose", "type": "opaque-string", "required": true},
+    {"name": "framework_ref", "type": "opaque-string", "required": true},
+    {"name": "assurance_ref", "type": "opaque-string", "required": true},
+    {"name": "job_ref", "type": "uuid", "required": false}
+  ],
+  "preconditions": ["Resolve trusted AL3 and user authority, current authorization/consent/disclosure, exact class/purpose/framework profile and subject/session scope. Status requires job_ref and ownership validation; it is not an unauthenticated polling endpoint.", "Missing governance profile, retention/hold/backup/deletion schedule or artifact binding denies activation. Never export audit content through this interface or apply disposable-data deletion to audit WORM records. No community classification is invented."],
+  "postconditions": ["Durably audit before publishing any scoped export or job response. Unchanged scoped requests are idempotent; changed reuse is denied. A deletion acknowledgement is PENDING, not proof of erasure across stores/backups."],
+  "error_taxonomy": [{"code": "rights.invalid_request", "meaning": "Malformed scope, unknown operation, budget or idempotency conflict."}, {"code": "rights.denied", "meaning": "Missing verified AL3/authority/consent or forbidden data class."}, {"code": "rights.profile_unbound", "meaning": "Missing or ambiguous applicable framework, schedule or binding."}, {"code": "rights.unavailable", "meaning": "Store, disposition or audit unavailable."}],
+  "failure_mode": "fail_closed", "degraded_behaviour": "No export or purge on missing authority/profile; no false completion. Holds and backup-pending states remain visible.",
+  "latency_budget": null, "invariants_touched": ["INV-2", "INV-7", "INV-16"],
+  "source": {"doc": "FRS", "doc_version": "v1.1", "ref": "FR-H5, FR-L7, §8.1–§8.2; HLD §8.4, §11.4"}
+}

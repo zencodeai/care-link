@@ -1,0 +1,27 @@
+{
+  "id": "access_request.v1", "schema_version": "1.0.0", "name": "access_request", "version": 1,
+  "title": "Scoped resource access evaluation request", "status": "active",
+  "producers": ["EL-BROKER"], "consumers": ["EL-PDP"],
+  "fields": [
+    {"name": "request_id", "type": "uuid", "required": true},
+    {"name": "deployment_ref", "type": "opaque-string", "required": true},
+    {"name": "environment", "type": "enum{demo}", "required": true},
+    {"name": "population", "type": "enum{synthetic}", "required": true},
+    {"name": "content_class", "type": "enum{stub}", "required": true},
+    {"name": "session_ref", "type": "opaque-string", "required": true},
+    {"name": "actor_ref", "type": "opaque-string", "required": true},
+    {"name": "operation", "type": "opaque-string", "required": true, "note": "Must resolve to an approved operation; this string does not confer a capability."},
+    {"name": "resource_ref", "type": "opaque-string", "required": true},
+    {"name": "data_fields", "type": "array<string>", "required": true},
+    {"name": "purpose", "type": "opaque-string", "required": true},
+    {"name": "assignment_ref", "type": "opaque-string", "required": true},
+    {"name": "assurance_ref", "type": "opaque-string", "required": true},
+    {"name": "jit_grant_ref", "type": "opaque-string", "required": false}
+  ],
+  "preconditions": ["Broker authenticates actor; disposer resolves assignments, assurance, resource ownership and any JIT grant from trusted sources. No client-selected roles, assurance value, youth basis or approver claim is authoritative.", "Apply existing signed policy, consent and disclosure gates unchanged. Different-person JIT approval cannot be demonstrated with two accounts controlled by one person; missing evidence denies access. No standing human store credentials."],
+  "postconditions": ["Result is access_response.v1; audit before result. Access PERMIT alone is not consent, execution, or a data-store credential. Preserve assigned/own resource, field and deployment scope and all separation-of-duty rules."],
+  "error_taxonomy": [{"code": "access.invalid_request", "meaning": "Invalid operation or scope."}, {"code": "access.denied", "meaning": "Missing authority, expired/revoked grant, same-person approval, consent or disclosure basis."}, {"code": "access.unavailable", "meaning": "Unbound/unreadable policy, identity, assignment, proof, grant or audit."}],
+  "failure_mode": "fail_closed", "degraded_behaviour": "DENY; do not widen role, field, purpose or population scope. No exception to youth disclosure or audit immutability.",
+  "latency_budget": null, "invariants_touched": ["INV-2", "INV-7", "INV-15", "INV-16"],
+  "source": {"doc": "HLD", "doc_version": "v0.1", "ref": "§8.1–§8.6"}
+}

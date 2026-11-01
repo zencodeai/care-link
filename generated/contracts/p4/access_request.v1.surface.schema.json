@@ -1,0 +1,89 @@
+{
+  "$id": "https://care-link/contracts/surfaces/access_request.v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Field-surface check only; not complete contract or runtime conformance.",
+  "properties": {
+    "actor_ref": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "assignment_ref": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "assurance_ref": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "content_class": {
+      "enum": [
+        "stub"
+      ],
+      "type": "string"
+    },
+    "data_fields": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "deployment_ref": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "environment": {
+      "enum": [
+        "demo"
+      ],
+      "type": "string"
+    },
+    "jit_grant_ref": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "operation": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "population": {
+      "enum": [
+        "synthetic"
+      ],
+      "type": "string"
+    },
+    "purpose": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "request_id": {
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "type": "string"
+    },
+    "resource_ref": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "session_ref": {
+      "minLength": 1,
+      "type": "string"
+    }
+  },
+  "required": [
+    "request_id",
+    "deployment_ref",
+    "environment",
+    "population",
+    "content_class",
+    "session_ref",
+    "actor_ref",
+    "operation",
+    "resource_ref",
+    "data_fields",
+    "purpose",
+    "assignment_ref",
+    "assurance_ref"
+  ],
+  "type": "object"
+}

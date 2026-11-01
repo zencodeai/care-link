@@ -50,6 +50,7 @@ validators = (
     ("validate_policies.py", ()),
     ("validate_bindings.py", ()),
     ("validate_dispositions.py", ()),
+    ("tests/test_p4_contracts.py", ()),
 )
 for s, args in validators:
     code, out = run(s, *args)

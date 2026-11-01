@@ -1,0 +1,27 @@
+{
+  "id": "rights_response.v1", "schema_version": "1.0.0", "name": "rights_response", "version": 1,
+  "title": "Scoped export or deletion-job result", "status": "active",
+  "producers": ["EL-STORES"], "consumers": ["EL-EDGE-BFF"],
+  "fields": [
+    {"name": "request_id", "type": "uuid", "required": true},
+    {"name": "deployment_ref", "type": "opaque-string", "required": true},
+    {"name": "environment", "type": "enum{demo}", "required": true},
+    {"name": "population", "type": "enum{synthetic}", "required": true},
+    {"name": "content_class", "type": "enum{stub}", "required": true},
+    {"name": "session_ref", "type": "opaque-string", "required": true},
+    {"name": "outcome", "type": "enum{PERMIT,DENY,UNAVAILABLE}", "required": true},
+    {"name": "code", "type": "opaque-string", "required": true},
+    {"name": "audit_event_ref", "type": "uuid", "required": true},
+    {"name": "job_ref", "type": "uuid", "required": false},
+    {"name": "state", "type": "enum{PENDING,BLOCKED,COMPLETE}", "required": false},
+    {"name": "pending_scopes", "type": "array<string>", "required": false},
+    {"name": "export_payload", "type": "object", "required": false},
+    {"name": "export_hash", "type": "sha256", "required": false}
+  ],
+  "preconditions": ["Match authenticated rights_request.v1 scope and acknowledged durable audit. Validate export nested rows, field allow-list, subject/class/purpose and configured count/byte budgets before release."],
+  "postconditions": ["Only authorized export returns export_payload and its canonical digest. Deletion/status returns job_ref/state/pending_scopes, no export. COMPLETE requires version-bound evidence for every applicable live and backup scope with no unresolved hold. Component-only jobs remain PENDING. DENY/UNAVAILABLE return no payload, digest or job details."],
+  "error_taxonomy": [{"code": "rights.invalid_result", "meaning": "Scope mismatch, unaudited result, payload leak or unsupported completion claim; reject."}],
+  "failure_mode": "fail_closed", "degraded_behaviour": "No sensitive result or completed-erasure claim on missing evidence. Transport failure, not a fabricated audit acknowledgement, if audit is down.",
+  "latency_budget": null, "invariants_touched": ["INV-2", "INV-7", "INV-16"],
+  "source": {"doc": "FRS", "doc_version": "v1.1", "ref": "FR-H5, §8.1; HLD §8.4, §11.2–§11.4"}
+}

@@ -3,7 +3,7 @@
     "requirements": 114,
     "invariants": 16,
     "elements": 37,
-    "contracts": 5,
+    "contracts": 13,
     "data_classes": 10
   },
   "invariants": {
@@ -54,9 +54,15 @@
         "EL-YOUTH"
       ],
       "contracts": [
+        "access_request.v1",
+        "access_response.v1",
+        "assertion_request.v1",
+        "assertion_response.v1",
         "broker_decision.v1",
         "consent_record.v1",
-        "proposal_envelope.v1"
+        "proposal_envelope.v1",
+        "rights_request.v1",
+        "rights_response.v1"
       ],
       "data": [
         "DC-CONSENT-RECORD",
@@ -90,6 +96,8 @@
         "EL-SDIR"
       ],
       "contracts": [
+        "assertion_request.v1",
+        "assertion_response.v1",
         "proposal_envelope.v1",
         "turn_envelope.v1"
       ],
@@ -209,7 +217,16 @@
         "EL-CONT",
         "EL-STORES"
       ],
-      "contracts": [],
+      "contracts": [
+        "access_request.v1",
+        "access_response.v1",
+        "assertion_request.v1",
+        "assertion_response.v1",
+        "rights_request.v1",
+        "rights_response.v1",
+        "session_request.v1",
+        "session_response.v1"
+      ],
       "data": [
         "DC-CARER",
         "DC-PID"
@@ -238,7 +255,10 @@
         "EL-EDGE-SGW",
         "EL-STATIC"
       ],
-      "contracts": [],
+      "contracts": [
+        "session_request.v1",
+        "session_response.v1"
+      ],
       "data": [],
       "verification": [
         "chaos_drill"
@@ -262,7 +282,10 @@
         "EL-KILL",
         "EL-STATIC"
       ],
-      "contracts": [],
+      "contracts": [
+        "session_request.v1",
+        "session_response.v1"
+      ],
       "data": [],
       "verification": [
         "chaos_drill"
@@ -360,7 +383,9 @@
         "EL-REPLAY",
         "EL-VER"
       ],
-      "contracts": [],
+      "contracts": [
+        "access_response.v1"
+      ],
       "data": [
         "DC-SESSION"
       ],
@@ -388,7 +413,10 @@
         "EL-PRE",
         "EL-QUEUE"
       ],
-      "contracts": [],
+      "contracts": [
+        "session_request.v1",
+        "session_response.v1"
+      ],
       "data": [],
       "verification": [
         "static_predicate_test",
@@ -410,7 +438,10 @@
       "elements": [
         "EL-CONSOLE"
       ],
-      "contracts": [],
+      "contracts": [
+        "access_request.v1",
+        "access_response.v1"
+      ],
       "data": [],
       "verification": [
         "access_control_test",
@@ -435,7 +466,14 @@
         "EL-STORES",
         "EL-YOUTH"
       ],
-      "contracts": [],
+      "contracts": [
+        "access_request.v1",
+        "access_response.v1",
+        "assertion_request.v1",
+        "assertion_response.v1",
+        "rights_request.v1",
+        "rights_response.v1"
+      ],
       "data": [
         "DC-CRISIS-PLAN"
       ],
@@ -472,7 +510,16 @@
         "EL-STORES"
       ],
       "disposition": null,
-      "contracts": [],
+      "contracts": [
+        "access_request.v1",
+        "access_response.v1",
+        "assertion_request.v1",
+        "assertion_response.v1",
+        "rights_request.v1",
+        "rights_response.v1",
+        "session_request.v1",
+        "session_response.v1"
+      ],
       "data": [
         "DC-CARER",
         "DC-PID"
@@ -692,6 +739,8 @@
       ],
       "disposition": null,
       "contracts": [
+        "assertion_request.v1",
+        "assertion_response.v1",
         "proposal_envelope.v1",
         "turn_envelope.v1"
       ],
@@ -717,7 +766,10 @@
         "EL-STATIC"
       ],
       "disposition": null,
-      "contracts": [],
+      "contracts": [
+        "session_request.v1",
+        "session_response.v1"
+      ],
       "data": []
     },
     "FR-C4": {
@@ -1086,7 +1138,10 @@
       ],
       "elements": [],
       "disposition": null,
-      "contracts": [],
+      "contracts": [
+        "session_request.v1",
+        "session_response.v1"
+      ],
       "data": []
     },
     "FR-F4": {
@@ -1125,7 +1180,10 @@
         "EL-STATIC"
       ],
       "disposition": null,
-      "contracts": [],
+      "contracts": [
+        "session_request.v1",
+        "session_response.v1"
+      ],
       "data": []
     },
     "FR-F7": {
@@ -1200,7 +1258,10 @@
         "EL-CONSOLE"
       ],
       "disposition": null,
-      "contracts": [],
+      "contracts": [
+        "access_request.v1",
+        "access_response.v1"
+      ],
       "data": []
     },
     "FR-G6": {
@@ -1253,9 +1314,17 @@
       ],
       "disposition": null,
       "contracts": [
+        "access_request.v1",
+        "access_response.v1",
+        "assertion_request.v1",
+        "assertion_response.v1",
         "broker_decision.v1",
         "consent_record.v1",
-        "proposal_envelope.v1"
+        "proposal_envelope.v1",
+        "rights_request.v1",
+        "rights_response.v1",
+        "session_request.v1",
+        "session_response.v1"
       ],
       "data": [
         "DC-CARER",
@@ -1314,9 +1383,15 @@
       ],
       "disposition": null,
       "contracts": [
+        "access_request.v1",
+        "access_response.v1",
+        "assertion_request.v1",
+        "assertion_response.v1",
         "broker_decision.v1",
         "consent_record.v1",
-        "proposal_envelope.v1"
+        "proposal_envelope.v1",
+        "rights_request.v1",
+        "rights_response.v1"
       ],
       "data": [
         "DC-CONSENT-RECORD",
@@ -1364,7 +1439,14 @@
         "EL-YOUTH"
       ],
       "disposition": null,
-      "contracts": [],
+      "contracts": [
+        "access_request.v1",
+        "access_response.v1",
+        "assertion_request.v1",
+        "assertion_response.v1",
+        "rights_request.v1",
+        "rights_response.v1"
+      ],
       "data": [
         "DC-CRISIS-PLAN"
       ]
@@ -1386,7 +1468,14 @@
         "EL-YOUTH"
       ],
       "disposition": null,
-      "contracts": [],
+      "contracts": [
+        "access_request.v1",
+        "access_response.v1",
+        "assertion_request.v1",
+        "assertion_response.v1",
+        "rights_request.v1",
+        "rights_response.v1"
+      ],
       "data": [
         "DC-CRISIS-PLAN"
       ]
@@ -1557,6 +1646,7 @@
       ],
       "disposition": null,
       "contracts": [
+        "access_response.v1",
         "audit_event.v1",
         "broker_decision.v1",
         "turn_envelope.v1"
@@ -1696,9 +1786,15 @@
       ],
       "disposition": null,
       "contracts": [
+        "access_request.v1",
+        "access_response.v1",
+        "assertion_request.v1",
+        "assertion_response.v1",
         "broker_decision.v1",
         "consent_record.v1",
-        "proposal_envelope.v1"
+        "proposal_envelope.v1",
+        "rights_request.v1",
+        "rights_response.v1"
       ],
       "data": [
         "DC-CONSENT-RECORD",
@@ -1716,6 +1812,8 @@
       ],
       "disposition": null,
       "contracts": [
+        "assertion_request.v1",
+        "assertion_response.v1",
         "proposal_envelope.v1",
         "turn_envelope.v1"
       ],
@@ -1752,7 +1850,10 @@
         "EL-KILL"
       ],
       "disposition": null,
-      "contracts": [],
+      "contracts": [
+        "session_request.v1",
+        "session_response.v1"
+      ],
       "data": []
     },
     "FR-L7": {
@@ -1763,7 +1864,16 @@
         "EL-CONT"
       ],
       "disposition": null,
-      "contracts": [],
+      "contracts": [
+        "access_request.v1",
+        "access_response.v1",
+        "assertion_request.v1",
+        "assertion_response.v1",
+        "rights_request.v1",
+        "rights_response.v1",
+        "session_request.v1",
+        "session_response.v1"
+      ],
       "data": [
         "DC-CARER",
         "DC-PID"
@@ -1935,6 +2045,7 @@
       ],
       "disposition": null,
       "contracts": [
+        "access_response.v1",
         "audit_event.v1",
         "broker_decision.v1",
         "turn_envelope.v1"
@@ -1994,7 +2105,10 @@
         "EL-STATIC"
       ],
       "disposition": null,
-      "contracts": [],
+      "contracts": [
+        "session_request.v1",
+        "session_response.v1"
+      ],
       "data": []
     },
     "NFR-20": {

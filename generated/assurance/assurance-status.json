@@ -207,6 +207,7 @@
       "BND-INFERENCE",
       "BND-MESH-AUTHZ",
       "BND-NETWORK-POLICY",
+      "BND-P4-LOCAL",
       "BND-POLICY-ENGINE",
       "BND-RESIDENCY",
       "BND-SIGNING",
