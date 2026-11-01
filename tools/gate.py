@@ -52,6 +52,7 @@ validators = (
     ("validate_dispositions.py", ()),
     ("tests/test_p4_contracts.py", ()),
     ("tests/test_passive_profiles.py", ()),
+    ("tests/test_external_profiles.py", ()),
 )
 for s, args in validators:
     code, out = run(s, *args)
