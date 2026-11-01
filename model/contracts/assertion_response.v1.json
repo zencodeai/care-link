@@ -1,0 +1,25 @@
+{
+  "id": "assertion_response.v1", "schema_version": "1.0.0", "name": "assertion_response", "version": 1,
+  "title": "Attributed plan assertion result", "status": "active",
+  "producers": ["EL-PLAN"], "consumers": ["EL-BROKER"],
+  "fields": [
+    {"name": "request_id", "type": "uuid", "required": true},
+    {"name": "deployment_ref", "type": "opaque-string", "required": true},
+    {"name": "environment", "type": "enum{demo}", "required": true},
+    {"name": "population", "type": "enum{synthetic}", "required": true},
+    {"name": "content_class", "type": "enum{stub}", "required": true},
+    {"name": "session_ref", "type": "opaque-string", "required": true},
+    {"name": "parent_ref", "type": "opaque-string", "required": true},
+    {"name": "outcome", "type": "enum{PERMIT,DENY,REQUIRE_HUMAN,UNAVAILABLE}", "required": true},
+    {"name": "code", "type": "opaque-string", "required": true},
+    {"name": "audit_event_ref", "type": "uuid", "required": true},
+    {"name": "entries", "type": "array<object>", "required": false, "note": "Each envelope preserves assertion_ref, parent/field, consent_ref and complete DC-INFO-ASSERTION attribution. Validate every nested entry at the adapter."},
+    {"name": "conflicting_fields", "type": "array<string>", "required": false}
+  ],
+  "preconditions": ["Exact request correlation, acknowledged audit, current field filters and consent/disclosure gates; nested attribution and configured response bounds verified."],
+  "postconditions": ["Authorized read returns all in-scope attributed conflicts. Safety-relevant conflict yields REQUIRE_HUMAN, never automated conflict resolution or execution. DENY/UNAVAILABLE contain no entries. No result if audit fails."],
+  "error_taxonomy": [{"code": "assertion.invalid_result", "meaning": "Unknown parent/scope, missing attribution, unbounded content or malformed result; discard."}],
+  "failure_mode": "fail_closed", "degraded_behaviour": "No content from an invalid result; request human review for attributed safety-relevant conflict.",
+  "latency_budget": "Retrieval <=10s p99 (HLD §6.4)", "invariants_touched": ["INV-2", "INV-3", "INV-7", "INV-16"],
+  "source": {"doc": "HLD", "doc_version": "v0.1", "ref": "§6.4; FRS §8.1–§8.2, R-13"}
+}

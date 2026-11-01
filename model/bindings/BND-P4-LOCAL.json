@@ -1,0 +1,12 @@
+{
+  "id": "BND-P4-LOCAL", "schema_version": "1.0.0", "name": "p4_local", "status": "active",
+  "title": "P4 isolated local-demo transport and data binding prerequisites",
+  "binds": ["EL-EDGE-BFF", "EL-EDGE-SGW", "EL-CONT", "EL-BROKER", "EL-PDP", "EL-PLAN", "EL-STORES", "EL-LEDGER", "DC-SESSION", "DC-PID", "DC-CARER", "DC-INFO-ASSERTION", "DC-CONSENT-RECORD"],
+  "binding_state": "unbound", "target_technology": null,
+  "candidates": ["Local Kubernetes services with Cilium, Istio and SPIRE; isolated PostgreSQL application database and separate local Keycloak identity provider; OpenBao field-encryption service using a dedicated P4 key, not audit credentials or keys"],
+  "decision_ref": ["AQ-7", "P1Q-2", "P1Q-6"],
+  "concern": "Preparation only: explicit passive gateway/data-store transport paths, authenticated proof/assignment/JIT adapters, service placement, generated policies, separate application roles and field-encryption identity. ADR-5 passive nodes stay unclassed; contracts do not authorize connections.",
+  "realizes": "A generated P4 contract-surface/prerequisite inventory. Deployment manifests require a separately approved exact artifact, passive-path, network/mesh, identity, audit, lifetime and class/purpose retention profile. This binding emits no live allow-list, credentials, store provisioning or activation.",
+  "rationale": "2026-11-01 user authorizes model-side work and one exact profile for review, not live activation. AQ-15/AQ-24, AQ-10/AQ-27/AQ-37/AQ-51 and AQ-28/AQ-40 remain open; no lifetime, retention or community taxonomy is selected in the model. Existing stores, keys, fallback, authority graph, Z2 and all invariants/policies are unchanged.",
+  "source": {"doc": "HLD", "doc_version": "v0.1", "ref": "§8.1–§8.6, §11.1–§11.4; ADR-5"}
+}

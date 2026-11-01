@@ -1,0 +1,36 @@
+{
+  "id": "session_request.v1", "schema_version": "1.0.0", "name": "session_request", "version": 1,
+  "title": "Synthetic session and explicit continuation request", "status": "active",
+  "direction": "Z1 gateway -> Z4 continuation service (binding not activated)",
+  "description": "Closed-demo interface. Credential and proof references are resolved by trusted adapters, never accepted as client assertions of admission or assurance. This contract does not grant a transport edge.",
+  "producers": ["EL-EDGE-SGW"], "consumers": ["EL-CONT"],
+  "fields": [
+    {"name": "request_id", "type": "uuid", "required": true},
+    {"name": "deployment_ref", "type": "opaque-string", "required": true},
+    {"name": "environment", "type": "enum{demo}", "required": true},
+    {"name": "population", "type": "enum{synthetic}", "required": true},
+    {"name": "content_class", "type": "enum{stub}", "required": true},
+    {"name": "actor_ref", "type": "opaque-string", "required": true, "note": "Authenticated gateway projection, not a client-selected identity."},
+    {"name": "session_ref", "type": "opaque-string", "required": true, "note": "Fresh server-assigned reference on creation; never derived from metadata."},
+    {"name": "operation", "type": "enum{create,resume,assurance,link}", "required": true},
+    {"name": "channel", "type": "opaque-string", "required": true},
+    {"name": "admission_ref", "type": "opaque-string", "required": false},
+    {"name": "continuation_token", "type": "opaque-string", "required": false, "note": "Secret; never logged, exported or persisted in plaintext. Resume consumes and rotates it atomically without extending absolute expiry."},
+    {"name": "explicit_act_ref", "type": "opaque-string", "required": false},
+    {"name": "proof_ref", "type": "opaque-string", "required": false, "note": "Server-resolved possession, re-authentication and step-up evidence bound to actor/session/deployment, not an AL supplied by a client."},
+    {"name": "identified_ref", "type": "opaque-string", "required": false}
+  ],
+  "preconditions": [
+    "Create requires verified closed-demo admission and a fresh server session reference; resume requires the bound token and explicit act; assurance requires a trusted proof reference; link requires identified_ref, explicit act and verified AL3.",
+    "An approved explicit lifetime/freshness/cooling-off profile and bound adapters are required before deployment. No metadata raises assurance. Operation-specific fields are required only for that operation; reject irrelevant secret/proof/identity fields."
+  ],
+  "postconditions": ["Persist token digest only; consume/rotate exactly once; do not extend absolute expiry or silently link sessions. Durable conformant audit acknowledgement precedes any result. Duplicate request IDs with changed scope fail closed."],
+  "error_taxonomy": [
+    {"code": "session.invalid_request", "meaning": "Malformed, unsupported or operation-inconsistent request; no mutation."},
+    {"code": "session.denied", "meaning": "Missing, expired, replayed, mismatched or insufficient admission/proof; no session/identity leak."},
+    {"code": "session.unavailable", "meaning": "Profile, proof, store or audit unavailable; no success and no secret returned."}
+  ],
+  "failure_mode": "fail_closed", "degraded_behaviour": "Return safe denial/unavailability. Gateway keeps the independent static path available without calling or governing fallback. Never terminate a session on system initiative.",
+  "latency_budget": null, "invariants_touched": ["INV-7", "INV-8", "INV-9", "INV-14"],
+  "source": {"doc": "HLD", "doc_version": "v0.1", "ref": "§6.1, §8.1, §8.4; FR-L7"}
+}

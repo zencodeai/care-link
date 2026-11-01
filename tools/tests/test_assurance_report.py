@@ -29,7 +29,8 @@ class AssuranceReportTests(unittest.TestCase):
     def test_all_stub_policies_and_unbound_bindings_are_visible(self):
         constraints = self.report["constraints"]
         self.assertEqual(len(constraints["stub_policies"]), 5)
-        self.assertEqual(len(constraints["unbound_bindings"]), 8)
+        self.assertEqual(len(constraints["unbound_bindings"]), 9)
+        self.assertIn("BND-P4-LOCAL", constraints["unbound_bindings"])
         self.assertIn("P1Q-4", constraints["open_invariant_parameters"])
 
     def test_fixture_evidence_is_not_component_evidence(self):

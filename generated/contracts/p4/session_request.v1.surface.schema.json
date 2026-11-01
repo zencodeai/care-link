@@ -1,0 +1,87 @@
+{
+  "$id": "https://care-link/contracts/surfaces/session_request.v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Field-surface check only; not complete contract or runtime conformance.",
+  "properties": {
+    "actor_ref": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "admission_ref": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "channel": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "content_class": {
+      "enum": [
+        "stub"
+      ],
+      "type": "string"
+    },
+    "continuation_token": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "deployment_ref": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "environment": {
+      "enum": [
+        "demo"
+      ],
+      "type": "string"
+    },
+    "explicit_act_ref": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "identified_ref": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "operation": {
+      "enum": [
+        "create",
+        "resume",
+        "assurance",
+        "link"
+      ],
+      "type": "string"
+    },
+    "population": {
+      "enum": [
+        "synthetic"
+      ],
+      "type": "string"
+    },
+    "proof_ref": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "request_id": {
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "type": "string"
+    },
+    "session_ref": {
+      "minLength": 1,
+      "type": "string"
+    }
+  },
+  "required": [
+    "request_id",
+    "deployment_ref",
+    "environment",
+    "population",
+    "content_class",
+    "actor_ref",
+    "session_ref",
+    "operation",
+    "channel"
+  ],
+  "type": "object"
+}

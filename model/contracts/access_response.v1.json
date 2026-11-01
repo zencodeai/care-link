@@ -1,0 +1,24 @@
+{
+  "id": "access_response.v1", "schema_version": "1.0.0", "name": "access_response", "version": 1,
+  "title": "Scoped resource access evaluation result", "status": "active",
+  "producers": ["EL-PDP"], "consumers": ["EL-BROKER"],
+  "fields": [
+    {"name": "request_id", "type": "uuid", "required": true},
+    {"name": "deployment_ref", "type": "opaque-string", "required": true},
+    {"name": "environment", "type": "enum{demo}", "required": true},
+    {"name": "population", "type": "enum{synthetic}", "required": true},
+    {"name": "content_class", "type": "enum{stub}", "required": true},
+    {"name": "session_ref", "type": "opaque-string", "required": true},
+    {"name": "request_hash", "type": "sha256", "required": true},
+    {"name": "outcome", "type": "enum{PERMIT,DENY,REQUIRE_HUMAN}", "required": true},
+    {"name": "code", "type": "opaque-string", "required": true},
+    {"name": "policy_version", "type": "opaque-string", "required": true},
+    {"name": "audit_event_ref", "type": "uuid", "required": true}
+  ],
+  "preconditions": ["Match the complete canonical access_request.v1 digest, actor/session/deployment and approved policy version; authenticated disposer response and acknowledged audit are mandatory."],
+  "postconditions": ["Only PERMIT advances to the separate consent and data-plane gates. DENY and REQUIRE_HUMAN authorize no execution. Re-evaluate expiry, revocation and changed scope before acting; a cached digest is not an enduring grant."],
+  "error_taxonomy": [{"code": "access.invalid_result", "meaning": "Uncorrelated, unauthenticated, unknown-version or malformed decision; deny."}],
+  "failure_mode": "fail_closed", "degraded_behaviour": "No result or unavailable audit means DENY at the caller; do not fabricate an audited result.",
+  "latency_budget": null, "invariants_touched": ["INV-2", "INV-7", "INV-13", "INV-15", "INV-16"],
+  "source": {"doc": "HLD", "doc_version": "v0.1", "ref": "§8.2–§8.6"}
+}

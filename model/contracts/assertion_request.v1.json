@@ -1,0 +1,27 @@
+{
+  "id": "assertion_request.v1", "schema_version": "1.0.0", "name": "assertion_request", "version": 1,
+  "title": "Attributed plan assertion operation", "status": "active",
+  "producers": ["EL-BROKER"], "consumers": ["EL-PLAN"],
+  "fields": [
+    {"name": "request_id", "type": "uuid", "required": true},
+    {"name": "deployment_ref", "type": "opaque-string", "required": true},
+    {"name": "environment", "type": "enum{demo}", "required": true},
+    {"name": "population", "type": "enum{synthetic}", "required": true},
+    {"name": "content_class", "type": "enum{stub}", "required": true},
+    {"name": "session_ref", "type": "opaque-string", "required": true},
+    {"name": "actor_ref", "type": "opaque-string", "required": true},
+    {"name": "operation", "type": "enum{read,append}", "required": true},
+    {"name": "parent_ref", "type": "opaque-string", "required": true},
+    {"name": "data_fields", "type": "array<string>", "required": true},
+    {"name": "purpose", "type": "opaque-string", "required": true},
+    {"name": "consent_ref", "type": "uuid", "required": true},
+    {"name": "assertion_ref", "type": "uuid", "required": false},
+    {"name": "assertion", "type": "object", "required": false, "note": "Append only: DC-INFO-ASSERTION field_value, author, subject, source_type, verification_status, effective_date, dispute_status. No silently promoted verification; nested schema validation is required at the adapter."}
+  ],
+  "preconditions": ["Current authorization, assurance, exact consent scope and disclosure basis must all pass. Resolve parent and author; append requires assertion_ref and a fully validated attributed assertion; read rejects append-only fields. A consent reference is not permission.", "Explicit field/value/count/byte bounds are required from the approved profile; reject unspecified fields, cross-session/parent/subject or population mismatches."],
+  "postconditions": ["Retain competing attributed reports; no last-writer-wins claim of truth. Same assertion_ref with changed content is an idempotency conflict. Safety-relevant conflicts require human review. Audit before any result; sensitive assertion data are not copied into audit."],
+  "error_taxonomy": [{"code": "assertion.invalid_request", "meaning": "Malformed attribution or scope/budget mismatch."}, {"code": "assertion.denied", "meaning": "Authorization, consent or disclosure basis absent."}, {"code": "assertion.idempotency_conflict", "meaning": "Existing reference has different content; preserve original."}, {"code": "assertion.unavailable", "meaning": "Policy, store, encryption or audit unavailable."}],
+  "failure_mode": "fail_closed", "degraded_behaviour": "No read/append on unavailable gates; preserve conflicting sources without silently choosing a winner.",
+  "latency_budget": "Retrieval <=10s p99 (HLD §6.4)", "invariants_touched": ["INV-2", "INV-3", "INV-7", "INV-16"],
+  "source": {"doc": "HLD", "doc_version": "v0.1", "ref": "§6.4; FRS §8.1–§8.2, R-13"}
+}

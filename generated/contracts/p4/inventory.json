@@ -1,0 +1,1162 @@
+{
+  "binding": {
+    "binding_state": "unbound",
+    "binds": [
+      "EL-EDGE-BFF",
+      "EL-EDGE-SGW",
+      "EL-CONT",
+      "EL-BROKER",
+      "EL-PDP",
+      "EL-PLAN",
+      "EL-STORES",
+      "EL-LEDGER",
+      "DC-SESSION",
+      "DC-PID",
+      "DC-CARER",
+      "DC-INFO-ASSERTION",
+      "DC-CONSENT-RECORD"
+    ],
+    "candidates": [
+      "Local Kubernetes services with Cilium, Istio and SPIRE; isolated PostgreSQL application database and separate local Keycloak identity provider; OpenBao field-encryption service using a dedicated P4 key, not audit credentials or keys"
+    ],
+    "concern": "Preparation only: explicit passive gateway/data-store transport paths, authenticated proof/assignment/JIT adapters, service placement, generated policies, separate application roles and field-encryption identity. ADR-5 passive nodes stay unclassed; contracts do not authorize connections.",
+    "decision_ref": [
+      "AQ-7",
+      "P1Q-2",
+      "P1Q-6"
+    ],
+    "id": "BND-P4-LOCAL",
+    "name": "p4_local",
+    "rationale": "2026-11-01 user authorizes model-side work and one exact profile for review, not live activation. AQ-15/AQ-24, AQ-10/AQ-27/AQ-37/AQ-51 and AQ-28/AQ-40 remain open; no lifetime, retention or community taxonomy is selected in the model. Existing stores, keys, fallback, authority graph, Z2 and all invariants/policies are unchanged.",
+    "realizes": "A generated P4 contract-surface/prerequisite inventory. Deployment manifests require a separately approved exact artifact, passive-path, network/mesh, identity, audit, lifetime and class/purpose retention profile. This binding emits no live allow-list, credentials, store provisioning or activation.",
+    "schema_version": "1.0.0",
+    "source": {
+      "doc": "HLD",
+      "doc_version": "v0.1",
+      "ref": "§8.1–§8.6, §11.1–§11.4; ADR-5"
+    },
+    "status": "active",
+    "target_technology": null,
+    "title": "P4 isolated local-demo transport and data binding prerequisites"
+  },
+  "broker_consumes": [
+    "EL-PDP",
+    "EL-GUARD",
+    "EL-CAPTOK",
+    "EL-SDIR",
+    "EL-LEGAL",
+    "EL-PLAN",
+    "EL-QUEUE",
+    "EL-HANDOFF",
+    "EL-REFER",
+    "EL-AUDIT"
+  ],
+  "content_class": "stub",
+  "contracts": {
+    "access_request.v1": {
+      "consumers": [
+        "EL-PDP"
+      ],
+      "degraded_behaviour": "DENY; do not widen role, field, purpose or population scope. No exception to youth disclosure or audit immutability.",
+      "error_taxonomy": [
+        {
+          "code": "access.invalid_request",
+          "meaning": "Invalid operation or scope."
+        },
+        {
+          "code": "access.denied",
+          "meaning": "Missing authority, expired/revoked grant, same-person approval, consent or disclosure basis."
+        },
+        {
+          "code": "access.unavailable",
+          "meaning": "Unbound/unreadable policy, identity, assignment, proof, grant or audit."
+        }
+      ],
+      "failure_mode": "fail_closed",
+      "fields": [
+        {
+          "name": "request_id",
+          "required": true,
+          "type": "uuid"
+        },
+        {
+          "name": "deployment_ref",
+          "required": true,
+          "type": "opaque-string"
+        },
+        {
+          "name": "environment",
+          "required": true,
+          "type": "enum{demo}"
+        },
+        {
+          "name": "population",
+          "required": true,
+          "type": "enum{synthetic}"
+        },
+        {
+          "name": "content_class",
+          "required": true,
+          "type": "enum{stub}"
+        },
+        {
+          "name": "session_ref",
+          "required": true,
+          "type": "opaque-string"
+        },
+        {
+          "name": "actor_ref",
+          "required": true,
+          "type": "opaque-string"
+        },
+        {
+          "name": "operation",
+          "note": "Must resolve to an approved operation; this string does not confer a capability.",
+          "required": true,
+          "type": "opaque-string"
+        },
+        {
+          "name": "resource_ref",
+          "required": true,
+          "type": "opaque-string"
+        },
+        {
+          "name": "data_fields",
+          "required": true,
+          "type": "array<string>"
+        },
+        {
+          "name": "purpose",
+          "required": true,
+          "type": "opaque-string"
+        },
+        {
+          "name": "assignment_ref",
+          "required": true,
+          "type": "opaque-string"
+        },
+        {
+          "name": "assurance_ref",
+          "required": true,
+          "type": "opaque-string"
+        },
+        {
+          "name": "jit_grant_ref",
+          "required": false,
+          "type": "opaque-string"
+        }
+      ],
+      "id": "access_request.v1",
+      "invariants_touched": [
+        "INV-2",
+        "INV-7",
+        "INV-15",
+        "INV-16"
+      ],
+      "latency_budget": null,
+      "name": "access_request",
+      "postconditions": [
+        "Result is access_response.v1; audit before result. Access PERMIT alone is not consent, execution, or a data-store credential. Preserve assigned/own resource, field and deployment scope and all separation-of-duty rules."
+      ],
+      "preconditions": [
+        "Broker authenticates actor; disposer resolves assignments, assurance, resource ownership and any JIT grant from trusted sources. No client-selected roles, assurance value, youth basis or approver claim is authoritative.",
+        "Apply existing signed policy, consent and disclosure gates unchanged. Different-person JIT approval cannot be demonstrated with two accounts controlled by one person; missing evidence denies access. No standing human store credentials."
+      ],
+      "producers": [
+        "EL-BROKER"
+      ],
+      "schema_version": "1.0.0",
+      "source": {
+        "doc": "HLD",
+        "doc_version": "v0.1",
+        "ref": "§8.1–§8.6"
+      },
+      "status": "active",
+      "title": "Scoped resource access evaluation request",
+      "version": 1
+    },
+    "access_response.v1": {
+      "consumers": [
+        "EL-BROKER"
+      ],
+      "degraded_behaviour": "No result or unavailable audit means DENY at the caller; do not fabricate an audited result.",
+      "error_taxonomy": [
+        {
+          "code": "access.invalid_result",
+          "meaning": "Uncorrelated, unauthenticated, unknown-version or malformed decision; deny."
+        }
+      ],
+      "failure_mode": "fail_closed",
+      "fields": [
+        {
+          "name": "request_id",
+          "required": true,
+          "type": "uuid"
+        },
+        {
+          "name": "deployment_ref",
+          "required": true,
+          "type": "opaque-string"
+        },
+        {
+          "name": "environment",
+          "required": true,
+          "type": "enum{demo}"
+        },
+        {
+          "name": "population",
+          "required": true,
+          "type": "enum{synthetic}"
+        },
+        {
+          "name": "content_class",
+          "required": true,
+          "type": "enum{stub}"
+        },
+        {
+          "name": "session_ref",
+          "required": true,
+          "type": "opaque-string"
+        },
+        {
+          "name": "request_hash",
+          "required": true,
+          "type": "sha256"
+        },
+        {
+          "name": "outcome",
+          "required": true,
+          "type": "enum{PERMIT,DENY,REQUIRE_HUMAN}"
+        },
+        {
+          "name": "code",
+          "required": true,
+          "type": "opaque-string"
+        },
+        {
+          "name": "policy_version",
+          "required": true,
+          "type": "opaque-string"
+        },
+        {
+          "name": "audit_event_ref",
+          "required": true,
+          "type": "uuid"
+        }
+      ],
+      "id": "access_response.v1",
+      "invariants_touched": [
+        "INV-2",
+        "INV-7",
+        "INV-13",
+        "INV-15",
+        "INV-16"
+      ],
+      "latency_budget": null,
+      "name": "access_response",
+      "postconditions": [
+        "Only PERMIT advances to the separate consent and data-plane gates. DENY and REQUIRE_HUMAN authorize no execution. Re-evaluate expiry, revocation and changed scope before acting; a cached digest is not an enduring grant."
+      ],
+      "preconditions": [
+        "Match the complete canonical access_request.v1 digest, actor/session/deployment and approved policy version; authenticated disposer response and acknowledged audit are mandatory."
+      ],
+      "producers": [
+        "EL-PDP"
+      ],
+      "schema_version": "1.0.0",
+      "source": {
+        "doc": "HLD",
+        "doc_version": "v0.1",
+        "ref": "§8.2–§8.6"
+      },
+      "status": "active",
+      "title": "Scoped resource access evaluation result",
+      "version": 1
+    },
+    "assertion_request.v1": {
+      "consumers": [
+        "EL-PLAN"
+      ],
+      "degraded_behaviour": "No read/append on unavailable gates; preserve conflicting sources without silently choosing a winner.",
+      "error_taxonomy": [
+        {
+          "code": "assertion.invalid_request",
+          "meaning": "Malformed attribution or scope/budget mismatch."
+        },
+        {
+          "code": "assertion.denied",
+          "meaning": "Authorization, consent or disclosure basis absent."
+        },
+        {
+          "code": "assertion.idempotency_conflict",
+          "meaning": "Existing reference has different content; preserve original."
+        },
+        {
+          "code": "assertion.unavailable",
+          "meaning": "Policy, store, encryption or audit unavailable."
+        }
+      ],
+      "failure_mode": "fail_closed",
+      "fields": [
+        {
+          "name": "request_id",
+          "required": true,
+          "type": "uuid"
+        },
+        {
+          "name": "deployment_ref",
+          "required": true,
+          "type": "opaque-string"
+        },
+        {
+          "name": "environment",
+          "required": true,
+          "type": "enum{demo}"
+        },
+        {
+          "name": "population",
+          "required": true,
+          "type": "enum{synthetic}"
+        },
+        {
+          "name": "content_class",
+          "required": true,
+          "type": "enum{stub}"
+        },
+        {
+          "name": "session_ref",
+          "required": true,
+          "type": "opaque-string"
+        },
+        {
+          "name": "actor_ref",
+          "required": true,
+          "type": "opaque-string"
+        },
+        {
+          "name": "operation",
+          "required": true,
+          "type": "enum{read,append}"
+        },
+        {
+          "name": "parent_ref",
+          "required": true,
+          "type": "opaque-string"
+        },
+        {
+          "name": "data_fields",
+          "required": true,
+          "type": "array<string>"
+        },
+        {
+          "name": "purpose",
+          "required": true,
+          "type": "opaque-string"
+        },
+        {
+          "name": "consent_ref",
+          "required": true,
+          "type": "uuid"
+        },
+        {
+          "name": "assertion_ref",
+          "required": false,
+          "type": "uuid"
+        },
+        {
+          "name": "assertion",
+          "note": "Append only: DC-INFO-ASSERTION field_value, author, subject, source_type, verification_status, effective_date, dispute_status. No silently promoted verification; nested schema validation is required at the adapter.",
+          "required": false,
+          "type": "object"
+        }
+      ],
+      "id": "assertion_request.v1",
+      "invariants_touched": [
+        "INV-2",
+        "INV-3",
+        "INV-7",
+        "INV-16"
+      ],
+      "latency_budget": "Retrieval <=10s p99 (HLD §6.4)",
+      "name": "assertion_request",
+      "postconditions": [
+        "Retain competing attributed reports; no last-writer-wins claim of truth. Same assertion_ref with changed content is an idempotency conflict. Safety-relevant conflicts require human review. Audit before any result; sensitive assertion data are not copied into audit."
+      ],
+      "preconditions": [
+        "Current authorization, assurance, exact consent scope and disclosure basis must all pass. Resolve parent and author; append requires assertion_ref and a fully validated attributed assertion; read rejects append-only fields. A consent reference is not permission.",
+        "Explicit field/value/count/byte bounds are required from the approved profile; reject unspecified fields, cross-session/parent/subject or population mismatches."
+      ],
+      "producers": [
+        "EL-BROKER"
+      ],
+      "schema_version": "1.0.0",
+      "source": {
+        "doc": "HLD",
+        "doc_version": "v0.1",
+        "ref": "§6.4; FRS §8.1–§8.2, R-13"
+      },
+      "status": "active",
+      "title": "Attributed plan assertion operation",
+      "version": 1
+    },
+    "assertion_response.v1": {
+      "consumers": [
+        "EL-BROKER"
+      ],
+      "degraded_behaviour": "No content from an invalid result; request human review for attributed safety-relevant conflict.",
+      "error_taxonomy": [
+        {
+          "code": "assertion.invalid_result",
+          "meaning": "Unknown parent/scope, missing attribution, unbounded content or malformed result; discard."
+        }
+      ],
+      "failure_mode": "fail_closed",
+      "fields": [
+        {
+          "name": "request_id",
+          "required": true,
+          "type": "uuid"
+        },
+        {
+          "name": "deployment_ref",
+          "required": true,
+          "type": "opaque-string"
+        },
+        {
+          "name": "environment",
+          "required": true,
+          "type": "enum{demo}"
+        },
+        {
+          "name": "population",
+          "required": true,
+          "type": "enum{synthetic}"
+        },
+        {
+          "name": "content_class",
+          "required": true,
+          "type": "enum{stub}"
+        },
+        {
+          "name": "session_ref",
+          "required": true,
+          "type": "opaque-string"
+        },
+        {
+          "name": "parent_ref",
+          "required": true,
+          "type": "opaque-string"
+        },
+        {
+          "name": "outcome",
+          "required": true,
+          "type": "enum{PERMIT,DENY,REQUIRE_HUMAN,UNAVAILABLE}"
+        },
+        {
+          "name": "code",
+          "required": true,
+          "type": "opaque-string"
+        },
+        {
+          "name": "audit_event_ref",
+          "required": true,
+          "type": "uuid"
+        },
+        {
+          "name": "entries",
+          "note": "Each envelope preserves assertion_ref, parent/field, consent_ref and complete DC-INFO-ASSERTION attribution. Validate every nested entry at the adapter.",
+          "required": false,
+          "type": "array<object>"
+        },
+        {
+          "name": "conflicting_fields",
+          "required": false,
+          "type": "array<string>"
+        }
+      ],
+      "id": "assertion_response.v1",
+      "invariants_touched": [
+        "INV-2",
+        "INV-3",
+        "INV-7",
+        "INV-16"
+      ],
+      "latency_budget": "Retrieval <=10s p99 (HLD §6.4)",
+      "name": "assertion_response",
+      "postconditions": [
+        "Authorized read returns all in-scope attributed conflicts. Safety-relevant conflict yields REQUIRE_HUMAN, never automated conflict resolution or execution. DENY/UNAVAILABLE contain no entries. No result if audit fails."
+      ],
+      "preconditions": [
+        "Exact request correlation, acknowledged audit, current field filters and consent/disclosure gates; nested attribution and configured response bounds verified."
+      ],
+      "producers": [
+        "EL-PLAN"
+      ],
+      "schema_version": "1.0.0",
+      "source": {
+        "doc": "HLD",
+        "doc_version": "v0.1",
+        "ref": "§6.4; FRS §8.1–§8.2, R-13"
+      },
+      "status": "active",
+      "title": "Attributed plan assertion result",
+      "version": 1
+    },
+    "rights_request.v1": {
+      "consumers": [
+        "EL-STORES"
+      ],
+      "degraded_behaviour": "No export or purge on missing authority/profile; no false completion. Holds and backup-pending states remain visible.",
+      "description": "Passive data-plane facade contract, not a new authority node or transport grant. Concrete placement and disposition dependencies require an approved binding.",
+      "error_taxonomy": [
+        {
+          "code": "rights.invalid_request",
+          "meaning": "Malformed scope, unknown operation, budget or idempotency conflict."
+        },
+        {
+          "code": "rights.denied",
+          "meaning": "Missing verified AL3/authority/consent or forbidden data class."
+        },
+        {
+          "code": "rights.profile_unbound",
+          "meaning": "Missing or ambiguous applicable framework, schedule or binding."
+        },
+        {
+          "code": "rights.unavailable",
+          "meaning": "Store, disposition or audit unavailable."
+        }
+      ],
+      "failure_mode": "fail_closed",
+      "fields": [
+        {
+          "name": "request_id",
+          "required": true,
+          "type": "uuid"
+        },
+        {
+          "name": "deployment_ref",
+          "required": true,
+          "type": "opaque-string"
+        },
+        {
+          "name": "environment",
+          "required": true,
+          "type": "enum{demo}"
+        },
+        {
+          "name": "population",
+          "required": true,
+          "type": "enum{synthetic}"
+        },
+        {
+          "name": "content_class",
+          "required": true,
+          "type": "enum{stub}"
+        },
+        {
+          "name": "session_ref",
+          "required": true,
+          "type": "opaque-string"
+        },
+        {
+          "name": "actor_ref",
+          "required": true,
+          "type": "opaque-string"
+        },
+        {
+          "name": "subject_ref",
+          "required": true,
+          "type": "opaque-string"
+        },
+        {
+          "name": "operation",
+          "required": true,
+          "type": "enum{export,delete,status}"
+        },
+        {
+          "name": "data_class",
+          "required": true,
+          "type": "opaque-string"
+        },
+        {
+          "name": "purpose",
+          "required": true,
+          "type": "opaque-string"
+        },
+        {
+          "name": "framework_ref",
+          "required": true,
+          "type": "opaque-string"
+        },
+        {
+          "name": "assurance_ref",
+          "required": true,
+          "type": "opaque-string"
+        },
+        {
+          "name": "job_ref",
+          "required": false,
+          "type": "uuid"
+        }
+      ],
+      "id": "rights_request.v1",
+      "invariants_touched": [
+        "INV-2",
+        "INV-7",
+        "INV-16"
+      ],
+      "latency_budget": null,
+      "name": "rights_request",
+      "postconditions": [
+        "Durably audit before publishing any scoped export or job response. Unchanged scoped requests are idempotent; changed reuse is denied. A deletion acknowledgement is PENDING, not proof of erasure across stores/backups."
+      ],
+      "preconditions": [
+        "Resolve trusted AL3 and user authority, current authorization/consent/disclosure, exact class/purpose/framework profile and subject/session scope. Status requires job_ref and ownership validation; it is not an unauthenticated polling endpoint.",
+        "Missing governance profile, retention/hold/backup/deletion schedule or artifact binding denies activation. Never export audit content through this interface or apply disposable-data deletion to audit WORM records. No community classification is invented."
+      ],
+      "producers": [
+        "EL-EDGE-BFF"
+      ],
+      "schema_version": "1.0.0",
+      "source": {
+        "doc": "FRS",
+        "doc_version": "v1.1",
+        "ref": "FR-H5, FR-L7, §8.1–§8.2; HLD §8.4, §11.4"
+      },
+      "status": "active",
+      "title": "Scoped synthetic export or deletion request",
+      "version": 1
+    },
+    "rights_response.v1": {
+      "consumers": [
+        "EL-EDGE-BFF"
+      ],
+      "degraded_behaviour": "No sensitive result or completed-erasure claim on missing evidence. Transport failure, not a fabricated audit acknowledgement, if audit is down.",
+      "error_taxonomy": [
+        {
+          "code": "rights.invalid_result",
+          "meaning": "Scope mismatch, unaudited result, payload leak or unsupported completion claim; reject."
+        }
+      ],
+      "failure_mode": "fail_closed",
+      "fields": [
+        {
+          "name": "request_id",
+          "required": true,
+          "type": "uuid"
+        },
+        {
+          "name": "deployment_ref",
+          "required": true,
+          "type": "opaque-string"
+        },
+        {
+          "name": "environment",
+          "required": true,
+          "type": "enum{demo}"
+        },
+        {
+          "name": "population",
+          "required": true,
+          "type": "enum{synthetic}"
+        },
+        {
+          "name": "content_class",
+          "required": true,
+          "type": "enum{stub}"
+        },
+        {
+          "name": "session_ref",
+          "required": true,
+          "type": "opaque-string"
+        },
+        {
+          "name": "outcome",
+          "required": true,
+          "type": "enum{PERMIT,DENY,UNAVAILABLE}"
+        },
+        {
+          "name": "code",
+          "required": true,
+          "type": "opaque-string"
+        },
+        {
+          "name": "audit_event_ref",
+          "required": true,
+          "type": "uuid"
+        },
+        {
+          "name": "job_ref",
+          "required": false,
+          "type": "uuid"
+        },
+        {
+          "name": "state",
+          "required": false,
+          "type": "enum{PENDING,BLOCKED,COMPLETE}"
+        },
+        {
+          "name": "pending_scopes",
+          "required": false,
+          "type": "array<string>"
+        },
+        {
+          "name": "export_payload",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "name": "export_hash",
+          "required": false,
+          "type": "sha256"
+        }
+      ],
+      "id": "rights_response.v1",
+      "invariants_touched": [
+        "INV-2",
+        "INV-7",
+        "INV-16"
+      ],
+      "latency_budget": null,
+      "name": "rights_response",
+      "postconditions": [
+        "Only authorized export returns export_payload and its canonical digest. Deletion/status returns job_ref/state/pending_scopes, no export. COMPLETE requires version-bound evidence for every applicable live and backup scope with no unresolved hold. Component-only jobs remain PENDING. DENY/UNAVAILABLE return no payload, digest or job details."
+      ],
+      "preconditions": [
+        "Match authenticated rights_request.v1 scope and acknowledged durable audit. Validate export nested rows, field allow-list, subject/class/purpose and configured count/byte budgets before release."
+      ],
+      "producers": [
+        "EL-STORES"
+      ],
+      "schema_version": "1.0.0",
+      "source": {
+        "doc": "FRS",
+        "doc_version": "v1.1",
+        "ref": "FR-H5, §8.1; HLD §8.4, §11.2–§11.4"
+      },
+      "status": "active",
+      "title": "Scoped export or deletion-job result",
+      "version": 1
+    },
+    "session_request.v1": {
+      "consumers": [
+        "EL-CONT"
+      ],
+      "degraded_behaviour": "Return safe denial/unavailability. Gateway keeps the independent static path available without calling or governing fallback. Never terminate a session on system initiative.",
+      "description": "Closed-demo interface. Credential and proof references are resolved by trusted adapters, never accepted as client assertions of admission or assurance. This contract does not grant a transport edge.",
+      "direction": "Z1 gateway -> Z4 continuation service (binding not activated)",
+      "error_taxonomy": [
+        {
+          "code": "session.invalid_request",
+          "meaning": "Malformed, unsupported or operation-inconsistent request; no mutation."
+        },
+        {
+          "code": "session.denied",
+          "meaning": "Missing, expired, replayed, mismatched or insufficient admission/proof; no session/identity leak."
+        },
+        {
+          "code": "session.unavailable",
+          "meaning": "Profile, proof, store or audit unavailable; no success and no secret returned."
+        }
+      ],
+      "failure_mode": "fail_closed",
+      "fields": [
+        {
+          "name": "request_id",
+          "required": true,
+          "type": "uuid"
+        },
+        {
+          "name": "deployment_ref",
+          "required": true,
+          "type": "opaque-string"
+        },
+        {
+          "name": "environment",
+          "required": true,
+          "type": "enum{demo}"
+        },
+        {
+          "name": "population",
+          "required": true,
+          "type": "enum{synthetic}"
+        },
+        {
+          "name": "content_class",
+          "required": true,
+          "type": "enum{stub}"
+        },
+        {
+          "name": "actor_ref",
+          "note": "Authenticated gateway projection, not a client-selected identity.",
+          "required": true,
+          "type": "opaque-string"
+        },
+        {
+          "name": "session_ref",
+          "note": "Fresh server-assigned reference on creation; never derived from metadata.",
+          "required": true,
+          "type": "opaque-string"
+        },
+        {
+          "name": "operation",
+          "required": true,
+          "type": "enum{create,resume,assurance,link}"
+        },
+        {
+          "name": "channel",
+          "required": true,
+          "type": "opaque-string"
+        },
+        {
+          "name": "admission_ref",
+          "required": false,
+          "type": "opaque-string"
+        },
+        {
+          "name": "continuation_token",
+          "note": "Secret; never logged, exported or persisted in plaintext. Resume consumes and rotates it atomically without extending absolute expiry.",
+          "required": false,
+          "type": "opaque-string"
+        },
+        {
+          "name": "explicit_act_ref",
+          "required": false,
+          "type": "opaque-string"
+        },
+        {
+          "name": "proof_ref",
+          "note": "Server-resolved possession, re-authentication and step-up evidence bound to actor/session/deployment, not an AL supplied by a client.",
+          "required": false,
+          "type": "opaque-string"
+        },
+        {
+          "name": "identified_ref",
+          "required": false,
+          "type": "opaque-string"
+        }
+      ],
+      "id": "session_request.v1",
+      "invariants_touched": [
+        "INV-7",
+        "INV-8",
+        "INV-9",
+        "INV-14"
+      ],
+      "latency_budget": null,
+      "name": "session_request",
+      "postconditions": [
+        "Persist token digest only; consume/rotate exactly once; do not extend absolute expiry or silently link sessions. Durable conformant audit acknowledgement precedes any result. Duplicate request IDs with changed scope fail closed."
+      ],
+      "preconditions": [
+        "Create requires verified closed-demo admission and a fresh server session reference; resume requires the bound token and explicit act; assurance requires a trusted proof reference; link requires identified_ref, explicit act and verified AL3.",
+        "An approved explicit lifetime/freshness/cooling-off profile and bound adapters are required before deployment. No metadata raises assurance. Operation-specific fields are required only for that operation; reject irrelevant secret/proof/identity fields."
+      ],
+      "producers": [
+        "EL-EDGE-SGW"
+      ],
+      "schema_version": "1.0.0",
+      "source": {
+        "doc": "HLD",
+        "doc_version": "v0.1",
+        "ref": "§6.1, §8.1, §8.4; FR-L7"
+      },
+      "status": "active",
+      "title": "Synthetic session and explicit continuation request",
+      "version": 1
+    },
+    "session_response.v1": {
+      "consumers": [
+        "EL-EDGE-SGW"
+      ],
+      "degraded_behaviour": "Gateway rejects malformed results and exposes the independent static path; no inferred identity or assurance.",
+      "error_taxonomy": [
+        {
+          "code": "session.invalid_result",
+          "meaning": "Mismatched scope, missing operation result or secret in failure; reject result."
+        }
+      ],
+      "failure_mode": "fail_closed",
+      "fields": [
+        {
+          "name": "request_id",
+          "required": true,
+          "type": "uuid"
+        },
+        {
+          "name": "deployment_ref",
+          "required": true,
+          "type": "opaque-string"
+        },
+        {
+          "name": "environment",
+          "required": true,
+          "type": "enum{demo}"
+        },
+        {
+          "name": "population",
+          "required": true,
+          "type": "enum{synthetic}"
+        },
+        {
+          "name": "content_class",
+          "required": true,
+          "type": "enum{stub}"
+        },
+        {
+          "name": "session_ref",
+          "required": true,
+          "type": "opaque-string"
+        },
+        {
+          "name": "operation",
+          "required": true,
+          "type": "enum{create,resume,assurance,link}"
+        },
+        {
+          "name": "outcome",
+          "required": true,
+          "type": "enum{PERMIT,DENY,UNAVAILABLE}"
+        },
+        {
+          "name": "code",
+          "required": true,
+          "type": "opaque-string"
+        },
+        {
+          "name": "audit_event_ref",
+          "required": true,
+          "type": "uuid"
+        },
+        {
+          "name": "continuation_token",
+          "required": false,
+          "type": "opaque-string"
+        },
+        {
+          "name": "expires_at",
+          "required": false,
+          "type": "iso8601"
+        },
+        {
+          "name": "assurance",
+          "required": false,
+          "type": "enum{AL0,AL1,AL2,AL3}"
+        }
+      ],
+      "id": "session_response.v1",
+      "invariants_touched": [
+        "INV-7",
+        "INV-8",
+        "INV-9",
+        "INV-14"
+      ],
+      "latency_budget": null,
+      "name": "session_response",
+      "postconditions": [
+        "Only successful create/resume return a token and its absolute expiry; successful assurance returns the server-computed level. Link success returns no token. DENY/UNAVAILABLE include no token, expiry or assurance. Do not synthesize a success response if audit is unavailable; transport fails closed."
+      ],
+      "preconditions": [
+        "Request conforms to session_request.v1; response scope and operation match the authenticated request. An audit reference is not an audit acknowledgement: verify durable writer acceptance before sending."
+      ],
+      "producers": [
+        "EL-CONT"
+      ],
+      "schema_version": "1.0.0",
+      "source": {
+        "doc": "HLD",
+        "doc_version": "v0.1",
+        "ref": "§6.1, §8.4"
+      },
+      "status": "active",
+      "title": "Synthetic session and continuation result",
+      "version": 1
+    }
+  },
+  "environment": "demo",
+  "environment_assurance": "not_assessed",
+  "evidence_level": "model_structure",
+  "implementation_conformance": "not_assessed",
+  "input_hashes": {
+    "model/bindings/BND-P4-LOCAL.json": "43236d8ae4d9cd53c860d46c6cc2c8ab3521ba48e7c395d4a74355b867be5ff5",
+    "model/contracts/access_request.v1.json": "7d4542c09cc43e9e92dcc7ba22865a521c53ea18cf80f7889a3aa0546854fe58",
+    "model/contracts/access_response.v1.json": "599491d5a9c198dc7f2dd3833fb7280a2245e90ee198a45a80ff08914cd26a08",
+    "model/contracts/assertion_request.v1.json": "d0797eebedafd40117829a221ee4c6c8dac2d98abaddb5f4c2af366dfcb31f6c",
+    "model/contracts/assertion_response.v1.json": "7767e12a19f2d928d43e8ea8b7473f4163245bef05deb73df82aef9398b79fa8",
+    "model/contracts/rights_request.v1.json": "4c623d502c0ff875575cae3b97481fbf0a5ade35fbba5e771658981b5712f4a7",
+    "model/contracts/rights_response.v1.json": "393a8a3dc8f23a2189e6390fe9f1c73794efb29a15a526be73353b24480a6ae9",
+    "model/contracts/session_request.v1.json": "5230774c99ed9d356f1df2df10b80c27cb509a701254df49c66daa9c6591add1",
+    "model/contracts/session_response.v1.json": "35c85433c865cc5b678d327106f5237c1fb543877f766be88f79adf2ab1850b9",
+    "model/elements/EL-BROKER.json": "28ca597e354562723fb8b1df20e62fa1584ebe486f12700281a3ca7ca2883c98",
+    "model/elements/EL-EDGE-BFF.json": "45238e3c70e69d559e07191d4bce78c6c0dda0462c8170cdfdff7cec3056a3cc",
+    "model/elements/EL-EDGE-SGW.json": "e01208eec102123f1fc675e28e725e2eeb3158037d6edef3089ead552de4d7f8",
+    "model/elements/EL-LEDGER.json": "81b959327aca85e97d0859aab404bb0bebfa4c027c4c8dc1c9a4f5f0ce6064fe",
+    "model/elements/EL-STORES.json": "547d09d2368e7e2089f2e639618f0c9c278d193abd669f5e779a4eca62637d66"
+  },
+  "passive_elements": [
+    {
+      "description": "Backend-for-frontend; session creation requires a prototype credential; renders the mandatory AI-disclosure and prototype banner before any assessment.",
+      "enforcement_class": "application_code",
+      "enforces": [],
+      "id": "EL-EDGE-BFF",
+      "kind": "gateway",
+      "name": "Web BFF (closed access)",
+      "phase_one_fidelity": "full",
+      "plane": "edge",
+      "responsibilities": [
+        "Enforce closed-access credential on session creation",
+        "Render un-disableable AI disclosure + prototype banner",
+        "WCAG 2.2 AA and plain-language mode"
+      ],
+      "schema_version": "1.0.0",
+      "sources": [
+        {
+          "doc": "HLD",
+          "ref": "§6.1"
+        },
+        {
+          "doc": "SAD",
+          "ref": "§6.1"
+        }
+      ],
+      "traces_to": [
+        "FR-A7",
+        "PH-2",
+        "FR-A5"
+      ],
+      "trust_posture": "semi_trusted",
+      "zone": "Z1"
+    },
+    {
+      "description": "Issues session identifiers, normalises channels to an event stream, and holds the fallback trigger: on any downstream unhealthy signal, timeout, kill-switch or safe-mode flag it routes the user to Z0 without consulting Z2-Z4.",
+      "enforcement_class": "deterministic_service",
+      "enforces": [
+        "INV-8",
+        "INV-9",
+        "INV-14"
+      ],
+      "id": "EL-EDGE-SGW",
+      "kind": "gateway",
+      "name": "Session gateway",
+      "phase_one_fidelity": "full",
+      "plane": "edge",
+      "responsibilities": [
+        "Hold the fallback trigger to Z0",
+        "Route to static path on kill/safe-mode/unhealthy signal without dropping the session",
+        "Bind continuation tokens"
+      ],
+      "role_in_enforcement": {
+        "INV-14": "On failure a T1+ session is re-routed to the static path, never terminated on system initiative.",
+        "INV-8": "Routes inbound turns to the independent static path when the runtime is unavailable.",
+        "INV-9": "Consumes kill/safe-mode state to move live sessions to fallback rather than dropping them."
+      },
+      "schema_version": "1.0.0",
+      "sources": [
+        {
+          "doc": "HLD",
+          "ref": "§6.1"
+        },
+        {
+          "doc": "SAD",
+          "ref": "§6.1, §8"
+        }
+      ],
+      "traces_to": [
+        "FR-F6",
+        "FR-L6",
+        "NFR-2"
+      ],
+      "trust_posture": "semi_trusted",
+      "zone": "Z1"
+    },
+    {
+      "description": "Session, PID and carer stores with row/field-level data-plane filtering. Refuses to join synthetic and non-synthetic records; refuses to create a session without population:synthetic in demo. No standing human access in any environment holding session content.",
+      "enforcement_class": "network_iam",
+      "enforces": [
+        "INV-7",
+        "INV-16"
+      ],
+      "id": "EL-STORES",
+      "kind": "datastore",
+      "name": "Session / PID / carer stores + data-plane filter",
+      "phase_one_fidelity": "synthetic",
+      "plane": "data",
+      "responsibilities": [
+        "Row/field-level filtering so authorized queries cannot return out-of-scope rows",
+        "Refuse cross-population joins",
+        "No standing access; JIT only"
+      ],
+      "role_in_enforcement": {
+        "INV-16": "The row/field-level data-plane filter prevents youth-flagged session content from being returned to the contacting-adult principal without an authorizing basis (defence in depth).",
+        "INV-7": "Anonymous session identity is a nullable overlay; the store never links sessions absent an explicit AL3 act."
+      },
+      "schema_version": "1.0.0",
+      "sources": [
+        {
+          "doc": "HLD",
+          "ref": "§8.2, §11.1"
+        },
+        {
+          "doc": "SAD",
+          "ref": "§9.1, §9.2"
+        }
+      ],
+      "traces_to": [
+        "FR-A2",
+        "FR-H2",
+        "FR-H3"
+      ],
+      "trust_posture": "highest_integrity",
+      "zone": "Z4"
+    },
+    {
+      "description": "Append-only ledger of granular, revocable, per-purpose consent with scope, recipient, fields, validity window and revocation. The authority for every consent-gated action; revocation is a new record.",
+      "enforcement_class": "deterministic_service",
+      "enforces": [
+        "INV-2"
+      ],
+      "id": "EL-LEDGER",
+      "interfaces": [
+        "consent_record"
+      ],
+      "kind": "ledger",
+      "name": "Consent ledger",
+      "phase_one_fidelity": "full",
+      "plane": "data",
+      "responsibilities": [
+        "Append-only consent record of truth",
+        "Revocation as new record; propagation to in-flight actions is a test case (AQ-3)"
+      ],
+      "role_in_enforcement": {
+        "INV-2": "The lookup target whose matching, unexpired, scoped record is required before a consent-gated action executes."
+      },
+      "schema_version": "1.0.0",
+      "sources": [
+        {
+          "doc": "HLD",
+          "ref": "§8.5, §11.2"
+        },
+        {
+          "doc": "SAD",
+          "ref": "§9.1, §10.1"
+        }
+      ],
+      "traces_to": [
+        "FR-H2",
+        "FR-L3"
+      ],
+      "trust_posture": "highest_integrity",
+      "zone": "Z4"
+    }
+  ],
+  "population": "synthetic",
+  "runtime_activation_authorized": false,
+  "schema_version": "1.0.0",
+  "unverified": [
+    "Operation-specific and nested request/response validation and actual wire adapters",
+    "Trusted admission, proof, role/assignment/JIT and correlation verification",
+    "Audit acknowledgement ordering, store atomicity, encryption, restart and erasure evidence",
+    "Explicit passive transport-path generation, disposition dependencies and live enforcement",
+    "Exact artifact qualification and approved operational lifetime/retention/governance profile"
+  ]
+}
