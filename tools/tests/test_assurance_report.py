@@ -28,7 +28,10 @@ class AssuranceReportTests(unittest.TestCase):
 
     def test_all_stub_policies_and_unbound_bindings_are_visible(self):
         constraints = self.report["constraints"]
-        self.assertEqual(len(constraints["stub_policies"]), 5)
+        self.assertEqual(set(constraints["stub_policies"]), {
+            "PL-CONSENT", "PL-DISCLOSURE", "PL-ESCALATION", "PL-TRIAGE",
+            "PL-TOOL-AUTH", "PL-DATA-ACCESS",
+        })
         self.assertEqual(len(constraints["unbound_bindings"]), 9)
         self.assertIn("BND-P4-LOCAL", constraints["unbound_bindings"])
         self.assertIn("P1Q-4", constraints["open_invariant_parameters"])

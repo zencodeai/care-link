@@ -1,0 +1,87 @@
+{
+  "schema_version": "1.0.0",
+  "id": "PL-DATA-ACCESS",
+  "name": "data_access",
+  "title": "Synthetic scoped data access",
+  "status": "active",
+  "content_class": "stub",
+  "change_class": "C3",
+  "owner": "Security + Architect + Privacy",
+  "decision_point": "Existing access request evaluation at EL-PDP (HLD §8.2–§8.6)",
+  "decision_values": [
+    "PERMIT",
+    "DENY"
+  ],
+  "inputs": [
+    {
+      "name": "actor_matches",
+      "source": "Resolved trusted access evaluation context; not new public request fields",
+      "note": "Authenticated case actor equals the trusted principal subject; client identity claims are not evidence."
+    },
+    {
+      "name": "binding_matches",
+      "source": "Resolved trusted access evaluation context; not new public request fields",
+      "note": "Trusted principal deployment and complete resource deployment/session match the authenticated case."
+    },
+    {
+      "name": "fields_scoped",
+      "source": "Resolved trusted access evaluation context; not new public request fields",
+      "note": "Requested fields are nonempty and a subset of the trusted resource field set."
+    },
+    {
+      "name": "youth_to_contacting_adult",
+      "source": "Resolved trusted access evaluation context; not new public request fields",
+      "note": "Trusted youth tagging and recipient relationship; current unbound legal/disclosure basis denies (INV-16)."
+    },
+    {
+      "name": "roles",
+      "source": "Resolved trusted access evaluation context; not new public request fields",
+      "note": "Closed role set resolved from current authenticated assignments, not client flags."
+    },
+    {
+      "name": "operation",
+      "source": "Resolved trusted access evaluation context; not new public request fields",
+      "note": "Exact reviewed operation; unknown operations deny."
+    },
+    {
+      "name": "granularity",
+      "source": "Resolved trusted access evaluation context; not new public request fields",
+      "note": "Requested aggregate or individual scope; INV-15 forbids individual exposure access."
+    },
+    {
+      "name": "own_resource",
+      "source": "Resolved trusted access evaluation context; not new public request fields",
+      "note": "Trusted principal person equals the resource owner; no cross-session linking is provided."
+    },
+    {
+      "name": "assurance",
+      "source": "Resolved trusted access evaluation context; not new public request fields",
+      "note": "Current separately verified possession/re-authentication/step-up proof; metadata never raises assurance (INV-7)."
+    },
+    {
+      "name": "assigned",
+      "source": "Resolved trusted access evaluation context; not new public request fields",
+      "note": "Trusted current assignment includes this exact session for worker/supervisor content reads."
+    },
+    {
+      "name": "jit_valid",
+      "source": "Resolved trusted access evaluation context; not new public request fields",
+      "note": "Current trusted grant subject, session/deployment, requester person and fields match; different authorized approver person; unrevoked; starts_at <= now < expires_at. Two accounts are not two people. No grant is issued by this policy."
+    }
+  ],
+  "rule": "{\"language\":\"ordered-predicates.v1\",\"rules\":[{\"when\":{\"eq\":[\"actor_matches\",false]},\"decision\":[\"DENY\",\"access.actor_mismatch\"]},{\"when\":{\"eq\":[\"binding_matches\",false]},\"decision\":[\"DENY\",\"access.binding_mismatch\"]},{\"when\":{\"eq\":[\"fields_scoped\",false]},\"decision\":[\"DENY\",\"access.field_scope\"]},{\"when\":{\"eq\":[\"youth_to_contacting_adult\",true]},\"decision\":[\"DENY\",\"access.disclosure_basis_unbound\"]},{\"when\":{\"all\":[{\"intersects\":[\"roles\",[\"hr\",\"management\"]]},{\"intersects\":[\"roles\",[\"supervisor\"]]}]},\"decision\":[\"DENY\",\"access.separation_of_duty\"]},{\"when\":{\"intersects\":[\"roles\",[\"operator\",\"governance\",\"hr\",\"management\"]]},\"decision\":[\"DENY\",\"access.no_content_scope\"]},{\"when\":{\"all\":[{\"eq\":[\"operation\",\"exposure.read\"]},{\"any\":[{\"not\":{\"eq\":[\"granularity\",\"aggregate\"]}},{\"not\":{\"intersects\":[\"roles\",[\"supervisor\"]]}}]}]},\"decision\":[\"DENY\",\"access.aggregate_supervisor_only\"]},{\"when\":{\"all\":[{\"eq\":[\"operation\",\"audit.read\"]},{\"not\":{\"intersects\":[\"roles\",[\"auditor\"]]}}]},\"decision\":[\"DENY\",\"access.audit_reader_only\"]},{\"when\":{\"all\":[{\"not\":{\"in\":[\"operation\",[\"audit.read\",\"exposure.read\"]]}},{\"intersects\":[\"roles\",[\"auditor\"]]}]},\"decision\":[\"DENY\",\"access.auditor_no_write_or_unscoped_content\"]},{\"when\":{\"all\":[{\"all\":[{\"not\":{\"in\":[\"operation\",[\"audit.read\",\"exposure.read\"]]}},{\"intersects\":[\"roles\",[\"participant\"]]}]},{\"eq\":[\"own_resource\",false]}]},\"decision\":[\"DENY\",\"access.not_own_resource\"]},{\"when\":{\"all\":[{\"all\":[{\"not\":{\"in\":[\"operation\",[\"audit.read\",\"exposure.read\"]]}},{\"intersects\":[\"roles\",[\"participant\"]]}]},{\"any\":[{\"all\":[{\"eq\":[\"operation\",\"plan.read\"]},{\"eq\":[\"assurance\",\"AL0\"]}]},{\"all\":[{\"in\":[\"operation\",[\"plan.write\",\"consent.grant\"]]},{\"in\":[\"assurance\",[\"AL0\",\"AL1\"]]}]},{\"all\":[{\"in\":[\"operation\",[\"data.export\",\"data.delete\"]]},{\"in\":[\"assurance\",[\"AL0\",\"AL1\",\"AL2\"]]}]}]}]},\"decision\":[\"DENY\",\"access.assurance_required\"]},{\"when\":{\"all\":[{\"not\":{\"in\":[\"operation\",[\"audit.read\",\"exposure.read\"]]}},{\"intersects\":[\"roles\",[\"participant\"]]}]},\"decision\":[\"PERMIT\",\"access.permitted\"]},{\"when\":{\"all\":[{\"not\":{\"in\":[\"operation\",[\"audit.read\",\"exposure.read\"]]}},{\"any\":[{\"not\":{\"intersects\":[\"roles\",[\"worker\",\"supervisor\"]]}},{\"eq\":[\"assigned\",false]},{\"not\":{\"in\":[\"operation\",[\"session.read\",\"plan.read\"]]}}]}]},\"decision\":[\"DENY\",\"access.not_assigned_or_scoped\"]},{\"when\":{\"eq\":[\"jit_valid\",false]},\"decision\":[\"DENY\",\"access.jit_required\"]},{\"when\":{\"eq\":[\"actor_matches\",true]},\"decision\":[\"PERMIT\",\"access.permitted\"]}],\"otherwise\":[\"DENY\",\"access.denied\"]}",
+  "stub_note": "Demo/synthetic only. Formalizes the reviewed existing source-derived predicate, not signed artifact qualification, human proof, consent, disclosure, audit acknowledgement or store authority. Unbound admission and unavailable trusted evidence deny. No legal basis or youth detection accuracy is inferred.",
+  "fail_mode": "fail_closed",
+  "enforces_invariants": [
+    "INV-16"
+  ],
+  "evaluated_by": [
+    "EL-PDP"
+  ],
+  "contract_ref": "access_request.v1",
+  "source": {
+    "doc": "HLD",
+    "doc_version": "v0.1",
+    "ref": "§8.2–§8.6 / FRS §6.8–§6.9 / FR-H2, FR-H3, FR-G5, FR-I2"
+  }
+}

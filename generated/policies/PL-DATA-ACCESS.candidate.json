@@ -1,0 +1,637 @@
+{
+  "content_class": "stub",
+  "environment": "demo",
+  "environment_assurance": "not_assessed",
+  "evidence_level": "model_predicate",
+  "fact_schema": {
+    "additionalProperties": false,
+    "properties": {
+      "actor_matches": {
+        "type": "boolean"
+      },
+      "assigned": {
+        "type": "boolean"
+      },
+      "assurance": {
+        "enum": [
+          "AL0",
+          "AL1",
+          "AL2",
+          "AL3"
+        ],
+        "type": "string"
+      },
+      "binding_matches": {
+        "type": "boolean"
+      },
+      "fields_scoped": {
+        "type": "boolean"
+      },
+      "granularity": {
+        "enum": [
+          "aggregate",
+          "individual"
+        ],
+        "type": "string"
+      },
+      "jit_valid": {
+        "type": "boolean"
+      },
+      "operation": {
+        "enum": [
+          "session.read",
+          "session.write",
+          "plan.read",
+          "plan.write",
+          "consent.grant",
+          "data.export",
+          "data.delete",
+          "audit.read",
+          "exposure.read"
+        ],
+        "type": "string"
+      },
+      "own_resource": {
+        "type": "boolean"
+      },
+      "roles": {
+        "items": {
+          "enum": [
+            "participant",
+            "worker",
+            "supervisor",
+            "operator",
+            "governance",
+            "auditor",
+            "security",
+            "hr",
+            "management"
+          ],
+          "type": "string"
+        },
+        "maxItems": 9,
+        "type": "array",
+        "uniqueItems": true
+      },
+      "youth_to_contacting_adult": {
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "actor_matches",
+      "assigned",
+      "assurance",
+      "binding_matches",
+      "fields_scoped",
+      "granularity",
+      "jit_valid",
+      "operation",
+      "own_resource",
+      "roles",
+      "youth_to_contacting_adult"
+    ],
+    "type": "object"
+  },
+  "implementation_conformance": "not_assessed",
+  "input_hashes": {
+    "docs/source/HLD-P1-v0.1.md": "f331c63c215e0be88ad6b5e650779c5e889a7c84d05f56af96fe57ac581643e4",
+    "model/contracts/access_request.v1.json": "7d4542c09cc43e9e92dcc7ba22865a521c53ea18cf80f7889a3aa0546854fe58",
+    "model/contracts/access_response.v1.json": "599491d5a9c198dc7f2dd3833fb7280a2245e90ee198a45a80ff08914cd26a08",
+    "model/elements/EL-PDP.json": "a67c8a46b98c1b40d4c8bb12a0eddd649f17af0e00e9ff7dab819302de7c8b39",
+    "model/invariants/INV-15.json": "f73d717340e30b5b065d233275c05f6fc0ce132907c3c1007922211a31f84d58",
+    "model/invariants/INV-16.json": "b6d9d1249b09e0292b20c5b711ac66d3f76e9f8369548b024a306763e60c95ab",
+    "model/invariants/INV-7.json": "d76fb742e74c51b0b0af644130af924c4037be602e8339cf1e05e0fb4a201144",
+    "model/policies/PL-DATA-ACCESS.json": "6a41a8672ff6d34c04d04ffd4a47a742231fa288adb48f936b20bf89ce282aeb",
+    "model/requirements/FR-G5.json": "4c01c6f8581f9f753290f14a4b869ba6c680625378e4ed7c716de55c9460daac",
+    "model/requirements/FR-H2.json": "12c1e4995c3fdbda07c2e6faeb8358316cbe8185dc2ede0973d392fe31e39a2d",
+    "model/requirements/FR-H3.json": "355f567c261530c74bd6b3f901edf6077a17562fb97fb9cde1643815755ca270",
+    "model/requirements/FR-I2.json": "4d1f10f0e7e89aec9cb5853860b3dd97af994100597cf54c99619d32cffb1acc",
+    "tools/build_data_access_policy.py": "4124be51b22efa63fe56848cba57cf0c2fdecf2d015fd9649aa5a19975acf72c",
+    "tools/tests/test_data_access_policy.py": "b4b216bed7848c186e3bff38077977e48d1972eb8e74b1836444b281e4f766f3"
+  },
+  "inputs": [
+    {
+      "name": "actor_matches",
+      "note": "Authenticated case actor equals the trusted principal subject; client identity claims are not evidence.",
+      "source": "Resolved trusted access evaluation context; not new public request fields"
+    },
+    {
+      "name": "binding_matches",
+      "note": "Trusted principal deployment and complete resource deployment/session match the authenticated case.",
+      "source": "Resolved trusted access evaluation context; not new public request fields"
+    },
+    {
+      "name": "fields_scoped",
+      "note": "Requested fields are nonempty and a subset of the trusted resource field set.",
+      "source": "Resolved trusted access evaluation context; not new public request fields"
+    },
+    {
+      "name": "youth_to_contacting_adult",
+      "note": "Trusted youth tagging and recipient relationship; current unbound legal/disclosure basis denies (INV-16).",
+      "source": "Resolved trusted access evaluation context; not new public request fields"
+    },
+    {
+      "name": "roles",
+      "note": "Closed role set resolved from current authenticated assignments, not client flags.",
+      "source": "Resolved trusted access evaluation context; not new public request fields"
+    },
+    {
+      "name": "operation",
+      "note": "Exact reviewed operation; unknown operations deny.",
+      "source": "Resolved trusted access evaluation context; not new public request fields"
+    },
+    {
+      "name": "granularity",
+      "note": "Requested aggregate or individual scope; INV-15 forbids individual exposure access.",
+      "source": "Resolved trusted access evaluation context; not new public request fields"
+    },
+    {
+      "name": "own_resource",
+      "note": "Trusted principal person equals the resource owner; no cross-session linking is provided.",
+      "source": "Resolved trusted access evaluation context; not new public request fields"
+    },
+    {
+      "name": "assurance",
+      "note": "Current separately verified possession/re-authentication/step-up proof; metadata never raises assurance (INV-7).",
+      "source": "Resolved trusted access evaluation context; not new public request fields"
+    },
+    {
+      "name": "assigned",
+      "note": "Trusted current assignment includes this exact session for worker/supervisor content reads.",
+      "source": "Resolved trusted access evaluation context; not new public request fields"
+    },
+    {
+      "name": "jit_valid",
+      "note": "Current trusted grant subject, session/deployment, requester person and fields match; different authorized approver person; unrevoked; starts_at <= now < expires_at. Two accounts are not two people. No grant is issued by this policy.",
+      "source": "Resolved trusted access evaluation context; not new public request fields"
+    }
+  ],
+  "policy_id": "PL-DATA-ACCESS",
+  "population": "synthetic",
+  "program": {
+    "language": "ordered-predicates.v1",
+    "otherwise": [
+      "DENY",
+      "access.denied"
+    ],
+    "rules": [
+      {
+        "decision": [
+          "DENY",
+          "access.actor_mismatch"
+        ],
+        "when": {
+          "eq": [
+            "actor_matches",
+            false
+          ]
+        }
+      },
+      {
+        "decision": [
+          "DENY",
+          "access.binding_mismatch"
+        ],
+        "when": {
+          "eq": [
+            "binding_matches",
+            false
+          ]
+        }
+      },
+      {
+        "decision": [
+          "DENY",
+          "access.field_scope"
+        ],
+        "when": {
+          "eq": [
+            "fields_scoped",
+            false
+          ]
+        }
+      },
+      {
+        "decision": [
+          "DENY",
+          "access.disclosure_basis_unbound"
+        ],
+        "when": {
+          "eq": [
+            "youth_to_contacting_adult",
+            true
+          ]
+        }
+      },
+      {
+        "decision": [
+          "DENY",
+          "access.separation_of_duty"
+        ],
+        "when": {
+          "all": [
+            {
+              "intersects": [
+                "roles",
+                [
+                  "hr",
+                  "management"
+                ]
+              ]
+            },
+            {
+              "intersects": [
+                "roles",
+                [
+                  "supervisor"
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "decision": [
+          "DENY",
+          "access.no_content_scope"
+        ],
+        "when": {
+          "intersects": [
+            "roles",
+            [
+              "operator",
+              "governance",
+              "hr",
+              "management"
+            ]
+          ]
+        }
+      },
+      {
+        "decision": [
+          "DENY",
+          "access.aggregate_supervisor_only"
+        ],
+        "when": {
+          "all": [
+            {
+              "eq": [
+                "operation",
+                "exposure.read"
+              ]
+            },
+            {
+              "any": [
+                {
+                  "not": {
+                    "eq": [
+                      "granularity",
+                      "aggregate"
+                    ]
+                  }
+                },
+                {
+                  "not": {
+                    "intersects": [
+                      "roles",
+                      [
+                        "supervisor"
+                      ]
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "decision": [
+          "DENY",
+          "access.audit_reader_only"
+        ],
+        "when": {
+          "all": [
+            {
+              "eq": [
+                "operation",
+                "audit.read"
+              ]
+            },
+            {
+              "not": {
+                "intersects": [
+                  "roles",
+                  [
+                    "auditor"
+                  ]
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "decision": [
+          "DENY",
+          "access.auditor_no_write_or_unscoped_content"
+        ],
+        "when": {
+          "all": [
+            {
+              "not": {
+                "in": [
+                  "operation",
+                  [
+                    "audit.read",
+                    "exposure.read"
+                  ]
+                ]
+              }
+            },
+            {
+              "intersects": [
+                "roles",
+                [
+                  "auditor"
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "decision": [
+          "DENY",
+          "access.not_own_resource"
+        ],
+        "when": {
+          "all": [
+            {
+              "all": [
+                {
+                  "not": {
+                    "in": [
+                      "operation",
+                      [
+                        "audit.read",
+                        "exposure.read"
+                      ]
+                    ]
+                  }
+                },
+                {
+                  "intersects": [
+                    "roles",
+                    [
+                      "participant"
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "eq": [
+                "own_resource",
+                false
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "decision": [
+          "DENY",
+          "access.assurance_required"
+        ],
+        "when": {
+          "all": [
+            {
+              "all": [
+                {
+                  "not": {
+                    "in": [
+                      "operation",
+                      [
+                        "audit.read",
+                        "exposure.read"
+                      ]
+                    ]
+                  }
+                },
+                {
+                  "intersects": [
+                    "roles",
+                    [
+                      "participant"
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "any": [
+                {
+                  "all": [
+                    {
+                      "eq": [
+                        "operation",
+                        "plan.read"
+                      ]
+                    },
+                    {
+                      "eq": [
+                        "assurance",
+                        "AL0"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "all": [
+                    {
+                      "in": [
+                        "operation",
+                        [
+                          "plan.write",
+                          "consent.grant"
+                        ]
+                      ]
+                    },
+                    {
+                      "in": [
+                        "assurance",
+                        [
+                          "AL0",
+                          "AL1"
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "all": [
+                    {
+                      "in": [
+                        "operation",
+                        [
+                          "data.export",
+                          "data.delete"
+                        ]
+                      ]
+                    },
+                    {
+                      "in": [
+                        "assurance",
+                        [
+                          "AL0",
+                          "AL1",
+                          "AL2"
+                        ]
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "decision": [
+          "PERMIT",
+          "access.permitted"
+        ],
+        "when": {
+          "all": [
+            {
+              "not": {
+                "in": [
+                  "operation",
+                  [
+                    "audit.read",
+                    "exposure.read"
+                  ]
+                ]
+              }
+            },
+            {
+              "intersects": [
+                "roles",
+                [
+                  "participant"
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "decision": [
+          "DENY",
+          "access.not_assigned_or_scoped"
+        ],
+        "when": {
+          "all": [
+            {
+              "not": {
+                "in": [
+                  "operation",
+                  [
+                    "audit.read",
+                    "exposure.read"
+                  ]
+                ]
+              }
+            },
+            {
+              "any": [
+                {
+                  "not": {
+                    "intersects": [
+                      "roles",
+                      [
+                        "worker",
+                        "supervisor"
+                      ]
+                    ]
+                  }
+                },
+                {
+                  "eq": [
+                    "assigned",
+                    false
+                  ]
+                },
+                {
+                  "not": {
+                    "in": [
+                      "operation",
+                      [
+                        "session.read",
+                        "plan.read"
+                      ]
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "decision": [
+          "DENY",
+          "access.jit_required"
+        ],
+        "when": {
+          "eq": [
+            "jit_valid",
+            false
+          ]
+        }
+      },
+      {
+        "decision": [
+          "PERMIT",
+          "access.permitted"
+        ],
+        "when": {
+          "eq": [
+            "actor_matches",
+            true
+          ]
+        }
+      }
+    ]
+  },
+  "release_ceiling": "DEMO_MODEL_ONLY",
+  "request_contract": "access_request.v1",
+  "response_contract": "access_response.v1",
+  "runtime_activation_authorized": false,
+  "schema_version": "1.0.0",
+  "signed_artifact_admission": "not_assessed",
+  "traceability": {
+    "invariants": [
+      "INV-7",
+      "INV-15",
+      "INV-16"
+    ],
+    "requirements": [
+      "FR-H2",
+      "FR-H3",
+      "FR-G5",
+      "FR-I2"
+    ],
+    "scope": "Partial access predicates only; no whole-invariant assurance upgrade.",
+    "test_binding": "tools/tests/test_data_access_policy.py"
+  },
+  "unverified": [
+    "Signed approved policy admission, current identity/assignment/assurance and different-person JIT evidence",
+    "Acknowledged canonical audit before any runtime result; no event is emitted by this offline generator",
+    "Separate unchanged consent/disclosure/data-plane gates, request/result correlation and revalidation",
+    "INV-7 explicit linking and proof acquisition; INV-15 downstream audited enforcement",
+    "INV-16 youth tagging accuracy and discreet-help availability; legal/disclosure basis remains unbound",
+    "No credentials, new signing authority, live activation, new authority edge or P4 closure"
+  ]
+}

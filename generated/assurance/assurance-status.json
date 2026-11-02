@@ -197,6 +197,7 @@
   "constraints": {
     "stub_policies": [
       "PL-CONSENT",
+      "PL-DATA-ACCESS",
       "PL-DISCLOSURE",
       "PL-ESCALATION",
       "PL-TOOL-AUTH",
