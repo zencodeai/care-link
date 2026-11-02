@@ -3,7 +3,7 @@
     "requirements": 114,
     "invariants": 16,
     "elements": 37,
-    "contracts": 13,
+    "contracts": 15,
     "data_classes": 10
   },
   "invariants": {
@@ -188,6 +188,8 @@
       "contracts": [
         "audit_event.v1",
         "broker_decision.v1",
+        "continuation_lookup_request.v1",
+        "continuation_lookup_response.v1",
         "turn_envelope.v1"
       ],
       "data": [
@@ -222,6 +224,8 @@
         "access_response.v1",
         "assertion_request.v1",
         "assertion_response.v1",
+        "continuation_lookup_request.v1",
+        "continuation_lookup_response.v1",
         "rights_request.v1",
         "rights_response.v1",
         "session_request.v1",
@@ -384,7 +388,9 @@
         "EL-VER"
       ],
       "contracts": [
-        "access_response.v1"
+        "access_response.v1",
+        "continuation_lookup_request.v1",
+        "continuation_lookup_response.v1"
       ],
       "data": [
         "DC-SESSION"
@@ -515,6 +521,8 @@
         "access_response.v1",
         "assertion_request.v1",
         "assertion_response.v1",
+        "continuation_lookup_request.v1",
+        "continuation_lookup_response.v1",
         "rights_request.v1",
         "rights_response.v1",
         "session_request.v1",
@@ -1320,6 +1328,8 @@
         "assertion_response.v1",
         "broker_decision.v1",
         "consent_record.v1",
+        "continuation_lookup_request.v1",
+        "continuation_lookup_response.v1",
         "proposal_envelope.v1",
         "rights_request.v1",
         "rights_response.v1",
@@ -1649,6 +1659,8 @@
         "access_response.v1",
         "audit_event.v1",
         "broker_decision.v1",
+        "continuation_lookup_request.v1",
+        "continuation_lookup_response.v1",
         "turn_envelope.v1"
       ],
       "data": [
@@ -1766,6 +1778,8 @@
       "contracts": [
         "audit_event.v1",
         "broker_decision.v1",
+        "continuation_lookup_request.v1",
+        "continuation_lookup_response.v1",
         "proposal_envelope.v1",
         "turn_envelope.v1"
       ],
@@ -1869,6 +1883,8 @@
         "access_response.v1",
         "assertion_request.v1",
         "assertion_response.v1",
+        "continuation_lookup_request.v1",
+        "continuation_lookup_response.v1",
         "rights_request.v1",
         "rights_response.v1",
         "session_request.v1",
@@ -2048,6 +2064,8 @@
         "access_response.v1",
         "audit_event.v1",
         "broker_decision.v1",
+        "continuation_lookup_request.v1",
+        "continuation_lookup_response.v1",
         "turn_envelope.v1"
       ],
       "data": [

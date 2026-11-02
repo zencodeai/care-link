@@ -21,6 +21,7 @@ CONTRACTS = tuple(
     for direction in ("request", "response")
 )
 PASSIVE = ("EL-EDGE-BFF", "EL-EDGE-SGW", "EL-STORES", "EL-LEDGER")
+INTERNAL_CONTRACTS = ("continuation_lookup_request.v1", "continuation_lookup_response.v1")
 PREPARATION_REVISION = "0de4f78a42c4610ef5dbf019bf288c03d909c77a"
 PREPARATION_HASHES = {
     "EL-BROKER": "28ca597e354562723fb8b1df20e62fa1584ebe486f12700281a3ca7ca2883c98",
@@ -128,7 +129,7 @@ def inventory(root: pathlib.Path) -> dict:
     def load(relative):
         return json.loads((root / relative).read_text())
 
-    inputs = [f"model/contracts/{cid}.json" for cid in CONTRACTS]
+    inputs = [f"model/contracts/{cid}.json" for cid in CONTRACTS + INTERNAL_CONTRACTS]
     inputs += ["model/bindings/BND-P4-LOCAL.json"]
     nodes = {value["id"]: value for value in (
         json.loads(path.read_bytes()) for path in sorted((root / "model/elements").glob("*.json"))
@@ -137,6 +138,8 @@ def inventory(root: pathlib.Path) -> dict:
     inputs += [f"model/elements/{eid}.json" for eid in nodes]
     inputs += ["tools/build_p4_contracts.py", "tools/tests/test_broker_continuation_edge.py",
                "decisions/ADR-16-approved-broker-continuation-edge.md"]
+    inputs += ["tools/tests/test_continuation_lookup_contracts.py",
+               "decisions/ADR-17-private-continuation-lookup-contracts.md"]
     return {
         "schema_version": "1.0.0",
         "content_class": "stub",
@@ -147,6 +150,7 @@ def inventory(root: pathlib.Path) -> dict:
         "implementation_conformance": "not_assessed",
         "environment_assurance": "not_assessed",
         "contracts": {cid: load(f"model/contracts/{cid}.json") for cid in CONTRACTS},
+        "internal_contracts": {cid: load(f"model/contracts/{cid}.json") for cid in INTERNAL_CONTRACTS},
         "binding": load("model/bindings/BND-P4-LOCAL.json"),
         "passive_elements": [load(f"model/elements/{eid}.json") for eid in PASSIVE],
         "broker_consumes": load("model/elements/EL-BROKER.json")["consumes"],
@@ -178,9 +182,9 @@ def main() -> int:
     output = ROOT / "generated" / "contracts" / "p4"
     output.mkdir(parents=True, exist_ok=True)
     (output / "inventory.json").write_bytes(render(value))
-    for cid, contract in value["contracts"].items():
+    for cid, contract in {**value["contracts"], **value["internal_contracts"]}.items():
         (output / f"{cid}.surface.schema.json").write_bytes(render(surface_schema(contract)))
-    print("P4: 8 contract field surfaces + binding prerequisite inventory; no activation or conformance claim")
+    print("P4: 8 public + 2 private contract field surfaces; no activation or conformance claim")
     return 0
 
 

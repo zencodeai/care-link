@@ -1,0 +1,97 @@
+{
+  "$id": "https://care-link/contracts/surfaces/continuation_lookup_response.v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Field-surface check only; not complete contract or runtime conformance.",
+  "properties": {
+    "actor_ref": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "assessed_at": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "assurance": {
+      "enum": [
+        "AL0",
+        "AL1",
+        "AL2",
+        "AL3"
+      ],
+      "type": "string"
+    },
+    "assurance_ref": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "audit_event_ref": {
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "type": "string"
+    },
+    "code": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "content_class": {
+      "enum": [
+        "stub"
+      ],
+      "type": "string"
+    },
+    "deployment_ref": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "environment": {
+      "enum": [
+        "demo"
+      ],
+      "type": "string"
+    },
+    "evidence_digest": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "outcome": {
+      "enum": [
+        "RESOLVED",
+        "DENY",
+        "UNAVAILABLE"
+      ],
+      "type": "string"
+    },
+    "population": {
+      "enum": [
+        "synthetic"
+      ],
+      "type": "string"
+    },
+    "request_id": {
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "type": "string"
+    },
+    "session_ref": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "valid_until": {
+      "format": "date-time",
+      "type": "string"
+    }
+  },
+  "required": [
+    "request_id",
+    "deployment_ref",
+    "session_ref",
+    "environment",
+    "population",
+    "content_class",
+    "actor_ref",
+    "assurance_ref",
+    "outcome",
+    "code",
+    "audit_event_ref"
+  ],
+  "type": "object"
+}

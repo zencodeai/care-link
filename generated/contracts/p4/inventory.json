@@ -991,11 +991,14 @@
   "implementation_conformance": "not_assessed",
   "input_hashes": {
     "decisions/ADR-16-approved-broker-continuation-edge.md": "f845d87857c523b7f7747f5122c940248f66e7ccd3fe458f26687a596a0fe7da",
+    "decisions/ADR-17-private-continuation-lookup-contracts.md": "c5b79b42166c9371c41efb19fb441dcdf153839d9f28c30574f3d891da0c5dd7",
     "model/bindings/BND-P4-LOCAL.json": "43236d8ae4d9cd53c860d46c6cc2c8ab3521ba48e7c395d4a74355b867be5ff5",
     "model/contracts/access_request.v1.json": "7d4542c09cc43e9e92dcc7ba22865a521c53ea18cf80f7889a3aa0546854fe58",
     "model/contracts/access_response.v1.json": "599491d5a9c198dc7f2dd3833fb7280a2245e90ee198a45a80ff08914cd26a08",
     "model/contracts/assertion_request.v1.json": "d0797eebedafd40117829a221ee4c6c8dac2d98abaddb5f4c2af366dfcb31f6c",
     "model/contracts/assertion_response.v1.json": "7767e12a19f2d928d43e8ea8b7473f4163245bef05deb73df82aef9398b79fa8",
+    "model/contracts/continuation_lookup_request.v1.json": "da069fd7d0edd4a661eac4eee1666240f8a204769749ce96e4f84c13e9c7f47c",
+    "model/contracts/continuation_lookup_response.v1.json": "488b703c5371f359326b5ebb16e532add011f0dfb3e69d777dc658a3e723a930",
     "model/contracts/rights_request.v1.json": "4c623d502c0ff875575cae3b97481fbf0a5ade35fbba5e771658981b5712f4a7",
     "model/contracts/rights_response.v1.json": "393a8a3dc8f23a2189e6390fe9f1c73794efb29a15a526be73353b24480a6ae9",
     "model/contracts/session_request.v1.json": "5230774c99ed9d356f1df2df10b80c27cb509a701254df49c66daa9c6591add1",
@@ -1037,8 +1040,238 @@
     "model/elements/EL-TRIAGE-SCHEMA.json": "6d5a80b2c79818fbb8af058e0c782aa233c4ae3bf9c9c76c12e4ef748774e817",
     "model/elements/EL-VER.json": "cf431e9a980f886df668d76709e8e8b36bea2336961430f06f84bd2a1c5d9042",
     "model/elements/EL-YOUTH.json": "95df490ef27635b10b652817c03127cd512cbf89704ddd19a446f1847e754b4f",
-    "tools/build_p4_contracts.py": "a51bd0e90bd2f0d044f071e63be353511f739df7d33fe22ec4adf3dd0c0d6026",
-    "tools/tests/test_broker_continuation_edge.py": "7616e436b242a0dc1f8e0a5236af922d974d1af2039bf8cb62298192163a48af"
+    "tools/build_p4_contracts.py": "f6bfaeca51312464fb204b93868b19cd154ebe068b0e94f3563099cab2204098",
+    "tools/tests/test_broker_continuation_edge.py": "7616e436b242a0dc1f8e0a5236af922d974d1af2039bf8cb62298192163a48af",
+    "tools/tests/test_continuation_lookup_contracts.py": "292a106f88a02597309ad15e834844e616d99ff65a96b176c87794b496a0bbe8"
+  },
+  "internal_contracts": {
+    "continuation_lookup_request.v1": {
+      "consumers": [
+        "EL-CONT"
+      ],
+      "degraded_behaviour": "Withhold resolution on invalid, denied or unavailable input. Audit failure prevents any consequential response. No fallback dependency or system-initiated session termination is introduced.",
+      "description": "Broker-originated lookup over the approved consumption edge. References are handles to current trusted state, not client assertions. This interface neither changes the public session contract nor grants transport.",
+      "direction": "Z3 broker -> Z4 continuation service (binding not activated)",
+      "error_taxonomy": [
+        {
+          "code": "continuation.lookup_invalid",
+          "meaning": "Malformed, extra-field or wrong-producer request; no resolution or mutation."
+        },
+        {
+          "code": "continuation.lookup_denied",
+          "meaning": "Missing, revoked, expired, future, unbound or mismatched trusted evidence; no assurance disclosed."
+        },
+        {
+          "code": "continuation.lookup_unavailable",
+          "meaning": "Trusted proof, continuation state, approved profile or audit acknowledgement unavailable; no successful result."
+        }
+      ],
+      "failure_mode": "fail_closed",
+      "fields": [
+        {
+          "name": "request_id",
+          "required": true,
+          "type": "uuid"
+        },
+        {
+          "name": "deployment_ref",
+          "required": true,
+          "type": "opaque-string"
+        },
+        {
+          "name": "session_ref",
+          "required": true,
+          "type": "opaque-string"
+        },
+        {
+          "name": "environment",
+          "required": true,
+          "type": "enum{demo}"
+        },
+        {
+          "name": "population",
+          "required": true,
+          "type": "enum{synthetic}"
+        },
+        {
+          "name": "content_class",
+          "required": true,
+          "type": "enum{stub}"
+        },
+        {
+          "name": "actor_ref",
+          "note": "Authenticated broker projection, never caller-selected identity.",
+          "required": true,
+          "type": "opaque-string"
+        },
+        {
+          "name": "assurance_ref",
+          "note": "Handle resolved against current actor/session/deployment-bound proof and continuation state; never a level or proof boolean.",
+          "required": true,
+          "type": "opaque-string"
+        }
+      ],
+      "id": "continuation_lookup_request.v1",
+      "invariants_touched": [
+        "INV-6",
+        "INV-7",
+        "INV-13"
+      ],
+      "latency_budget": null,
+      "name": "continuation_lookup_request",
+      "postconditions": [
+        "Return only the correlated continuation_lookup_response.v1 after durable conformant audit acknowledgement. Duplicate request IDs with changed scope fail closed.",
+        "No session creation, resume, identity linking, consent grant, authorization decision or execution lease is performed by this read-only lookup. Current authorization, consent, disclosure and execution-time fencing remain separately required."
+      ],
+      "preconditions": [
+        "Only the authenticated broker may originate this lookup. Resolve actor_ref, session_ref and assurance_ref against current trusted state in the exact deployment. Caller metadata, assurance levels, roles, proof booleans, operation selectors and raw continuation tokens are forbidden.",
+        "Missing, revoked, expired, future, wrong-scope or unbound evidence cannot resolve. Use the existing approved session lifetime and proof freshness profile; no timing default is introduced."
+      ],
+      "producers": [
+        "EL-BROKER"
+      ],
+      "schema_version": "1.0.0",
+      "source": {
+        "doc": "HLD",
+        "doc_version": "v0.1",
+        "ref": "§8.4, §6.3; FR-L7, FR-A8; ADR-16, ADR-17"
+      },
+      "status": "active",
+      "title": "Private broker continuation assurance lookup",
+      "version": 1
+    },
+    "continuation_lookup_response.v1": {
+      "consumers": [
+        "EL-BROKER"
+      ],
+      "degraded_behaviour": "Withhold resolution on any validation, producer, clock, correlation or audit failure. Retain independent static help; no runtime edge to fallback is created.",
+      "description": "Return value of the approved broker lookup, not an EL-CONT consumption edge to the broker. RESOLVED is lookup success, never PERMIT, consent, execution, identity linkage, a credential or a distributed revocation lease.",
+      "direction": "Z4 continuation service -> Z3 broker (return value only)",
+      "error_taxonomy": [
+        {
+          "code": "continuation.lookup_invalid",
+          "meaning": "Malformed, miscorrelated, untrusted or semantically inconsistent response; reject without use."
+        },
+        {
+          "code": "continuation.lookup_denied",
+          "meaning": "Lookup denied; no assurance, timestamps or evidence digest disclosed."
+        },
+        {
+          "code": "continuation.lookup_unavailable",
+          "meaning": "Trusted state, profile or audit unavailable; no successful result or cached authorization substitute."
+        }
+      ],
+      "failure_mode": "fail_closed",
+      "fields": [
+        {
+          "name": "request_id",
+          "required": true,
+          "type": "uuid"
+        },
+        {
+          "name": "deployment_ref",
+          "required": true,
+          "type": "opaque-string"
+        },
+        {
+          "name": "session_ref",
+          "required": true,
+          "type": "opaque-string"
+        },
+        {
+          "name": "environment",
+          "required": true,
+          "type": "enum{demo}"
+        },
+        {
+          "name": "population",
+          "required": true,
+          "type": "enum{synthetic}"
+        },
+        {
+          "name": "content_class",
+          "required": true,
+          "type": "enum{stub}"
+        },
+        {
+          "name": "actor_ref",
+          "required": true,
+          "type": "opaque-string"
+        },
+        {
+          "name": "assurance_ref",
+          "required": true,
+          "type": "opaque-string"
+        },
+        {
+          "name": "outcome",
+          "required": true,
+          "type": "enum{RESOLVED,DENY,UNAVAILABLE}"
+        },
+        {
+          "name": "code",
+          "required": true,
+          "type": "opaque-string"
+        },
+        {
+          "name": "audit_event_ref",
+          "required": true,
+          "type": "uuid"
+        },
+        {
+          "name": "assurance",
+          "note": "Required only for RESOLVED; absent on DENY or UNAVAILABLE. Never client-selected.",
+          "required": false,
+          "type": "enum{AL0,AL1,AL2,AL3}"
+        },
+        {
+          "name": "assessed_at",
+          "note": "UTC, required only for RESOLVED, not future-dated.",
+          "required": false,
+          "type": "iso8601"
+        },
+        {
+          "name": "valid_until",
+          "note": "UTC, finite and currently valid; no later than existing session expiry or approved proof freshness. Required only for RESOLVED.",
+          "required": false,
+          "type": "iso8601"
+        },
+        {
+          "name": "evidence_digest",
+          "note": "Digest of bound trusted proof and continuation evidence; required only for RESOLVED.",
+          "required": false,
+          "type": "sha256"
+        }
+      ],
+      "id": "continuation_lookup_response.v1",
+      "invariants_touched": [
+        "INV-6",
+        "INV-7",
+        "INV-13"
+      ],
+      "latency_budget": null,
+      "name": "continuation_lookup_response",
+      "postconditions": [
+        "The broker rejects changed correlation, malformed or leaked failure fields, invalid clock bounds, untrusted producer and unavailable audit before using a result. Identical pinned inputs replay deterministically.",
+        "No cached result bypasses current authorization, consent, disclosure or execution-time checks. This snapshot does not prove distributed revocation fencing. No policy decision, session linking, credential or new authority edge is granted."
+      ],
+      "preconditions": [
+        "Authenticated continuation producer, exact request correlation across request_id, deployment_ref, session_ref, environment, population, content_class, actor_ref and assurance_ref, and durable conformant audit acknowledgement are mandatory.",
+        "RESOLVED requires all four success fields and current trusted bound evidence. DENY and UNAVAILABLE must omit all four fields. Missing, revoked, expired, future, wrong-scope or unbound evidence must not yield RESOLVED."
+      ],
+      "producers": [
+        "EL-CONT"
+      ],
+      "schema_version": "1.0.0",
+      "source": {
+        "doc": "HLD",
+        "doc_version": "v0.1",
+        "ref": "§8.4, §6.3; FR-L7, FR-A8; ADR-16, ADR-17"
+      },
+      "status": "active",
+      "title": "Private correlated continuation assurance result",
+      "version": 1
+    }
   },
   "passive_elements": [
     {

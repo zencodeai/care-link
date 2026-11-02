@@ -1,0 +1,40 @@
+{
+  "id": "continuation_lookup_response.v1", "schema_version": "1.0.0", "name": "continuation_lookup_response", "version": 1,
+  "title": "Private correlated continuation assurance result", "status": "active",
+  "direction": "Z4 continuation service -> Z3 broker (return value only)",
+  "description": "Return value of the approved broker lookup, not an EL-CONT consumption edge to the broker. RESOLVED is lookup success, never PERMIT, consent, execution, identity linkage, a credential or a distributed revocation lease.",
+  "producers": ["EL-CONT"], "consumers": ["EL-BROKER"],
+  "fields": [
+    {"name": "request_id", "type": "uuid", "required": true},
+    {"name": "deployment_ref", "type": "opaque-string", "required": true},
+    {"name": "session_ref", "type": "opaque-string", "required": true},
+    {"name": "environment", "type": "enum{demo}", "required": true},
+    {"name": "population", "type": "enum{synthetic}", "required": true},
+    {"name": "content_class", "type": "enum{stub}", "required": true},
+    {"name": "actor_ref", "type": "opaque-string", "required": true},
+    {"name": "assurance_ref", "type": "opaque-string", "required": true},
+    {"name": "outcome", "type": "enum{RESOLVED,DENY,UNAVAILABLE}", "required": true},
+    {"name": "code", "type": "opaque-string", "required": true},
+    {"name": "audit_event_ref", "type": "uuid", "required": true},
+    {"name": "assurance", "type": "enum{AL0,AL1,AL2,AL3}", "required": false, "note": "Required only for RESOLVED; absent on DENY or UNAVAILABLE. Never client-selected."},
+    {"name": "assessed_at", "type": "iso8601", "required": false, "note": "UTC, required only for RESOLVED, not future-dated."},
+    {"name": "valid_until", "type": "iso8601", "required": false, "note": "UTC, finite and currently valid; no later than existing session expiry or approved proof freshness. Required only for RESOLVED."},
+    {"name": "evidence_digest", "type": "sha256", "required": false, "note": "Digest of bound trusted proof and continuation evidence; required only for RESOLVED."}
+  ],
+  "preconditions": [
+    "Authenticated continuation producer, exact request correlation across request_id, deployment_ref, session_ref, environment, population, content_class, actor_ref and assurance_ref, and durable conformant audit acknowledgement are mandatory.",
+    "RESOLVED requires all four success fields and current trusted bound evidence. DENY and UNAVAILABLE must omit all four fields. Missing, revoked, expired, future, wrong-scope or unbound evidence must not yield RESOLVED."
+  ],
+  "postconditions": [
+    "The broker rejects changed correlation, malformed or leaked failure fields, invalid clock bounds, untrusted producer and unavailable audit before using a result. Identical pinned inputs replay deterministically.",
+    "No cached result bypasses current authorization, consent, disclosure or execution-time checks. This snapshot does not prove distributed revocation fencing. No policy decision, session linking, credential or new authority edge is granted."
+  ],
+  "error_taxonomy": [
+    {"code": "continuation.lookup_invalid", "meaning": "Malformed, miscorrelated, untrusted or semantically inconsistent response; reject without use."},
+    {"code": "continuation.lookup_denied", "meaning": "Lookup denied; no assurance, timestamps or evidence digest disclosed."},
+    {"code": "continuation.lookup_unavailable", "meaning": "Trusted state, profile or audit unavailable; no successful result or cached authorization substitute."}
+  ],
+  "failure_mode": "fail_closed", "degraded_behaviour": "Withhold resolution on any validation, producer, clock, correlation or audit failure. Retain independent static help; no runtime edge to fallback is created.",
+  "latency_budget": null, "invariants_touched": ["INV-6", "INV-7", "INV-13"],
+  "source": {"doc": "HLD", "doc_version": "v0.1", "ref": "§8.4, §6.3; FR-L7, FR-A8; ADR-16, ADR-17"}
+}

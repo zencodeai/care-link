@@ -1,0 +1,33 @@
+{
+  "id": "continuation_lookup_request.v1", "schema_version": "1.0.0", "name": "continuation_lookup_request", "version": 1,
+  "title": "Private broker continuation assurance lookup", "status": "active",
+  "direction": "Z3 broker -> Z4 continuation service (binding not activated)",
+  "description": "Broker-originated lookup over the approved consumption edge. References are handles to current trusted state, not client assertions. This interface neither changes the public session contract nor grants transport.",
+  "producers": ["EL-BROKER"], "consumers": ["EL-CONT"],
+  "fields": [
+    {"name": "request_id", "type": "uuid", "required": true},
+    {"name": "deployment_ref", "type": "opaque-string", "required": true},
+    {"name": "session_ref", "type": "opaque-string", "required": true},
+    {"name": "environment", "type": "enum{demo}", "required": true},
+    {"name": "population", "type": "enum{synthetic}", "required": true},
+    {"name": "content_class", "type": "enum{stub}", "required": true},
+    {"name": "actor_ref", "type": "opaque-string", "required": true, "note": "Authenticated broker projection, never caller-selected identity."},
+    {"name": "assurance_ref", "type": "opaque-string", "required": true, "note": "Handle resolved against current actor/session/deployment-bound proof and continuation state; never a level or proof boolean."}
+  ],
+  "preconditions": [
+    "Only the authenticated broker may originate this lookup. Resolve actor_ref, session_ref and assurance_ref against current trusted state in the exact deployment. Caller metadata, assurance levels, roles, proof booleans, operation selectors and raw continuation tokens are forbidden.",
+    "Missing, revoked, expired, future, wrong-scope or unbound evidence cannot resolve. Use the existing approved session lifetime and proof freshness profile; no timing default is introduced."
+  ],
+  "postconditions": [
+    "Return only the correlated continuation_lookup_response.v1 after durable conformant audit acknowledgement. Duplicate request IDs with changed scope fail closed.",
+    "No session creation, resume, identity linking, consent grant, authorization decision or execution lease is performed by this read-only lookup. Current authorization, consent, disclosure and execution-time fencing remain separately required."
+  ],
+  "error_taxonomy": [
+    {"code": "continuation.lookup_invalid", "meaning": "Malformed, extra-field or wrong-producer request; no resolution or mutation."},
+    {"code": "continuation.lookup_denied", "meaning": "Missing, revoked, expired, future, unbound or mismatched trusted evidence; no assurance disclosed."},
+    {"code": "continuation.lookup_unavailable", "meaning": "Trusted proof, continuation state, approved profile or audit acknowledgement unavailable; no successful result."}
+  ],
+  "failure_mode": "fail_closed", "degraded_behaviour": "Withhold resolution on invalid, denied or unavailable input. Audit failure prevents any consequential response. No fallback dependency or system-initiated session termination is introduced.",
+  "latency_budget": null, "invariants_touched": ["INV-6", "INV-7", "INV-13"],
+  "source": {"doc": "HLD", "doc_version": "v0.1", "ref": "§8.4, §6.3; FR-L7, FR-A8; ADR-16, ADR-17"}
+}
