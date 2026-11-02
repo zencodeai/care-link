@@ -12,6 +12,7 @@ from __future__ import annotations
 import hashlib
 import json
 import pathlib
+import subprocess
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CONTRACTS = tuple(
@@ -20,6 +21,53 @@ CONTRACTS = tuple(
     for direction in ("request", "response")
 )
 PASSIVE = ("EL-EDGE-BFF", "EL-EDGE-SGW", "EL-STORES", "EL-LEDGER")
+PREPARATION_REVISION = "0de4f78a42c4610ef5dbf019bf288c03d909c77a"
+PREPARATION_HASHES = {
+    "EL-BROKER": "28ca597e354562723fb8b1df20e62fa1584ebe486f12700281a3ca7ca2883c98",
+    "EL-CONT": "7ae33a73b0176a831667f6e9d496a93b7f141b77015aea0c29695ea7c1997954",
+}
+
+
+def preparation_node(root: pathlib.Path, element_id: str) -> dict:
+    """Read an immutable reviewed predecessor, never the current working tree."""
+    if element_id not in PREPARATION_HASHES:
+        raise ValueError("unreviewed predecessor element")
+    try:
+        raw = subprocess.check_output(
+            ["git", "-C", str(root), "cat-file", "blob",
+             f"{PREPARATION_REVISION}:model/elements/{element_id}.json"],
+            stderr=subprocess.PIPE,
+        )
+    except (OSError, subprocess.CalledProcessError) as error:
+        raise ValueError("reviewed predecessor unavailable; full Git history required") from error
+    if hashlib.sha256(raw).hexdigest() != PREPARATION_HASHES[element_id]:
+        raise ValueError("reviewed predecessor hash mismatch")
+    return json.loads(raw)
+
+
+def validate_continuation_edge(root: pathlib.Path, nodes: dict) -> None:
+    """Guard ADR-16's exact model delta; this does not authorize transport."""
+    expected = preparation_node(root, "EL-BROKER")
+    expected["consumes"].append("EL-CONT")
+    if nodes.get("EL-BROKER") != expected:
+        raise ValueError("broker differs from the exact approved edge delta")
+    if nodes.get("EL-CONT") != preparation_node(root, "EL-CONT"):
+        raise ValueError("continuation authority or observer edge changed")
+    if nodes.get("EL-AUDIT", {}).get("authority_class") != "observer":
+        raise ValueError("audit must remain an observer")
+    z2 = {key for key, node in nodes.items() if node.get("zone") == "Z2"}
+    if z2 != {"EL-ASM", "EL-PRE", "EL-RT"} or any(
+        nodes[key].get("authority_class") != "proposer"
+        or nodes[key].get("consumes") != ["EL-BROKER"] for key in z2
+    ):
+        raise ValueError("Z2 remains broker-only proposers")
+    fallbacks = {key for key, node in nodes.items()
+                 if node.get("authority_class") == "fallback"}
+    if fallbacks != {"EL-STATIC"} or any(nodes[key].get("consumes") for key in fallbacks):
+        raise ValueError("fallback remains independent")
+    if any(fallbacks.intersection(node.get("consumes", [])) for node in nodes.values()
+           if node.get("authority_class") == "control"):
+        raise ValueError("control cannot reach fallback")
 PRIMITIVES = {
     "uuid": {"type": "string", "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"},
     "opaque-string": {"type": "string", "minLength": 1},
@@ -82,7 +130,13 @@ def inventory(root: pathlib.Path) -> dict:
 
     inputs = [f"model/contracts/{cid}.json" for cid in CONTRACTS]
     inputs += ["model/bindings/BND-P4-LOCAL.json"]
-    inputs += [f"model/elements/{eid}.json" for eid in (*PASSIVE, "EL-BROKER")]
+    nodes = {value["id"]: value for value in (
+        json.loads(path.read_bytes()) for path in sorted((root / "model/elements").glob("*.json"))
+    )}
+    validate_continuation_edge(root, nodes)
+    inputs += [f"model/elements/{eid}.json" for eid in nodes]
+    inputs += ["tools/build_p4_contracts.py", "tools/tests/test_broker_continuation_edge.py",
+               "decisions/ADR-16-approved-broker-continuation-edge.md"]
     return {
         "schema_version": "1.0.0",
         "content_class": "stub",
@@ -96,6 +150,14 @@ def inventory(root: pathlib.Path) -> dict:
         "binding": load("model/bindings/BND-P4-LOCAL.json"),
         "passive_elements": [load(f"model/elements/{eid}.json") for eid in PASSIVE],
         "broker_consumes": load("model/elements/EL-BROKER.json")["consumes"],
+        "authority_edge_review": {
+            "scope": "approved_model_edge_only_not_live_transport",
+            "edge": {"source": "EL-BROKER", "target": "EL-CONT"},
+            "decision_ref": "decisions/ADR-16-approved-broker-continuation-edge.md",
+            "predecessor_revision": PREPARATION_REVISION,
+            "predecessor_broker_sha256": PREPARATION_HASHES["EL-BROKER"],
+            "test_binding": "tools/tests/test_broker_continuation_edge.py",
+        },
         "input_hashes": {path: hashlib.sha256((root / path).read_bytes()).hexdigest() for path in sorted(inputs)},
         "unverified": [
             "Operation-specific and nested request/response validation and actual wire adapters",

@@ -70,7 +70,7 @@ class P4ContractTests(unittest.TestCase):
     def test_no_proposer_fallback_or_new_authority_edge(self):
         for contract in self.inventory["contracts"].values():
             self.assertFalse(set(contract["producers"] + contract["consumers"]) & {"EL-RT", "EL-FALLBACK"})
-        self.assertNotIn("EL-CONT", self.inventory["broker_consumes"])
+        self.assertNotIn("EL-CONT", p4.preparation_node(TOOLS.parent, "EL-BROKER")["consumes"])
 
     def test_generation_is_bit_identical(self):
         self.assertEqual(p4.render(self.inventory), p4.render(p4.inventory(TOOLS.parent)))

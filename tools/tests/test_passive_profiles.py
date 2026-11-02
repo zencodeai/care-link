@@ -12,6 +12,7 @@ import unittest
 TOOLS = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(TOOLS))
 profiles = importlib.import_module("passive_profiles")
+p4 = importlib.import_module("build_p4_contracts")
 
 
 def nodes():
@@ -301,7 +302,7 @@ class PassiveProfilesTests(unittest.TestCase):
         value = profiles.inventory(TOOLS.parent)
         self.assertEqual(value["profiles"], [])
         self.assertFalse(value["runtime_activation_authorized"])
-        self.assertNotIn("EL-CONT", self.nodes["EL-BROKER"]["consumes"])
+        self.assertNotIn("EL-CONT", p4.preparation_node(TOOLS.parent, "EL-BROKER")["consumes"])
 
     def test_exact_resource_diff_exposes_retirements_and_never_claims_live_state(self):
         old = profiles.compile_profile(
@@ -351,6 +352,14 @@ class PassiveProfilesTests(unittest.TestCase):
     def test_missing_consumer_has_precise_denial_and_graph_rejects_wrong_scope(self):
         malformed = copy.deepcopy(self.profile)
         malformed["endpoints"][2]["owner_ref"] = "EL-CONT"
+        predecessor = copy.deepcopy(self.nodes)
+        predecessor["EL-BROKER"] = p4.preparation_node(TOOLS.parent, "EL-BROKER")
+        with self.assertRaisesRegex(
+            profiles.ProfileError, "undeclared_or_illegal_authority_edge"
+        ):
+            profiles.validate_profile(malformed, predecessor, self.owners, self.schema)
+        # The scoped approval changes only CONT: other undeclared dispositions fail.
+        malformed["endpoints"][2]["owner_ref"] = "EL-PDP-CONSENT"
         with self.assertRaisesRegex(
             profiles.ProfileError, "undeclared_or_illegal_authority_edge"
         ):

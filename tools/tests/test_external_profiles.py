@@ -341,7 +341,7 @@ class ExternalProfilesTests(unittest.TestCase):
         result = self.compile(value)
         self.assertEqual(result["external_controls"][0]["kind"], "key_service")
         self.assertNotIn("authority_class", result["external_controls"][0])
-        self.assertNotIn("EL-CONT", self.nodes["EL-BROKER"]["consumes"])
+        self.assertNotIn("EL-CONT", base_fixtures.p4.preparation_node(TOOLS.parent, "EL-BROKER")["consumes"])
 
     def test_catalog_cannot_merge_conflicting_external_or_dns_candidates(self):
         for attack in ("address", "dns", "identity"):
