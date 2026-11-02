@@ -1,0 +1,98 @@
+{
+  "schema_version": "1.0.0",
+  "scope": "offline_model_policy_predicate_translation_only",
+  "recorded_on": "2026-11-02",
+  "content_class": "stub",
+  "environment": "demo",
+  "population": "synthetic",
+  "release_ceiling": "DEMO_MODEL_ONLY",
+  "model_base_revision": "8fd81de1aeef21e66d4980c08d63594412ee1626",
+  "reference_product_revision": "fa62d1d179ae77a319389987dfe2871fc7a7fa00",
+  "approval_quote": "Approve scoped modeled data-access policy addition",
+  "runtime_activation_authorized": false,
+  "phase_complete": false,
+  "signed_artifact_admission": "not_assessed",
+  "implementation_conformance": "not_assessed",
+  "environment_assurance": "not_assessed",
+  "verification": {
+    "tests_first": "failed_before_implementation_missing_compiler",
+    "initial_full_regression": {
+      "tests": 90,
+      "failed": 1,
+      "reason": "existing_five_policy_count",
+      "disposition": "require_exact_six_policy_inventory_no_test_removed_or_skipped"
+    },
+    "initial_parity_fixture": {
+      "state": "failed_before_campaign",
+      "reason": "required_synthetic_population_absent",
+      "disposition": "explicit_existing_session_scope_no_contract_change"
+    },
+    "full_model_gate": "passed",
+    "tooling_tests": {
+      "passed": 91,
+      "failed": 0
+    },
+    "generated_drift": "passed",
+    "new_source_ruff": "passed",
+    "translation_parity": {
+      "passed": 119808,
+      "failed": 0,
+      "reference_predicate_sha256": "867916efbfecc519c09f66947c3481e5a0c862952f6c50869d77977e553d3bc5",
+      "command": "tools/check_data_access_parity.py --product-root /Users/main/Workspace/projects/care-link-prod",
+      "scope": "all_role_unions_operations_assurance_granularity_and_isolated_trust_scope_JIT_failures"
+    }
+  },
+  "artifacts": [
+    {
+      "path": "model/policies/PL-DATA-ACCESS.json",
+      "sha256": "6a41a8672ff6d34c04d04ffd4a47a742231fa288adb48f936b20bf89ce282aeb"
+    },
+    {
+      "path": "tools/build_data_access_policy.py",
+      "sha256": "4124be51b22efa63fe56848cba57cf0c2fdecf2d015fd9649aa5a19975acf72c"
+    },
+    {
+      "path": "tools/check_data_access_parity.py",
+      "sha256": "9f8d234b7ccd72f43018a1e0aab37ac5082a30f4c0a31a807e6143ede0addcee"
+    },
+    {
+      "path": "tools/tests/test_data_access_policy.py",
+      "sha256": "b4b216bed7848c186e3bff38077977e48d1972eb8e74b1836444b281e4f766f3"
+    },
+    {
+      "path": "decisions/ADR-15-approved-demo-data-access-policy.md",
+      "sha256": "995948b3d3993f10c7b83c30a0c4cd65da4c0738f31a4096e30afe642565f34b"
+    },
+    {
+      "path": "docs/p4-data-access-policy.md",
+      "sha256": "f231a954d6c55047b9e3001dc6578b7bbffc333fa2d04ced6c9df42332953cea"
+    },
+    {
+      "path": "generated/policies/PL-DATA-ACCESS.candidate.json",
+      "sha256": "dc92ecbbc49f80e20b9c150abf1ccedbbd3ba58d60d7d011c596f9fb02dea4d0"
+    },
+    {
+      "path": "tools/regenerate.py",
+      "sha256": "23c9363162ed2b797887eec5fa7090f64612e1d62275905b1d8742f4f5baec64"
+    },
+    {
+      "path": "tools/check_generated.py",
+      "sha256": "cebee89ce73bc9436284791799d090593347b8c10ac52b84010caa03b01bcc07"
+    },
+    {
+      "path": "tools/gate.py",
+      "sha256": "3c5bdd942fb0af7ecd5d0d16577406dee97ae386a288deedafdc5923782f6649"
+    },
+    {
+      "path": "tools/tests/test_assurance_report.py",
+      "sha256": "486db598671f51489f65cbd85174178525433e8081815bd0121dd4c244b7beed"
+    }
+  ],
+  "retained_gaps": [
+    "signed_policy_artifact_qualification_and_exact_candidate_admission",
+    "current_authenticated_identity_assignment_assurance_and_real_different_person_JIT",
+    "runtime_audit_before_result_and_authenticated_request_result_correlation",
+    "unchanged_separate_consent_disclosure_and_data_plane_gates",
+    "full_invariant_residuals_live_environment_and_human_phase_review"
+  ]
+}
