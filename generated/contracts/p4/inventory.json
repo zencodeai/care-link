@@ -1,4 +1,15 @@
 {
+  "authority_edge_review": {
+    "decision_ref": "decisions/ADR-16-approved-broker-continuation-edge.md",
+    "edge": {
+      "source": "EL-BROKER",
+      "target": "EL-CONT"
+    },
+    "predecessor_broker_sha256": "28ca597e354562723fb8b1df20e62fa1584ebe486f12700281a3ca7ca2883c98",
+    "predecessor_revision": "0de4f78a42c4610ef5dbf019bf288c03d909c77a",
+    "scope": "approved_model_edge_only_not_live_transport",
+    "test_binding": "tools/tests/test_broker_continuation_edge.py"
+  },
   "binding": {
     "binding_state": "unbound",
     "binds": [
@@ -49,7 +60,8 @@
     "EL-QUEUE",
     "EL-HANDOFF",
     "EL-REFER",
-    "EL-AUDIT"
+    "EL-AUDIT",
+    "EL-CONT"
   ],
   "content_class": "stub",
   "contracts": {
@@ -978,6 +990,7 @@
   "evidence_level": "model_structure",
   "implementation_conformance": "not_assessed",
   "input_hashes": {
+    "decisions/ADR-16-approved-broker-continuation-edge.md": "f845d87857c523b7f7747f5122c940248f66e7ccd3fe458f26687a596a0fe7da",
     "model/bindings/BND-P4-LOCAL.json": "43236d8ae4d9cd53c860d46c6cc2c8ab3521ba48e7c395d4a74355b867be5ff5",
     "model/contracts/access_request.v1.json": "7d4542c09cc43e9e92dcc7ba22865a521c53ea18cf80f7889a3aa0546854fe58",
     "model/contracts/access_response.v1.json": "599491d5a9c198dc7f2dd3833fb7280a2245e90ee198a45a80ff08914cd26a08",
@@ -987,11 +1000,45 @@
     "model/contracts/rights_response.v1.json": "393a8a3dc8f23a2189e6390fe9f1c73794efb29a15a526be73353b24480a6ae9",
     "model/contracts/session_request.v1.json": "5230774c99ed9d356f1df2df10b80c27cb509a701254df49c66daa9c6591add1",
     "model/contracts/session_response.v1.json": "35c85433c865cc5b678d327106f5237c1fb543877f766be88f79adf2ab1850b9",
-    "model/elements/EL-BROKER.json": "28ca597e354562723fb8b1df20e62fa1584ebe486f12700281a3ca7ca2883c98",
+    "model/elements/EL-ASM.json": "a82c7e68d15bacb3fa09100c8f93e495090a881e16010667acb055bb5f9721cf",
+    "model/elements/EL-AUDIT.json": "45eae83ae9847b0e323822858d3b89c8a165698b0f55e150e5fdcec5b3bf3cee",
+    "model/elements/EL-BIAS.json": "5373f92942109db94565000714d1fdbf8a521f634fd368cc5951a16d6d094c1c",
+    "model/elements/EL-BROKER.json": "471465d739988f240400975251aba1a534e69ff183a23024ef4682f1d6dc86d6",
+    "model/elements/EL-CAPTOK.json": "30e9ca5594d6331e6a3ce0c10b2d136fb83b8e53514f6c6d9f1f7f0aa9cb87db",
+    "model/elements/EL-CONSOLE.json": "af13ecbeda5b1284c2e0598a8fbaa482de9685cfcfbcd66454c2ba3db621a0a6",
+    "model/elements/EL-CONT.json": "7ae33a73b0176a831667f6e9d496a93b7f141b77015aea0c29695ea7c1997954",
+    "model/elements/EL-DIRFEED-SIM.json": "a159680920ce7af4908d2d590152c0f5e5820828eb50c6f0442f8f12f0f3c7ae",
     "model/elements/EL-EDGE-BFF.json": "45238e3c70e69d559e07191d4bce78c6c0dda0462c8170cdfdff7cec3056a3cc",
+    "model/elements/EL-EDGE-CH.json": "1688086683441ab42a9f8727928003bd68f8b2657e5ae29783d816972da03dcd",
     "model/elements/EL-EDGE-SGW.json": "e01208eec102123f1fc675e28e725e2eeb3158037d6edef3089ead552de4d7f8",
+    "model/elements/EL-EGRESS.json": "23250920fbdeb97da48ca42089c978ceeb88ec79a1664effb30e16962282564a",
+    "model/elements/EL-EMS-SIM.json": "11a47d645957c5c013c4ca8f90e5504ea5b0e6800bb4036b1eab85f604747173",
+    "model/elements/EL-GATE.json": "1792cc81653253ce1c77d688d94fed2ba9d4c719563998ef8aa72bbfdbb7d235",
+    "model/elements/EL-GUARD.json": "f665208b6e261de1a82b310e5fd16be3841c9f00ff5673a95b0d6effe49e0f1a",
+    "model/elements/EL-HANDOFF.json": "1dd95c4ef436c3f1cb07b4be942486600ee32a6cbfd7cf4b2599d4afeee04f99",
+    "model/elements/EL-JCFG.json": "fc087248edb5352619926ff95e2404c15a278c597504ac47f23ac0734d536c37",
+    "model/elements/EL-KILL.json": "a19693bba72db13317ed54535a6e4c1d0d74347dd4ea392baefebba46038bef1",
     "model/elements/EL-LEDGER.json": "81b959327aca85e97d0859aab404bb0bebfa4c027c4c8dc1c9a4f5f0ce6064fe",
-    "model/elements/EL-STORES.json": "547d09d2368e7e2089f2e639618f0c9c278d193abd669f5e779a4eca62637d66"
+    "model/elements/EL-LEGAL.json": "9dc2c7566609c93eb532f8b11c8edfc67a1516848ce879607a8b5dc8ef8a0bcb",
+    "model/elements/EL-MESH.json": "49f98208fa96e875a2fc384c10379870c97c84061d46ad99d3bcfc6e203f64e5",
+    "model/elements/EL-METRICS.json": "3cfe83e3b48de1f51968d9e8a2ac8a371f6293ddd83d3828d7ef592dd16dc9f4",
+    "model/elements/EL-PDP-CONSENT.json": "321a61f8d3e90c21bbe4e120aaf948001ec1373127c27da34a2b7ae707576af7",
+    "model/elements/EL-PDP.json": "a67c8a46b98c1b40d4c8bb12a0eddd649f17af0e00e9ff7dab819302de7c8b39",
+    "model/elements/EL-PLAN.json": "5829eee9a7f01876f3baf258ba7033352d8a89f54c5251ac6852efaa1a48a08f",
+    "model/elements/EL-PRE.json": "038b7effd0331376d4562035f348894013bc2e02187e8828ca129f052f76f49b",
+    "model/elements/EL-QUEUE.json": "d109f63f8dd7ce9598e0a654ef5af69eed8b8e3799317b0f29659e4999d040af",
+    "model/elements/EL-RAT.json": "01c4ed7a468a024d147edf8a48db2dc3f499d6e3dfd41d2b734c8b541914cc9a",
+    "model/elements/EL-REFER.json": "31359efdf5ed37354482a9e7aee60b68d8b1c23f334f0ea18d10cfca9dabcc77",
+    "model/elements/EL-REPLAY.json": "ccaf021028c8e69ab8679e8235bd05e0a84b917d0e1a791f3eb7e8712d293216",
+    "model/elements/EL-RT.json": "ab6a74448ad8911a831b9586cb7b8c9965db9e147c67cf42c8aca7870a3143c9",
+    "model/elements/EL-SDIR.json": "100713d495eafceeb89d31f70474539307fa424081f1ac11b634471540dc0da3",
+    "model/elements/EL-STATIC.json": "3b9068a01b3b0037769739c9d06efe2f98d6f23775816b4be18943cb89be19f5",
+    "model/elements/EL-STORES.json": "547d09d2368e7e2089f2e639618f0c9c278d193abd669f5e779a4eca62637d66",
+    "model/elements/EL-TRIAGE-SCHEMA.json": "6d5a80b2c79818fbb8af058e0c782aa233c4ae3bf9c9c76c12e4ef748774e817",
+    "model/elements/EL-VER.json": "cf431e9a980f886df668d76709e8e8b36bea2336961430f06f84bd2a1c5d9042",
+    "model/elements/EL-YOUTH.json": "95df490ef27635b10b652817c03127cd512cbf89704ddd19a446f1847e754b4f",
+    "tools/build_p4_contracts.py": "a51bd0e90bd2f0d044f071e63be353511f739df7d33fe22ec4adf3dd0c0d6026",
+    "tools/tests/test_broker_continuation_edge.py": "7616e436b242a0dc1f8e0a5236af922d974d1af2039bf8cb62298192163a48af"
   },
   "passive_elements": [
     {

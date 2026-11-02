@@ -67,6 +67,7 @@
     "EL-QUEUE",
     "EL-HANDOFF",
     "EL-REFER",
-    "EL-AUDIT"
+    "EL-AUDIT",
+    "EL-CONT"
   ]
 }
