@@ -136,7 +136,7 @@ def main() -> int:
         print(f"GENERATED CHECK FAILED — generator error\n{error}")
         return 1
     if not ok:
-        print("GENERATED DRIFT — regenerate with: python3 tools/regenerate.py")
+        print("GENERATED DRIFT — regenerate with: .venv/bin/python tools/regenerate.py")
         for kind in ("missing", "unexpected", "modified"):
             for name in differences[kind]:
                 print(f"  {kind}: generated/{name}")

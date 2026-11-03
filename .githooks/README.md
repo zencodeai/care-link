@@ -24,7 +24,7 @@ once because the virtual environment and Git hook-path setting are local state.
 2. Runs the tooling `unittest` suite.
 3. The gate rebuilds `generated/` in a temporary replica and compares exact paths and
    bytes. It does not rewrite or stage the working tree. Run
-   `python3 tools/regenerate.py` explicitly when artifacts need refreshing.
+   `.venv/bin/python tools/regenerate.py` explicitly when artifacts need refreshing.
 
 Emergency bypass (records nothing — use only in a real incident and note why):
 
@@ -36,7 +36,7 @@ git commit --no-verify
 
 - The gate validates the **working tree**, not the staged snapshot. For this repo's
   full-tree commits (`git add -A`) that is equivalent; if you ever stage a partial
-  change, run `python3 tools/gate.py` against the staged state yourself.
+  change, run `.venv/bin/python tools/gate.py` against the staged state yourself.
 - `operations-log.md` is compared against `HEAD` while model/tooling inputs are dirty,
   and against `HEAD^` in a clean tree, preserving its intentional one-commit-behind
   behavior after a commit.

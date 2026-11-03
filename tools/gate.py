@@ -11,7 +11,7 @@ success; and exact generated-artifact fidelity.
 
 Soft checks (warn only): FR modality encoding (R3) — a documented judgement call.
 
-Usage: python3 tools/gate.py   ->   exit 0 (pass) / 1 (blocked)
+Usage: .venv/bin/python tools/gate.py   ->   exit 0 (pass) / 1 (blocked)
 """
 import subprocess, sys, json, glob, pathlib, re
 
@@ -22,9 +22,8 @@ try:
 except ImportError:
     sys.exit(
         "ERROR: missing dependency 'jsonschema' (>=4.18).\n"
-        "  Install it for this python3:  pip3 install --user -r tools/requirements.txt\n"
-        "  (or: pip3 install --user 'jsonschema>=4.18')\n"
-        "  Then re-run the commit."
+        "  Bootstrap the pinned local environment: ./tools/setup-local.sh\n"
+        "  Then run: .venv/bin/python tools/gate.py"
     )
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent

@@ -67,7 +67,7 @@ or narrowing one is a stop-and-ask change.
 
 Changes are classified **C0–C3** (HLD §10.2); C3 touches triage logic, thresholds,
 consent, disclosure, emergency workflow, tool permissions, or triage features. Decisions
-and findings live in `decisions/` as append-only ADRs (11 so far), using the templates in
+and findings live in `decisions/` as append-only ADRs (9 so far), using the templates in
 that folder. Open questions stay visible in `model/questions/` with a "needed by" phase;
 closing one requires a decision record, not an edit.
 
@@ -77,7 +77,7 @@ invariant) is an owner-authorised, recorded event.
 
 ## Tooling and the gate
 
-A single command decides releasability: **`python3 tools/gate.py`** runs every validator,
+A single command decides releasability: **`.venv/bin/python tools/gate.py`** runs every validator,
 the coverage audit, all generated invariant predicate tests, and a side-effect-free
 regeneration in a temporary replica. It exits non-zero on any hard failure or
 generated-file drift.
@@ -139,10 +139,10 @@ sole enforcement mechanism.
 1. **Read the source and the spec node** you're changing; changes to `model/` must trace
    to a source change.
 2. **Edit the model** (or its generator) — never a file in `generated/`.
-3. **Regenerate**: run `python3 tools/regenerate.py` after changing model inputs or
+3. **Regenerate**: run `.venv/bin/python tools/regenerate.py` after changing model inputs or
    generators, and before every commit — the model is authoritative, artefacts are
    regenerated explicitly and the operations log remains one commit behind HEAD.
-4. **Run the gate**: `python3 tools/gate.py` must be green.
+4. **Run the gate**: `.venv/bin/python tools/gate.py` must be green.
 5. **Commit host-side.** The sandbox can't write git history, so commits are made on the
    host with the agent recorded as `Co-authored-by` (`AGENTS.md` §15). The pre-commit
    hook re-runs the side-effect-free gate.
