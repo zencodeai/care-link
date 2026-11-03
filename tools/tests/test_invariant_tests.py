@@ -30,6 +30,12 @@ class InvariantSpecTests(unittest.TestCase):
     def test_repository_spec_is_valid_and_complete(self):
         self.assertEqual(self.validate(self.spec_doc), [])
 
+    def test_changed_formal_predicate_invalidates_mapping(self):
+        invariants = copy.deepcopy(self.invariants)
+        invariants["INV-2"]["predicate"]["formal"] += " AND changed_obligation"
+        errors = build_invariant_tests.validate_specs(ROOT, self.spec_doc, invariants)
+        self.assertTrue(any("predicate mapping is out of date" in error for error in errors))
+
     def test_missing_invariant_spec_fails(self):
         spec_doc = copy.deepcopy(self.spec_doc)
         spec_doc["specs"].pop()
@@ -126,6 +132,8 @@ class InvariantGenerationTests(unittest.TestCase):
                     payload = dict(item["payload"])
                     if fixtures["handler"] == "coupled_metrics":
                         payload["required"] = context["required_companion_measures"]
+                    if fixtures["handler"] == "audit_before_result":
+                        payload["event_schema"] = context["audit_event_schema"]
                     self.assertFalse(
                         evaluate(fixtures["handler"], payload),
                         f"{entry['invariant']} negative mutation passed: {item['name']}",
@@ -168,7 +176,7 @@ class InvariantRunnerTests(unittest.TestCase):
             if line.startswith("[HARNESS REQUIRED]")
         }
         self.assertEqual(harness_ids, {
-            "INV-1", "INV-3", "INV-8", "INV-9", "INV-13", "INV-14", "INV-16"
+            "INV-1", "INV-3", "INV-5", "INV-8", "INV-9", "INV-13", "INV-14", "INV-16"
         })
 
 

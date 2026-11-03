@@ -31,6 +31,7 @@
     "FR-F2"
   ],
   "phase_one_fidelity": "full",
+  "interfaces": ["triage_features.v1"],
   "sources": [
     {
       "doc": "HLD",

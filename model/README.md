@@ -16,24 +16,28 @@ model/
   meta/
     element.schema.json     JSON Schema (draft 2020-12) for a registry element
     invariant.schema.json   JSON Schema (draft 2020-12) for an invariant
-  elements/EL-*.json        36 architectural elements (components, boundaries,
+  elements/EL-*.json        37 architectural elements (components, boundaries,
                             infra & network controls, test doubles)
   invariants/INV-1..16.json 16 invariants
   invariants/index.json     generated summary + traceability index
 ```
 
-Regenerate and validate from the outputs root:
+Regenerate derived artifacts and validate from the repository root:
 
 ```
-python3 build_registry.py      # writes elements/ and invariants/
-python3 validate_registry.py   # schema + cross-reference + flag consistency
-python3 gen_index.py           # writes model/invariants/index.json
+.venv/bin/python tools/regenerate.py
+.venv/bin/python tools/gate.py
 ```
 
 `validate_registry.py` checks: draft-2020-12 schema conformance for every file,
 presence of all sixteen invariants, reciprocal invariant↔element cross-references,
 `role_in_enforcement` consistency, and that each `flagged` invariant carries a
 `residual_control`. It currently reports **PASSED**.
+
+The files in `model/elements/` and `model/invariants/` are curated inputs. The
+historical bootstrap/extraction scripts are not the regeneration path: rerunning
+them over the model would overwrite reviewed changes. ADR-12 records the current
+predicate hardening; ADR-13 holds unapplied structural proposals and source conflicts.
 
 ## What each invariant file contains
 

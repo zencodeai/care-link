@@ -29,6 +29,7 @@
     "R-11"
   ],
   "phase_one_fidelity": "full",
+  "interfaces": ["turn_envelope.v1", "proposal_envelope.v1", "broker_decision.v1"],
   "sources": [
     {
       "doc": "HLD",

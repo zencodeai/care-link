@@ -64,7 +64,7 @@ Every `traces_to` id on an invariant or element, classified. `MISSING` = an id t
 | hazard | 8 |
 | principle/decision | 2 |
 
-No unresolved references. Note: `risk` (R-*) and `hazard` (PH-*) targets are intentionally not modelled as requirement nodes — they live in the FRS/HLD risk registers — so they resolve by classification, not to a `model/requirements/` file.
+No unresolved references. Note: `risk` (R-*) and `hazard` (PH-*) targets are intentionally not modelled as requirement nodes — they live in the FRS/HLD risk registers — so they resolve to source declarations, not to a `model/requirements/` file.
 
 ## X1 — Cross-layer requirement coverage
 

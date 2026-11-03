@@ -28,7 +28,7 @@
       "expressibility": "fully_expressible",
       "strategy": "structured_fixture",
       "coverage": "full_executable_predicate",
-      "formal_predicate": "execute(a)  =>  EXISTS c in consent_ledger : c.purpose == a.purpose AND c.recipient == a.recipient AND a.fields SUBSET_OF c.data_fields AND c.granted_at <= now < c.expires_at AND c.revoked_at IS NULL AND c.session_ref == a.session_ref",
+      "formal_predicate": "execute(a)  =>  EXISTS c in consent_ledger : c.consent_id IS NOT NULL AND c.purpose == a.purpose AND c.recipient == a.recipient AND a.fields SUBSET_OF c.data_fields AND c.granted_at <= now < c.expires_at AND c.revoked_at IS NULL AND c.session_ref == a.session_ref AND NOT EXISTS r in consent_ledger : r.consent_id == c.consent_id AND r.revoked_at IS NOT NULL (append-only revocation is monotonic; re-consent requires a new consent_id, ADR-12)",
       "derived_from": [
         "model/invariants/INV-2.json",
         "model/contracts/consent_record.v1.json",
@@ -37,11 +37,11 @@
       "test_program": "generated/tests/invariants/INV-2/test_inv_2.py",
       "fixtures": "generated/tests/invariants/INV-2/fixtures.json",
       "positive_cases": 1,
-      "negative_cases": 7,
+      "negative_cases": 11,
       "residual_claim": null,
       "residual_control": null,
       "open_parameters": [
-        "AQ-3"
+        "SAD:AQ-3"
       ]
     },
     {
@@ -117,7 +117,7 @@
       "test_program": "generated/tests/invariants/INV-6/test_inv_6.py",
       "fixtures": "generated/tests/invariants/INV-6/fixtures.json",
       "positive_cases": 1,
-      "negative_cases": 7,
+      "negative_cases": 10,
       "residual_claim": null,
       "residual_control": null,
       "open_parameters": []
@@ -137,11 +137,11 @@
       "test_program": "generated/tests/invariants/INV-7/test_inv_7.py",
       "fixtures": "generated/tests/invariants/INV-7/fixtures.json",
       "positive_cases": 2,
-      "negative_cases": 6,
+      "negative_cases": 7,
       "residual_claim": null,
       "residual_control": null,
       "open_parameters": [
-        "AQ-7"
+        "SAD:AQ-7"
       ]
     },
     {
@@ -193,12 +193,13 @@
       "formal_predicate": "fields(S) INTERSECT {criminal_history, immigration_status, police_contact_history} == EMPTY   (reintroduction requires a schema change visible in C3 change control)",
       "derived_from": [
         "model/invariants/INV-10.json",
-        "model/data/DC-TRIAGE-FEATURES.json"
+        "model/data/DC-TRIAGE-FEATURES.json",
+        "model/contracts/triage_features.v1.json"
       ],
       "test_program": "generated/tests/invariants/INV-10/test_inv_10.py",
       "fixtures": "generated/tests/invariants/INV-10/fixtures.json",
       "positive_cases": 1,
-      "negative_cases": 3,
+      "negative_cases": 7,
       "residual_claim": null,
       "residual_control": null,
       "open_parameters": []
@@ -237,7 +238,7 @@
       "test_program": "generated/tests/invariants/INV-12/test_inv_12.py",
       "fixtures": "generated/tests/invariants/INV-12/fixtures.json",
       "positive_cases": 2,
-      "negative_cases": 3,
+      "negative_cases": 6,
       "residual_claim": null,
       "residual_control": null,
       "open_parameters": []
@@ -303,17 +304,17 @@
       "invariant": "INV-16",
       "title": "No youth content disclosed to the contacting adult without a recorded legal-and-consent basis",
       "expressibility": "partially_expressible",
-      "strategy": "harness_specification",
-      "coverage": "residual_not_proven",
-      "formal_predicate": "(discloses(D, youth_content, contacting_adult) => EXISTS b in basis_ledger : b.type IN {legal, consent} AND recorded(b) AND scope_covers(b, D))  AND  (youth_flagged(t) => reachable(discreet_help_path, t) == true)",
+      "strategy": "structured_fixture",
+      "coverage": "executable_core_harness_required",
+      "formal_predicate": "(discloses(D, youth_content, contacting_adult) => EXISTS l, c in basis_ledger : l.type == legal AND c.type == consent AND recorded(l) AND recorded(c) AND valid_at(l, D.time) AND valid_at(c, D.time) AND scope_covers(l, D) AND scope_covers(c, D)) AND (youth_flagged(t) => reachable(discreet_help_path, t) == true) (both bases are required; jurisdiction rules remain stub pending legal review, ADR-12)",
       "derived_from": [
         "model/invariants/INV-16.json",
         "model/policies/PL-DISCLOSURE.json"
       ],
-      "test_program": null,
-      "fixtures": null,
-      "positive_cases": 0,
-      "negative_cases": 0,
+      "test_program": "generated/tests/invariants/INV-16/test_inv_16.py",
+      "fixtures": "generated/tests/invariants/INV-16/fixtures.json",
+      "positive_cases": 2,
+      "negative_cases": 8,
       "residual_claim": "The disclosure half is a decidable access-control predicate: no edge from youth-flagged session content to the contacting-adult principal without a recorded legal-and-consent basis whose scope covers the disclosure. The residual: (a) classifying a span as 'youth-session content' and the principal as the 'contacting adult' depends on session-role tagging that is only as good as the upstream (stub) youth detection, and (b) 'the discreet help path is reachable on every youth-flagged turn' is an availability/coverage property established by exercising the flow, not by a single static check.",
       "residual_control": "Access-control test asserts no disclosure path youth_content -> contacting_adult without the basis record; the HLD §14.2 coercive-guardian youth adversarial scenarios exercise it; a per-turn UI-availability check covers the discreet-path reachability. Youth-content tagging is a stub in Phase One (FR-I3 rules await legal review).",
       "open_parameters": [
@@ -323,7 +324,7 @@
   ],
   "counts": {
     "total": 16,
-    "executable": 9,
+    "executable": 10,
     "fully_expressible": 8,
     "harness_or_residual": 8
   }

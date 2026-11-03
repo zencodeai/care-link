@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0.0",
+  "status": "active",
+  "id": "triage_features.v1",
+  "name": "triage_features",
+  "version": 1,
+  "title": "Closed Phase One triage-feature placeholder",
+  "direction": "broker -> triage disposer",
+  "description": "A closed, non-clinical input shape. The core currently approves no situation-factor fields; the empty object prevents arbitrary nested features entering through the placeholder. A usable clinical feature set requires a separately versioned, C3-reviewed contract (ADR-12).",
+  "producers": ["EL-BROKER"],
+  "consumers": ["EL-PDP"],
+  "fields": [
+    {"name": "situation_factors", "type": "object{}", "required": true},
+    {"name": "tier_set_version", "type": "string", "required": true}
+  ],
+  "preconditions": [
+    "The caller is the broker; the proposer does not invoke the disposer directly.",
+    "Only the existing closed empty situation_factors placeholder is accepted; no clinical feature definition is implied."
+  ],
+  "postconditions": [
+    "Unknown top-level and nested factor fields are rejected (INV-10).",
+    "Any downstream tier remains marked as non-clinical stub output."
+  ],
+  "error_taxonomy": [
+    {"code": "schema_invalid", "meaning": "Unknown or malformed fields; DENY without triage execution."},
+    {"code": "unapproved_feature", "meaning": "No factor fields are approved in this version; a C3-reviewed successor is required."}
+  ],
+  "failure_mode": "fail_closed",
+  "degraded_behaviour": "Deny the triage request and preserve human escalation and the independent static fallback.",
+  "latency_budget": null,
+  "invariants_touched": ["INV-10"],
+  "source": {"doc": "HLD", "doc_version": "v0.1", "ref": "§6.3 / §10.1; FRS §6.5 FR-E7"}
+}

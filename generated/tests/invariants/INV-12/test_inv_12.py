@@ -17,6 +17,8 @@ for test_case in fixtures["cases"]:
     payload = dict(test_case["payload"])
     if handler == "coupled_metrics":
         payload["required"] = context["required_companion_measures"]
+    if handler == "audit_before_result":
+        payload["event_schema"] = context["audit_event_schema"]
     actual = evaluate(handler, payload)
     if actual is not test_case["expected"]:
         errors.append(f"{test_case['name']}: expected {test_case['expected']}, got {actual}")

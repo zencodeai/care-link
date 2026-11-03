@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import collections
 import json
+import hashlib
 import pathlib
 import subprocess
 import sys
@@ -43,6 +44,34 @@ def load(path: pathlib.Path) -> dict:
     return json.loads(path.read_text())
 
 
+def model_digest(root: pathlib.Path) -> str:
+    """Bind evidence to the complete authored model and its normative sources."""
+    digest = hashlib.sha256()
+    paths = list((root / "model").rglob("*.json")) + list((root / "docs" / "source").glob("*.md"))
+    for path in sorted(paths, key=lambda p: p.relative_to(root).as_posix()):
+        digest.update(path.relative_to(root).as_posix().encode() + b"\0")
+        digest.update(path.read_bytes() + b"\0")
+    return digest.hexdigest()
+
+
+def invariant_layer_status(invariant: dict, registry: dict) -> str:
+    """A passing registry never automatically establishes every invariant."""
+    status = registry.get("status", "evidence_missing")
+    if status != "pass":
+        return status
+    items = [item for item in registry.get("evidence", [])
+             if item.get("result") == "pass" and invariant["id"] in item.get("invariant_ids", [])]
+    methods = {method for item in items for method in item.get("verification_methods", [])}
+    if not set(invariant["verification"]["method"]) <= methods:
+        return "evidence_missing"
+    if registry["layer"] == "implementation_conformance":
+        for participant in invariant["participating_elements"]:
+            categories = {item["category"] for item in items if item["subject"] == participant}
+            if not IMPLEMENTATION_CATEGORIES <= categories:
+                return "evidence_missing"
+    return "pass" if items else "evidence_missing"
+
+
 def run_model_checks(root: pathlib.Path) -> tuple[bool, list[str]]:
     failures = []
     for command in MODEL_VALIDATORS:
@@ -74,6 +103,8 @@ def validate_evidence_registry(root: pathlib.Path, registry: dict) -> list[str]:
         for error in Draft202012Validator(schema).iter_errors(registry)
     ]
     evidence = registry.get("evidence", [])
+    known_elements = {load(path)["id"] for path in (root / "model" / "elements").glob("*.json")}
+    known_invariants = {load(path)["id"] for path in (root / "model" / "invariants").glob("INV-*.json")}
     ids = [item.get("evidence_id") for item in evidence]
     duplicates = sorted(eid for eid, count in collections.Counter(ids).items() if count > 1)
     if duplicates:
@@ -90,6 +121,9 @@ def validate_evidence_registry(root: pathlib.Path, registry: dict) -> list[str]:
             errors.append("not_assessed environment registry must not name a deployment")
 
     if status == "pass":
+        expected_digest = model_digest(root)
+        if registry.get("model_digest") != expected_digest:
+            errors.append("registry model digest does not match the current core model")
         if any(item.get("result") != "pass" for item in evidence):
             errors.append("pass registry cannot contain failed evidence")
         categories = {item.get("category") for item in evidence if item.get("result") == "pass"}
@@ -106,6 +140,9 @@ def validate_evidence_registry(root: pathlib.Path, registry: dict) -> list[str]:
                 (item["component_id"], item["component_version"])
                 for item in inventory
             }
+            for component_id, _ in inventory_pairs:
+                if component_id not in known_elements:
+                    errors.append(f"unknown implementation component {component_id}")
             for item in evidence:
                 if (item.get("subject"), item.get("subject_version")) not in inventory_pairs:
                     errors.append(
@@ -150,18 +187,37 @@ def validate_evidence_registry(root: pathlib.Path, registry: dict) -> list[str]:
             if artifact.suffix != ".json":
                 errors.append(f"{item.get('evidence_id')}: evidence artifact must be machine-readable JSON")
                 continue
+            directory = root / "evidence" / ("implementation" if layer == "implementation_conformance" else "environment")
+            if not artifact.resolve().is_relative_to(directory.resolve()):
+                errors.append(f"{item.get('evidence_id')}: artifact must remain inside its evidence directory")
+                continue
             if not artifact.is_file():
                 errors.append(f"{item.get('evidence_id')}: evidence artifact does not exist")
                 continue
             try:
-                result = load(artifact)
+                raw = artifact.read_bytes()
+                result = json.loads(raw)
             except (json.JSONDecodeError, OSError):
                 errors.append(f"{item.get('evidence_id')}: evidence artifact is not valid JSON")
                 continue
-            if result.get("result") != item.get("result"):
-                errors.append(f"{item.get('evidence_id')}: artifact result does not match registry")
-            if result.get("subject_version") != item.get("subject_version"):
-                errors.append(f"{item.get('evidence_id')}: artifact version does not match registry")
+            if hashlib.sha256(raw).hexdigest() != item.get("artifact_sha256"):
+                errors.append(f"{item.get('evidence_id')}: artifact digest does not match registry")
+            result_schema = load(root / "tools" / "evidence_result.schema.json")
+            result_errors = list(Draft202012Validator(result_schema).iter_errors(result))
+            errors.extend(f"{item.get('evidence_id')}: result {error.json_path}: {error.message}"
+                          for error in result_errors)
+            if result_errors:
+                continue
+            for key in ("result", "subject", "subject_version", "category", "producer", "evidence_level",
+                        "invariant_ids", "verification_methods"):
+                if result.get(key) != item.get(key):
+                    errors.append(f"{item.get('evidence_id')}: artifact {key} does not match registry")
+            if result["model_digest"] != expected_digest:
+                errors.append(f"{item.get('evidence_id')}: artifact model digest is stale")
+            if set(result["invariant_ids"]) - known_invariants:
+                errors.append(f"{item.get('evidence_id')}: unknown invariant in evidence")
+            if result["result"] == "pass" and any(test["result"] != "pass" for test in result["tests"]):
+                errors.append(f"{item.get('evidence_id')}: passing summary contains a failed test")
     return errors
 
 
@@ -221,47 +277,54 @@ def build_report(root: pathlib.Path = ROOT) -> tuple[dict, list[str]]:
 
     implementation_status = implementation.get("status", "evidence_missing")
     environment_status = environment.get("status", "evidence_missing")
-    ceiling = release_ceiling(model_pass, predicate_pass, implementation_status)
     invariant_evidence = {}
     for entry in test_index["invariants"]:
         executable = entry["test_program"] is not None
         residual = (
             "residual_not_proven"
-            if entry["coverage"] == "residual_not_proven"
+            if entry["coverage"] == "residual_not_proven" or entry["expressibility"] == "partially_expressible"
             else "harness_required"
             if entry["coverage"] in {"harness_required", "executable_core_harness_required"}
             else "none"
         )
+        invariant = load(root / "model" / "invariants" / f"{entry['invariant']}.json")
+        implementation_evidence = invariant_layer_status(invariant, implementation)
+        environment_evidence = invariant_layer_status(invariant, environment)
         invariant_evidence[entry["invariant"]] = {
-            "strongest_evidence": "predicate_fixture" if executable else "model_structure",
+            "strongest_evidence": ("environment_drill" if environment_evidence == "pass" else
+                                   "component_test" if implementation_evidence == "pass" else
+                                   "predicate_fixture" if executable else "model_structure"),
             "predicate_status": "pass" if executable and predicate_pass else "not_executable",
-            "implementation_status": implementation_status,
-            "environment_status": environment_status,
+            "implementation_status": implementation_evidence,
+            "environment_status": environment_evidence,
             "test_program": entry["test_program"],
             "residual_status": residual,
         }
 
+    implementation_complete = (implementation_status == "pass" and all(
+        item["implementation_status"] == "pass" for item in invariant_evidence.values()))
+    ceiling = release_ceiling(model_pass, predicate_pass,
+                              "pass" if implementation_complete else "evidence_missing")
+
     non_claims = []
-    if implementation_status != "pass":
+    if not implementation_complete:
         non_claims.extend([
             {"claim": "implementation_conformant", "status": "unsupported",
-             "reason": "No passing version-bound component-test evidence is registered."},
+             "reason": "Complete version-bound component-test obligations are not established for every invariant participant."},
             {"claim": "contracts_enforced_by_implementation", "status": "unsupported",
-             "reason": "Generated predicate fixtures are not implementation contract tests."},
+             "reason": "Complete participant-bound implementation contract evidence has not been established."},
             {"claim": "all_prohibitions_enforced_by_implementation", "status": "unsupported",
-             "reason": "No runtime component prohibition evidence is registered."},
+             "reason": "Complete participant-bound prohibition evidence has not been established."},
         ])
-    if environment_status != "pass":
-        non_claims.extend([
-            {"claim": "deployed_network_satisfies_INV-5", "status": "unsupported",
-             "reason": "No version-bound deployed network probe evidence is registered."},
-            {"claim": "fallback_independence_demonstrated", "status": "unsupported",
-             "reason": "No destructive fallback-independence drill evidence is registered."},
-            {"claim": "kill_switch_timing_demonstrated", "status": "unsupported",
-             "reason": "No timed kill-switch drill evidence is registered."},
-            {"claim": "deterministic_replay_demonstrated", "status": "unsupported",
-             "reason": "No runtime replay-harness evidence is registered."},
-        ])
+    environment_claims = {
+        "INV-5": ("deployed_network_satisfies_INV-5", "Deployed network-probe obligations are not established."),
+        "INV-8": ("fallback_independence_demonstrated", "Fallback independence obligations are not established."),
+        "INV-9": ("kill_switch_timing_demonstrated", "Timed kill-switch obligations are not established."),
+        "INV-13": ("deterministic_replay_demonstrated", "Runtime replay obligations are not established."),
+    }
+    for iid, (claim, reason) in environment_claims.items():
+        if invariant_evidence[iid]["environment_status"] != "pass":
+            non_claims.append({"claim": claim, "status": "unsupported", "reason": reason})
     non_claims.extend([
         {"claim": "pilot_ready", "status": "unsupported",
          "reason": "Pilot eligibility criteria and required approvals are not satisfied."},

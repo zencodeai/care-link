@@ -24,7 +24,7 @@
   ],
   "phase_one_fidelity": "full",
   "interfaces": [
-    "consent_record"
+    "consent_record.v1"
   ],
   "sources": [
     {

@@ -93,6 +93,8 @@ def run(root: pathlib.Path = ROOT) -> tuple[list[str], list[str]]:
             errors.append(f"{iid}: generated test failed\n{result.stdout}{result.stderr}")
         else:
             output.append(f"[PASS] {result.stdout.strip()}")
+        if entry.get("coverage") != "full_executable_predicate":
+            output.append(f"[HARNESS REQUIRED] {iid} — executable core only; residual remains unproven")
     return output, errors
 
 

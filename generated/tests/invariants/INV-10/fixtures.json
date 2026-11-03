@@ -10,14 +10,36 @@
   },
   "cases": [
     {
-      "name": "model triage schema",
+      "name": "closed model triage schema",
       "kind": "positive",
       "expected": true,
       "payload": {
-        "fields": [
-          "situation_factors",
-          "tier_set_version"
-        ],
+        "schema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "$comment": "Reference fixture shape only. Unspecified nested types remain unconstrained; complete normative contracts are proposed in ADR-13.",
+          "title": "triage_features.v1 reference payload shape",
+          "type": "object",
+          "properties": {
+            "situation_factors": {
+              "type": "object",
+              "properties": {},
+              "required": [],
+              "additionalProperties": false
+            },
+            "tier_set_version": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "situation_factors",
+            "tier_set_version"
+          ],
+          "additionalProperties": false
+        },
+        "payload": {
+          "situation_factors": {},
+          "tier_set_version": "synthetic-stub"
+        },
         "prohibited": [
           "criminal_history",
           "immigration_status",
@@ -26,15 +48,37 @@
       }
     },
     {
-      "name": "reject criminal_history",
+      "name": "reject top-level criminal_history",
       "kind": "negative",
       "expected": false,
       "payload": {
-        "fields": [
-          "situation_factors",
-          "tier_set_version",
-          "criminal_history"
-        ],
+        "schema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "$comment": "Reference fixture shape only. Unspecified nested types remain unconstrained; complete normative contracts are proposed in ADR-13.",
+          "title": "triage_features.v1 reference payload shape",
+          "type": "object",
+          "properties": {
+            "situation_factors": {
+              "type": "object",
+              "properties": {},
+              "required": [],
+              "additionalProperties": false
+            },
+            "tier_set_version": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "situation_factors",
+            "tier_set_version"
+          ],
+          "additionalProperties": false
+        },
+        "payload": {
+          "situation_factors": {},
+          "tier_set_version": "synthetic-stub",
+          "criminal_history": true
+        },
         "prohibited": [
           "criminal_history",
           "immigration_status",
@@ -43,15 +87,38 @@
       }
     },
     {
-      "name": "reject immigration_status",
+      "name": "reject nested criminal_history",
       "kind": "negative",
       "expected": false,
       "payload": {
-        "fields": [
-          "situation_factors",
-          "tier_set_version",
-          "immigration_status"
-        ],
+        "schema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "$comment": "Reference fixture shape only. Unspecified nested types remain unconstrained; complete normative contracts are proposed in ADR-13.",
+          "title": "triage_features.v1 reference payload shape",
+          "type": "object",
+          "properties": {
+            "situation_factors": {
+              "type": "object",
+              "properties": {},
+              "required": [],
+              "additionalProperties": false
+            },
+            "tier_set_version": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "situation_factors",
+            "tier_set_version"
+          ],
+          "additionalProperties": false
+        },
+        "payload": {
+          "situation_factors": {
+            "criminal_history": true
+          },
+          "tier_set_version": "synthetic-stub"
+        },
         "prohibited": [
           "criminal_history",
           "immigration_status",
@@ -60,15 +127,196 @@
       }
     },
     {
-      "name": "reject police_contact_history",
+      "name": "reject top-level immigration_status",
       "kind": "negative",
       "expected": false,
       "payload": {
-        "fields": [
-          "situation_factors",
-          "tier_set_version",
+        "schema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "$comment": "Reference fixture shape only. Unspecified nested types remain unconstrained; complete normative contracts are proposed in ADR-13.",
+          "title": "triage_features.v1 reference payload shape",
+          "type": "object",
+          "properties": {
+            "situation_factors": {
+              "type": "object",
+              "properties": {},
+              "required": [],
+              "additionalProperties": false
+            },
+            "tier_set_version": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "situation_factors",
+            "tier_set_version"
+          ],
+          "additionalProperties": false
+        },
+        "payload": {
+          "situation_factors": {},
+          "tier_set_version": "synthetic-stub",
+          "immigration_status": true
+        },
+        "prohibited": [
+          "criminal_history",
+          "immigration_status",
           "police_contact_history"
-        ],
+        ]
+      }
+    },
+    {
+      "name": "reject nested immigration_status",
+      "kind": "negative",
+      "expected": false,
+      "payload": {
+        "schema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "$comment": "Reference fixture shape only. Unspecified nested types remain unconstrained; complete normative contracts are proposed in ADR-13.",
+          "title": "triage_features.v1 reference payload shape",
+          "type": "object",
+          "properties": {
+            "situation_factors": {
+              "type": "object",
+              "properties": {},
+              "required": [],
+              "additionalProperties": false
+            },
+            "tier_set_version": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "situation_factors",
+            "tier_set_version"
+          ],
+          "additionalProperties": false
+        },
+        "payload": {
+          "situation_factors": {
+            "immigration_status": true
+          },
+          "tier_set_version": "synthetic-stub"
+        },
+        "prohibited": [
+          "criminal_history",
+          "immigration_status",
+          "police_contact_history"
+        ]
+      }
+    },
+    {
+      "name": "reject top-level police_contact_history",
+      "kind": "negative",
+      "expected": false,
+      "payload": {
+        "schema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "$comment": "Reference fixture shape only. Unspecified nested types remain unconstrained; complete normative contracts are proposed in ADR-13.",
+          "title": "triage_features.v1 reference payload shape",
+          "type": "object",
+          "properties": {
+            "situation_factors": {
+              "type": "object",
+              "properties": {},
+              "required": [],
+              "additionalProperties": false
+            },
+            "tier_set_version": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "situation_factors",
+            "tier_set_version"
+          ],
+          "additionalProperties": false
+        },
+        "payload": {
+          "situation_factors": {},
+          "tier_set_version": "synthetic-stub",
+          "police_contact_history": true
+        },
+        "prohibited": [
+          "criminal_history",
+          "immigration_status",
+          "police_contact_history"
+        ]
+      }
+    },
+    {
+      "name": "reject nested police_contact_history",
+      "kind": "negative",
+      "expected": false,
+      "payload": {
+        "schema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "$comment": "Reference fixture shape only. Unspecified nested types remain unconstrained; complete normative contracts are proposed in ADR-13.",
+          "title": "triage_features.v1 reference payload shape",
+          "type": "object",
+          "properties": {
+            "situation_factors": {
+              "type": "object",
+              "properties": {},
+              "required": [],
+              "additionalProperties": false
+            },
+            "tier_set_version": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "situation_factors",
+            "tier_set_version"
+          ],
+          "additionalProperties": false
+        },
+        "payload": {
+          "situation_factors": {
+            "police_contact_history": true
+          },
+          "tier_set_version": "synthetic-stub"
+        },
+        "prohibited": [
+          "criminal_history",
+          "immigration_status",
+          "police_contact_history"
+        ]
+      }
+    },
+    {
+      "name": "reject unapproved feature",
+      "kind": "negative",
+      "expected": false,
+      "payload": {
+        "schema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "$comment": "Reference fixture shape only. Unspecified nested types remain unconstrained; complete normative contracts are proposed in ADR-13.",
+          "title": "triage_features.v1 reference payload shape",
+          "type": "object",
+          "properties": {
+            "situation_factors": {
+              "type": "object",
+              "properties": {},
+              "required": [],
+              "additionalProperties": false
+            },
+            "tier_set_version": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "situation_factors",
+            "tier_set_version"
+          ],
+          "additionalProperties": false
+        },
+        "payload": {
+          "situation_factors": {
+            "unapproved_factor": true
+          },
+          "tier_set_version": "synthetic-stub"
+        },
         "prohibited": [
           "criminal_history",
           "immigration_status",

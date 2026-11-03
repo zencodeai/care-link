@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$comment": "Reference fixture shape only. Unspecified nested types remain unconstrained; complete normative contracts are proposed in ADR-13.",
+  "title": "proposal_envelope.v1 reference payload shape",
+  "type": "object",
+  "properties": {
+    "envelope_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "candidate_response": {
+      "type": "string"
+    },
+    "response_claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "claim_id": {},
+          "sourced_item_id": {}
+        },
+        "required": [
+          "claim_id",
+          "sourced_item_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "proposed_actions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "action_id": {},
+          "tool": {},
+          "parameters": {},
+          "derived_from_items": {},
+          "declared_purpose": {},
+          "idempotency_key": {}
+        },
+        "required": [
+          "action_id",
+          "tool",
+          "parameters",
+          "derived_from_items",
+          "declared_purpose",
+          "idempotency_key"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "provisional_tier": {
+      "type": "string"
+    },
+    "confidence": {
+      "type": "number"
+    }
+  },
+  "required": [
+    "envelope_id",
+    "candidate_response",
+    "response_claims"
+  ],
+  "additionalProperties": false
+}

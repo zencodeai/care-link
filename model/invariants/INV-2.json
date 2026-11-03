@@ -10,10 +10,11 @@
   "intent": "Keep consent a machine-verifiable gate, never a model inference from tone or silence.",
   "predicate": {
     "quantifier": "for every consent-gated action a",
-    "formal": "execute(a)  =>  EXISTS c in consent_ledger : c.purpose == a.purpose AND c.recipient == a.recipient AND a.fields SUBSET_OF c.data_fields AND c.granted_at <= now < c.expires_at AND c.revoked_at IS NULL AND c.session_ref == a.session_ref",
+    "formal": "execute(a)  =>  EXISTS c in consent_ledger : c.consent_id IS NOT NULL AND c.purpose == a.purpose AND c.recipient == a.recipient AND a.fields SUBSET_OF c.data_fields AND c.granted_at <= now < c.expires_at AND c.revoked_at IS NULL AND c.session_ref == a.session_ref AND NOT EXISTS r in consent_ledger : r.consent_id == c.consent_id AND r.revoked_at IS NOT NULL (append-only revocation is monotonic; re-consent requires a new consent_id, ADR-12)",
     "evaluation_point": "EL-PDP-CONSENT (called by EL-BROKER)",
     "decision": "DENY (fail closed) — re-obtain consent",
     "inputs": [
+      "consent_record.consent_id",
       "consent_record.purpose",
       "consent_record.recipient",
       "consent_record.data_fields",
@@ -51,7 +52,7 @@
     ],
     "gate_blocking": true,
     "open_parameters": [
-      "AQ-3"
+      "SAD:AQ-3"
     ]
   }
 }

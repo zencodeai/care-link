@@ -25,6 +25,7 @@
     "FR-C6"
   ],
   "phase_one_fidelity": "full",
+  "interfaces": ["audit_event.v1"],
   "sources": [
     {
       "doc": "HLD",

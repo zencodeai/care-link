@@ -8,9 +8,9 @@
   "attributes": [
     {
       "name": "situation_factors",
-      "type": "object",
+      "type": "object{}",
       "optional": false,
-      "note": "the assessed risk factors that feed the tier logic (FR-B1/B2)"
+      "note": "Closed empty placeholder: no clinical feature fields are approved by this core model. Adding a feature requires Clinical/Equity C3 review (INV-10; ADR-12); the Phase One triage mechanism remains non-clinical."
     },
     {
       "name": "tier_set_version",
@@ -37,6 +37,7 @@
   },
   "population": "synthetic",
   "stores": "(computed; part of session)",
+  "contract_ref": "triage_features.v1",
   "invariants_touched": [
     "INV-10"
   ],

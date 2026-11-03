@@ -1,0 +1,179 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$comment": "Reference fixture shape only. Unspecified nested types remain unconstrained; complete normative contracts are proposed in ADR-13.",
+  "title": "audit_event.v1 reference payload shape",
+  "type": "object",
+  "properties": {
+    "event_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "seq": {
+      "type": "integer"
+    },
+    "prev_hash": {
+      "type": "string",
+      "pattern": "^(sha256:)?[a-f0-9]{64}$"
+    },
+    "hash": {
+      "type": "string",
+      "pattern": "^(sha256:)?[a-f0-9]{64}$"
+    },
+    "occurred_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "trace_id": {
+      "type": "string"
+    },
+    "session_ref": {
+      "type": "string"
+    },
+    "environment": {
+      "type": "string"
+    },
+    "actor": {
+      "type": "object",
+      "properties": {
+        "type": {},
+        "id": {},
+        "auth_method": {},
+        "assurance": {}
+      },
+      "required": [
+        "type",
+        "id",
+        "auth_method",
+        "assurance"
+      ],
+      "additionalProperties": false
+    },
+    "on_behalf_of": {
+      "type": "object",
+      "properties": {
+        "type": {},
+        "ref": {}
+      },
+      "required": [
+        "type",
+        "ref"
+      ],
+      "additionalProperties": false
+    },
+    "action": {
+      "type": "object",
+      "properties": {
+        "category": {},
+        "name": {}
+      },
+      "required": [
+        "category",
+        "name"
+      ],
+      "additionalProperties": false
+    },
+    "target": {
+      "type": "object",
+      "properties": {
+        "kind": {},
+        "ref": {}
+      },
+      "required": [
+        "kind",
+        "ref"
+      ],
+      "additionalProperties": false
+    },
+    "decision": {
+      "type": "object",
+      "properties": {
+        "value": {},
+        "policy_id": {},
+        "policy_version": {},
+        "reasons": {},
+        "obligations": {}
+      },
+      "required": [
+        "value",
+        "policy_id",
+        "policy_version",
+        "reasons",
+        "obligations"
+      ],
+      "additionalProperties": false
+    },
+    "consent_ref": {
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "uuid"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "inputs_digest": {
+      "type": "string",
+      "pattern": "^(sha256:)?[a-f0-9]{64}$"
+    },
+    "outputs_digest": {
+      "type": "string",
+      "pattern": "^(sha256:)?[a-f0-9]{64}$"
+    },
+    "versions": {
+      "type": "object",
+      "properties": {
+        "model": {},
+        "prompt": {},
+        "policy_bundle": {},
+        "triage_logic": {},
+        "directory_snapshot": {},
+        "jurisdiction_config": {}
+      },
+      "required": [
+        "model",
+        "prompt",
+        "policy_bundle",
+        "triage_logic",
+        "directory_snapshot",
+        "jurisdiction_config"
+      ],
+      "additionalProperties": false
+    },
+    "jurisdiction": {
+      "type": "string"
+    },
+    "data_classes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "severity": {
+      "enum": [
+        "info",
+        "security",
+        "critical"
+      ]
+    }
+  },
+  "required": [
+    "event_id",
+    "seq",
+    "prev_hash",
+    "hash",
+    "occurred_at",
+    "trace_id",
+    "session_ref",
+    "environment",
+    "actor",
+    "action",
+    "inputs_digest",
+    "outputs_digest",
+    "versions",
+    "data_classes",
+    "severity"
+  ],
+  "additionalProperties": false
+}

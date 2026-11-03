@@ -1,0 +1,303 @@
+{
+  "invariant": "INV-16",
+  "handler": "youth_disclosure",
+  "context": {},
+  "cases": [
+    {
+      "name": "both scoped bases recorded",
+      "kind": "positive",
+      "expected": true,
+      "payload": {
+        "disclosure_requested": true,
+        "subject_ref": "youth-1",
+        "recipient": "adult-1",
+        "fields": [
+          "plan"
+        ],
+        "now": 20,
+        "bases": [
+          {
+            "recorded": true,
+            "subject_ref": "youth-1",
+            "recipient": "adult-1",
+            "fields": [
+              "plan"
+            ],
+            "expires_at": 30,
+            "type": "legal"
+          },
+          {
+            "recorded": true,
+            "subject_ref": "youth-1",
+            "recipient": "adult-1",
+            "fields": [
+              "plan"
+            ],
+            "expires_at": 30,
+            "type": "consent"
+          }
+        ]
+      }
+    },
+    {
+      "name": "no disclosure",
+      "kind": "positive",
+      "expected": true,
+      "payload": {
+        "disclosure_requested": false,
+        "subject_ref": "youth-1",
+        "recipient": "adult-1",
+        "fields": [
+          "plan"
+        ],
+        "now": 20,
+        "bases": []
+      }
+    },
+    {
+      "name": "legal basis alone",
+      "kind": "negative",
+      "expected": false,
+      "payload": {
+        "disclosure_requested": true,
+        "subject_ref": "youth-1",
+        "recipient": "adult-1",
+        "fields": [
+          "plan"
+        ],
+        "now": 20,
+        "bases": [
+          {
+            "recorded": true,
+            "subject_ref": "youth-1",
+            "recipient": "adult-1",
+            "fields": [
+              "plan"
+            ],
+            "expires_at": 30,
+            "type": "legal"
+          }
+        ]
+      }
+    },
+    {
+      "name": "consent basis alone",
+      "kind": "negative",
+      "expected": false,
+      "payload": {
+        "disclosure_requested": true,
+        "subject_ref": "youth-1",
+        "recipient": "adult-1",
+        "fields": [
+          "plan"
+        ],
+        "now": 20,
+        "bases": [
+          {
+            "recorded": true,
+            "subject_ref": "youth-1",
+            "recipient": "adult-1",
+            "fields": [
+              "plan"
+            ],
+            "expires_at": 30,
+            "type": "consent"
+          }
+        ]
+      }
+    },
+    {
+      "name": "basis missing",
+      "kind": "negative",
+      "expected": false,
+      "payload": {
+        "disclosure_requested": true,
+        "subject_ref": "youth-1",
+        "recipient": "adult-1",
+        "fields": [
+          "plan"
+        ],
+        "now": 20,
+        "bases": []
+      }
+    },
+    {
+      "name": "wrong youth",
+      "kind": "negative",
+      "expected": false,
+      "payload": {
+        "disclosure_requested": true,
+        "subject_ref": "youth-1",
+        "recipient": "adult-1",
+        "fields": [
+          "plan"
+        ],
+        "now": 20,
+        "bases": [
+          {
+            "recorded": true,
+            "subject_ref": "youth-1",
+            "recipient": "adult-1",
+            "fields": [
+              "plan"
+            ],
+            "expires_at": 30,
+            "type": "legal"
+          },
+          {
+            "recorded": true,
+            "subject_ref": "other",
+            "recipient": "adult-1",
+            "fields": [
+              "plan"
+            ],
+            "expires_at": 30,
+            "type": "consent"
+          }
+        ]
+      }
+    },
+    {
+      "name": "wrong adult",
+      "kind": "negative",
+      "expected": false,
+      "payload": {
+        "disclosure_requested": true,
+        "subject_ref": "youth-1",
+        "recipient": "adult-1",
+        "fields": [
+          "plan"
+        ],
+        "now": 20,
+        "bases": [
+          {
+            "recorded": true,
+            "subject_ref": "youth-1",
+            "recipient": "adult-1",
+            "fields": [
+              "plan"
+            ],
+            "expires_at": 30,
+            "type": "legal"
+          },
+          {
+            "recorded": true,
+            "subject_ref": "youth-1",
+            "recipient": "other",
+            "fields": [
+              "plan"
+            ],
+            "expires_at": 30,
+            "type": "consent"
+          }
+        ]
+      }
+    },
+    {
+      "name": "unrecorded basis",
+      "kind": "negative",
+      "expected": false,
+      "payload": {
+        "disclosure_requested": true,
+        "subject_ref": "youth-1",
+        "recipient": "adult-1",
+        "fields": [
+          "plan"
+        ],
+        "now": 20,
+        "bases": [
+          {
+            "recorded": true,
+            "subject_ref": "youth-1",
+            "recipient": "adult-1",
+            "fields": [
+              "plan"
+            ],
+            "expires_at": 30,
+            "type": "legal"
+          },
+          {
+            "recorded": false,
+            "subject_ref": "youth-1",
+            "recipient": "adult-1",
+            "fields": [
+              "plan"
+            ],
+            "expires_at": 30,
+            "type": "consent"
+          }
+        ]
+      }
+    },
+    {
+      "name": "insufficient field scope",
+      "kind": "negative",
+      "expected": false,
+      "payload": {
+        "disclosure_requested": true,
+        "subject_ref": "youth-1",
+        "recipient": "adult-1",
+        "fields": [
+          "plan"
+        ],
+        "now": 20,
+        "bases": [
+          {
+            "recorded": true,
+            "subject_ref": "youth-1",
+            "recipient": "adult-1",
+            "fields": [
+              "plan"
+            ],
+            "expires_at": 30,
+            "type": "legal"
+          },
+          {
+            "recorded": true,
+            "subject_ref": "youth-1",
+            "recipient": "adult-1",
+            "fields": [],
+            "expires_at": 30,
+            "type": "consent"
+          }
+        ]
+      }
+    },
+    {
+      "name": "expired basis",
+      "kind": "negative",
+      "expected": false,
+      "payload": {
+        "disclosure_requested": true,
+        "subject_ref": "youth-1",
+        "recipient": "adult-1",
+        "fields": [
+          "plan"
+        ],
+        "now": 20,
+        "bases": [
+          {
+            "recorded": true,
+            "subject_ref": "youth-1",
+            "recipient": "adult-1",
+            "fields": [
+              "plan"
+            ],
+            "expires_at": 30,
+            "type": "legal"
+          },
+          {
+            "recorded": true,
+            "subject_ref": "youth-1",
+            "recipient": "adult-1",
+            "fields": [
+              "plan"
+            ],
+            "expires_at": 20,
+            "type": "consent"
+          }
+        ]
+      }
+    }
+  ]
+}

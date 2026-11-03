@@ -26,7 +26,7 @@
   ],
   "phase_one_fidelity": "full",
   "interfaces": [
-    "audit_event"
+    "audit_event.v1"
   ],
   "sources": [
     {

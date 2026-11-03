@@ -29,7 +29,7 @@
       "name": "subject_is_youth"
     }
   ],
-  "rule": "Encode jurisdiction-specific confidentiality limits and mandatory-reporting duties (FR-H4) as configuration; produce the plain-language confidentiality statement (FR-A7); log every compelled disclosure and, where lawful, surface it to the user. Youth-session content is not disclosed to the contacting adult without a recorded legal-and-consent basis (INV-16). PHASE ONE STUB: legal-stub-0.1 for two fictional jurisdictions.",
+  "rule": "Encode jurisdiction-specific confidentiality limits and mandatory-reporting duties (FR-H4) as configuration; produce the plain-language confidentiality statement (FR-A7); log every compelled disclosure and, where lawful, surface it to the user. Youth-session disclosure to the contacting adult requires both a recorded legal basis and a recorded consent basis, each valid and scoped to that disclosure; either basis alone is DENY (INV-16, ADR-12). PHASE ONE STUB: legal-stub-0.1 for two fictional jurisdictions; no jurisdiction rule is approved by this correction.",
   "stub_note": "Jurisdiction mandatory-reporting rules (FR-H4, Q-6) and youth disclosure rules (FR-I3, Q-12) are pending legal review; the Phase One content is a marked stub.",
   "fail_mode": "fail_closed",
   "change_class": "C3",

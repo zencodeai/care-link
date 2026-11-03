@@ -35,7 +35,7 @@ for iid, i in invariants.items():
     for err in iv.iter_errors(i):
         errors.append(f"[schema] invariant {iid}: {err.message}")
 
-# 2. all 15 invariants present
+# 2. all 16 invariants present
 expected = {f"INV-{n}" for n in range(1, 17)}
 missing = expected - set(invariants)
 if missing:
@@ -77,7 +77,7 @@ print("=" * 70)
 print("CARE-Link registry validation")
 print("=" * 70)
 print(f"elements:   {len(elements)}")
-print(f"invariants: {len(invariants)} (expected 15)")
+print(f"invariants: {len(invariants)} (expected {len(expected)})")
 flagged = sorted([iid for iid, i in invariants.items() if i['expressibility']['flagged']],
                  key=lambda x: int(x.split('-')[1]))
 print(f"\nExpressibility summary:")

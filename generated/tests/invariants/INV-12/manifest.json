@@ -13,7 +13,7 @@
   "test_program": "generated/tests/invariants/INV-12/test_inv_12.py",
   "fixtures": "generated/tests/invariants/INV-12/fixtures.json",
   "positive_cases": 2,
-  "negative_cases": 3,
+  "negative_cases": 6,
   "residual_claim": null,
   "residual_control": null,
   "open_parameters": []

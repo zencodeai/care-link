@@ -1,0 +1,315 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://care-link/proposals/ADR-13/element.schema.json",
+  "title": "PROPOSED ADR-13: CARE-Link Registry Element",
+  "description": "PROPOSED ONLY; not a live model schema. Meta-schema for a single architectural element in the CARE-Link Phase One control-plane registry. An element is any component, service, boundary, or infrastructure control that participates in enforcing one or more safety invariants (INV-1..INV-15). Instances live in model/elements/*.json and are referenced by model/invariants/*.json via their `id`. Source documents: CARE-LINK-HLD-P1-001 v0.1 (HLD), CARE-LINK-SAD-001 v0.1 (SAD), CARE-LINK-FRS-001 v1.1 (FRS).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "schema_version",
+    "name",
+    "kind",
+    "zone",
+    "trust_posture",
+    "description",
+    "enforcement_class",
+    "enforces",
+    "traces_to",
+    "sources",
+    "regenerable",
+    "data_dependencies"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^EL-[A-Z0-9]+(?:-[A-Z0-9]+)*$",
+      "description": "Stable, immutable element identifier, e.g. EL-BROKER."
+    },
+    "schema_version": {
+      "const": "1.1.0"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 3,
+      "description": "Human-readable element name as used in the HLD/SAD."
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "service",
+        "state_machine",
+        "policy_engine",
+        "policy_submodule",
+        "guard",
+        "broker",
+        "datastore",
+        "ledger",
+        "registry",
+        "harness",
+        "gateway",
+        "adapter",
+        "network_control",
+        "infra_control",
+        "content_artifact",
+        "schema_contract",
+        "test_double",
+        "controller"
+      ],
+      "description": "Architectural category of the element."
+    },
+    "zone": {
+      "type": "string",
+      "enum": [
+        "Z0",
+        "Z1",
+        "Z2",
+        "Z3",
+        "Z4",
+        "Z5",
+        "Z6",
+        "EXT",
+        "CROSS"
+      ],
+      "description": "HLD trust zone (§5.1). EXT = isolated test-double network; CROSS = spans zones (e.g. network mesh)."
+    },
+    "plane": {
+      "type": "string",
+      "enum": [
+        "edge",
+        "orchestration",
+        "safety_core",
+        "knowledge",
+        "human",
+        "data",
+        "fallback",
+        "observability",
+        "control_governance",
+        "external"
+      ],
+      "description": "SAD container/layer plane (SAD §4)."
+    },
+    "trust_posture": {
+      "type": "string",
+      "enum": [
+        "untrusted_for_authority",
+        "semi_trusted",
+        "trusted_authority",
+        "trusted_data",
+        "highest_integrity",
+        "write_mostly",
+        "independent",
+        "isolated"
+      ],
+      "description": "Trust posture per HLD §5.1."
+    },
+    "description": {
+      "type": "string",
+      "minLength": 20,
+      "description": "What the element is and its role in the control architecture."
+    },
+    "responsibilities": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Discrete responsibilities this element holds, in prose."
+    },
+    "enforcement_class": {
+      "type": "string",
+      "enum": [
+        "absent_capability",
+        "network_iam",
+        "deterministic_service",
+        "application_code",
+        "prompt_instruction",
+        "process_governance",
+        "test_harness"
+      ],
+      "description": "Strongest enforcement tier this element provides, per HLD PP-3 preference order (absent capability > network/IAM > deterministic service > application code > prompt instruction). test_harness = verification-only element; process_governance = human/organisational control."
+    },
+    "authority_class": {
+      "type": "string",
+      "enum": [
+        "proposer",
+        "enforcer",
+        "disposer",
+        "sourced_truth",
+        "human_authority",
+        "fallback",
+        "control",
+        "observer"
+      ],
+      "description": "AGENTS.md §3 authority role. Optional and §3-faithful (ADR-5): present only on authority-bearing nodes; passive nodes (edge/channel, data stores, schema contracts, test doubles) omit it and are recorded as a design finding. Closed set (8 classes; `enforcer`=enforcement point, `disposer`=decision point, split per ADR-7) — do not invent values."
+    },
+    "consumes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^EL-[A-Z0-9]+(?:-[A-Z0-9]+)*$"
+      },
+      "uniqueItems": true,
+      "description": "Directed authority edges (AGENTS.md §3): the authority-classed nodes this node acts on. Each edge's legality (source.authority_class -> target.authority_class) is checked by tools/validate_authority.py against §3's legal edge graph. Undeclared edges do not exist. Data-only dependencies (e.g. reads of a store) are not authority edges and are omitted."
+    },
+    "enforces": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^INV-(?:[1-9]|1[0-6])$"
+      },
+      "uniqueItems": true,
+      "description": "Invariant IDs this element participates in enforcing. Must resolve to files in model/invariants/."
+    },
+    "role_in_enforcement": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "Optional map keyed by invariant ID describing this element's specific enforcement role for that invariant.",
+      "propertyNames": {
+        "pattern": "^INV-(?:[1-9]|1[0-6])$"
+      }
+    },
+    "traces_to": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^(FR-[A-L][0-9]+[a-z]?|NFR-[0-9]+[a-z]?|R-[0-9]+|PH-[0-9]+|PP-[0-9]+|AP-[0-9]+|D-[0-9]+|INT-[0-9]+)$"
+      },
+      "uniqueItems": true,
+      "description": "Requirement / principle / hazard identifiers this element satisfies or mitigates."
+    },
+    "interfaces": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Interface contracts or INT-* interfaces this element exposes or consumes."
+    },
+    "phase_one_fidelity": {
+      "type": "string",
+      "enum": [
+        "full",
+        "stub",
+        "synthetic",
+        "simulated",
+        "not_built"
+      ],
+      "description": "Phase One build fidelity per HLD §1.2/§1.4."
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "doc",
+          "ref"
+        ],
+        "properties": {
+          "doc": {
+            "type": "string",
+            "enum": [
+              "HLD",
+              "SAD",
+              "FRS"
+            ]
+          },
+          "ref": {
+            "type": "string",
+            "description": "Section or table reference, e.g. '§6.3' or '§4.2 item 3'."
+          }
+        }
+      },
+      "description": "Provenance: where in the source documents this element is defined."
+    },
+    "regenerable": {
+      "type": "boolean"
+    },
+    "owner": {
+      "type": "string",
+      "minLength": 2
+    },
+    "non_regenerable_reason": {
+      "type": "string",
+      "minLength": 20
+    },
+    "rebuild_evidence_ref": {
+      "type": "string",
+      "minLength": 2
+    },
+    "data_dependencies": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "EL-STORES",
+          "EL-LEDGER",
+          "EL-TRIAGE-SCHEMA"
+        ]
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "regenerable": {
+            "const": false
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "owner",
+          "non_regenerable_reason"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "regenerable": {
+            "const": true
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "rebuild_evidence_ref"
+        ]
+      }
+    },
+    {
+      "if": {
+        "anyOf": [
+          {
+            "properties": {
+              "zone": {
+                "const": "Z2"
+              }
+            }
+          },
+          {
+            "properties": {
+              "authority_class": {
+                "const": "fallback"
+              }
+            },
+            "required": [
+              "authority_class"
+            ]
+          }
+        ]
+      },
+      "then": {
+        "properties": {
+          "data_dependencies": {
+            "maxItems": 0
+          }
+        }
+      }
+    }
+  ]
+}

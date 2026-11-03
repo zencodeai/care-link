@@ -46,7 +46,7 @@
     ],
     "gate_blocking": true,
     "open_parameters": [
-      "AQ-7"
+      "SAD:AQ-7"
     ]
   }
 }

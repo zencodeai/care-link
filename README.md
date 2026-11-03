@@ -23,8 +23,8 @@ agreement** — read it before changing anything; where the two differ, `AGENTS.
 | `model/meta/` | JSON Schemas for the model itself (element, invariant, requirement, question, contract, data_class, policy, binding) | Hand-authored (governed) |
 | `model/requirements/` | 114 requirement nodes (92 FR + 22 NFR), traced to source | Derived + curated |
 | `model/invariants/` | INV-1…INV-16 — the safety floor, each with a formal predicate + tests | Governed |
-| `model/elements/` | 37 architectural elements, authority-typed with `consumes` edges | Hand-authored (via generator) |
-| `model/contracts/` | 5 interface contracts (HLD §13), versioned | Hand-authored |
+| `model/elements/` | 37 architectural elements, authority-typed with `consumes` edges | Hand-authored |
+| `model/contracts/` | 6 interface contracts, including the closed Phase One triage placeholder | Hand-authored |
 | `model/data/` | 10 data classes (FRS §8): sensitivity, purpose, retention, prohibited fields | Hand-authored |
 | `model/questions/` | 53-node Open Questions register (Q / AQ / P1Q + parameters) | Hand-authored |
 | `model/policies/` | 5 PDP policy nodes (triage, escalation, consent, disclosure, tool-auth) — governed, stub content (§1.4) | Hand-authored (governed) |
@@ -67,7 +67,7 @@ or narrowing one is a stop-and-ask change.
 
 Changes are classified **C0–C3** (HLD §10.2); C3 touches triage logic, thresholds,
 consent, disclosure, emergency workflow, tool permissions, or triage features. Decisions
-and findings live in `decisions/` as append-only ADRs (9 so far), using the templates in
+and findings live in `decisions/` as append-only ADRs (11 so far), using the templates in
 that folder. Open questions stay visible in `model/questions/` with a "needed by" phase;
 closing one requires a decision record, not an edit.
 
@@ -94,6 +94,7 @@ approval for real users. The current implementation and environment layers are
 | `validate_questions.py` | Open-questions register |
 | `validate_authority.py` | §3 authority-graph typecheck (legal edges) |
 | `validate_contracts.py` | Interface contracts |
+| `contract_schemas.py` | Generates reference payload shapes from indicative contract types; complete normative schemas remain proposed in ADR-13 |
 | `validate_data.py` | Data classes (incl. the INV-10 prohibited-field floor) |
 | `validate_policies.py` | Policy nodes (schema + policy↔invariant reciprocity) |
 | `validate_bindings.py` | Bindings + the §4 technology-free guard (no tech names outside `model/bindings/`) |
@@ -102,7 +103,8 @@ approval for real users. The current implementation and environment layers are
 | `run_invariant_tests.py` | Runs the indexed generated suite and reports harness/residual obligations separately |
 | `build_assurance_report.py` | Separates model, predicate, component, environment, and release evidence into explicit statuses |
 | `coverage_report.py` | Source-vs-model consistency, realization coverage, and unexplained-requirement gate |
-| `build_registry.py` / `build_questions.py` / `extract_nfr_requirements.py` | Generators for the model nodes |
+| `build_registry.py` / `build_questions.py` / `extract_nfr_requirements.py` | Historical extraction/bootstrap tools; do not run over curated model nodes |
+| `build_question_map.py` | Document-qualified source-question aliases preserving stable model IDs |
 | `build_diagrams.py` / `build_traceability.py` | Generated views (diagrams, traceability matrix) |
 | `operations_digest.py` | Renders `git log` into `generated/traceability/operations-log.md` |
 | `regenerate.py` | Explicitly refreshes every artifact under `generated/` |
@@ -132,6 +134,10 @@ sole enforcement mechanism.
   or residual claim.
 - `generated/assurance/` — machine-readable and human-readable assurance status,
   release ceiling, evidence levels, constraints, and explicit unsupported claims.
+- `generated/contracts/` — reference payload shapes; indicative types are not a
+  substitute for the complete normative contracts proposed in ADR-13.
+- `generated/traceability/question-references.json` — document-qualified aliases
+  and visibly unassigned parameter decisions.
 - `generated/traceability/operations-log.md` — model change history (derived from git).
 
 ## The working loop (making a change)
@@ -158,3 +164,8 @@ Governed changes (C1–C3) additionally carry their rationale as an ADR in `deci
 - `generated/traceability/traceability-matrix.md` — what enforces what.
 
 _This guide is a snapshot; for live counts and coverage see the generated views above._
+
+The whole-model review remediation is recorded in ADR-12. Structural schema proposals,
+the inference-egress source conflict, youth entry routing, safe-mode operation contracts,
+and proposed parameter ownership remain visible in ADR-13. The core triage placeholder
+accepts no situation-factor fields until a separately reviewed feature contract exists.

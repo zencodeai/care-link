@@ -34,6 +34,7 @@
   "data_classes": [
     "DC-TRIAGE-FEATURES"
   ],
+  "contract_ref": "triage_features.v1",
   "open_parameters": [
     {
       "parameter": "T0-T4 tier definitions + clinical validation",

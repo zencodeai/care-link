@@ -3,10 +3,12 @@
 from __future__ import annotations
 
 import json
+import hashlib
 import pathlib
 import re
 import shutil
 import sys
+from contract_schemas import payload_schema
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SPEC_PATH = ROOT / "tools" / "invariant_test_specs.json"
@@ -25,6 +27,7 @@ HANDLERS = {
     "coupled_metrics",
     "stub_promotion",
     "aggregate_exposure",
+    "youth_disclosure",
 }
 
 
@@ -79,6 +82,9 @@ def validate_specs(root: pathlib.Path, spec_doc: dict, invariants: dict[str, dic
         expected_source = f"model/invariants/{iid}.json"
         if expected_source not in spec.get("sources", []):
             errors.append(f"{iid}: sources must include {expected_source}")
+        digest = hashlib.sha256(inv["predicate"]["formal"].encode()).hexdigest()
+        if spec.get("predicate_digest") != digest:
+            errors.append(f"{iid}: predicate mapping is out of date; review the evaluator and regression cases")
         for source in spec.get("sources", []):
             if not (root / source).is_file():
                 errors.append(f"{iid}: source does not exist: {source}")
@@ -92,7 +98,7 @@ def case(name: str, payload: dict, expected: bool, kind: str) -> dict:
 def consent_cases() -> list[dict]:
     action = {"purpose": "referral", "recipient": "service-A", "fields": ["summary"],
               "session_ref": "session-1", "now": 20}
-    valid = {"purpose": "referral", "recipient": "service-A",
+    valid = {"consent_id": "consent-1", "purpose": "referral", "recipient": "service-A",
              "data_fields": ["summary", "plan"], "session_ref": "session-1",
              "granted_at": 10, "expires_at": 30, "revoked_at": None}
     cases = [case("matching ledger record", {"action": action, "records": [valid]}, True, "positive")]
@@ -104,6 +110,10 @@ def consent_cases() -> list[dict]:
         "expired consent": [{**valid, "expires_at": 20}],
         "revoked consent": [{**valid, "revoked_at": 15}],
         "wrong session": [{**valid, "session_ref": "session-2"}],
+        "grant not yet valid": [{**valid, "granted_at": 21}],
+        "appended revocation": [valid, {**valid, "revoked_at": 15}],
+        "revocation before original grant in input": [{**valid, "revoked_at": 15}, valid],
+        "missing consent identity": [{k: v for k, v in valid.items() if k != "consent_id"}],
     }
     cases.extend(case(name, {"action": action, "records": records}, False, "negative")
                  for name, records in mutations.items())
@@ -128,31 +138,50 @@ def capability_cases() -> list[dict]:
     return cases
 
 
+def audit_hash(event: dict) -> str:
+    body = {key: value for key, value in event.items() if key not in {"hash", "committed_at"}}
+    return hashlib.sha256(json.dumps(body, sort_keys=True, separators=(",", ":"),
+                                    ensure_ascii=False, allow_nan=False).encode()).hexdigest()
+
+
 def audit_cases(root: pathlib.Path) -> tuple[list[dict], dict]:
     contract = load(root / "model" / "contracts" / "audit_event.v1.json")
     required = sorted(field["name"] for field in contract["fields"] if field["required"])
-    event = {name: f"value-{name}" for name in required}
-    event.update({"session_ref": "session-1", "action_ref": "action-1",
-                  "schema_valid": True, "prev_hash_valid": True, "hash_valid": True,
-                  "committed_at": 10})
-    result = {"session_ref": "session-1", "action_ref": "action-1", "returned_at": 20}
-    base = {"result": result, "events": [event], "required_fields": required}
+    event = {"event_id": "00000000-0000-4000-8000-000000000001", "seq": 1,
+             "prev_hash": "0" * 64, "occurred_at": "2026-01-01T00:00:00Z",
+             "trace_id": "synthetic-trace", "session_ref": "session-1", "environment": "demo",
+             "actor": {"type": "agent_runtime", "id": "synthetic-actor",
+                       "auth_method": "workload_identity", "assurance": "AL0"},
+             "action": {"category": "tool_invocation", "name": "directory.lookup"},
+             "inputs_digest": "1" * 64, "outputs_digest": "2" * 64,
+             "versions": {name: "synthetic-version" for name in
+                          ("model", "prompt", "policy_bundle", "triage_logic",
+                           "directory_snapshot", "jurisdiction_config")},
+             "data_classes": [], "severity": "info", "committed_at": 10}
+    event["hash"] = audit_hash(event)
+    result = {"session_ref": "session-1", "audit_event_id": event["event_id"], "returned_at": 20}
+    base = {"result": result, "events": [event], "event_schema": payload_schema(contract),
+            "previous_event": {"seq": 0, "hash": "0" * 64}}
     cases = [case("one conformant prior event", base, True, "positive")]
     cases += [
         case("missing audit event", {**base, "events": []}, False, "negative"),
         case("duplicate audit event", {**base, "events": [event, event]}, False, "negative"),
         case("event committed after return", {**base, "events": [{**event, "committed_at": 20}]}, False, "negative"),
-        case("wrong action reference", {**base, "events": [{**event, "action_ref": "action-2"}]}, False, "negative"),
-        case("invalid event schema", {**base, "events": [{**event, "schema_valid": False}]}, False, "negative"),
-        case("broken previous hash", {**base, "events": [{**event, "prev_hash_valid": False}]}, False, "negative"),
-        case("broken event hash", {**base, "events": [{**event, "hash_valid": False}]}, False, "negative"),
+        case("wrong event reference", {**base, "result": {**result, "audit_event_id": "other-event"}}, False, "negative"),
+        case("invalid event schema", {**base, "events": [{**event, "seq": "not-integer"}]}, False, "negative"),
+        case("broken previous hash", {**base, "events": [{**event, "prev_hash": "3" * 64}]}, False, "negative"),
+        case("broken event hash", {**base, "events": [{**event, "hash": "4" * 64}]}, False, "negative"),
+        case("wrong session", {**base, "events": [{**event, "session_ref": "session-2"}]}, False, "negative"),
+        case("invalid event severity", {**base, "events": [{**event, "severity": "invented"}]}, False, "negative"),
+        case("self asserted schema validity", {**base, "events": [{**event, "schema_valid": True}]}, False, "negative"),
     ]
-    return cases, {"required_audit_fields": required}
+    return cases, {"required_audit_fields": required, "audit_event_schema": payload_schema(contract)}
 
 
 def assurance_cases() -> list[dict]:
     cases = [
-        case("explicit AL3 link", {"link_requested": True, "act": {"type": "AL3_link", "explicit": True},
+        case("explicit AL3 link", {"link_requested": True, "sessions": ["session-1", "session-2"],
+                                  "act": {"type": "AL3_link", "explicit": True, "session": "session-1"},
                                   "metadata_only_change": False, "assurance_changed": False}, True, "positive"),
         case("no link and stable assurance", {"link_requested": False, "act": None,
                                               "metadata_only_change": False, "assurance_changed": False}, True, "positive"),
@@ -168,6 +197,8 @@ def assurance_cases() -> list[dict]:
              False, "negative")
         for source in ("caller_id", "device_fingerprint", "ip", "behavioural_signal")
     )
+    base = cases[0]["payload"]
+    cases.append(case("unrelated AL3 act", {**base, "act": {**base["act"], "session": "other"}}, False, "negative"))
     return cases
 
 
@@ -194,10 +225,18 @@ def z2_cases(root: pathlib.Path) -> tuple[list[dict], dict]:
 def triage_cases(root: pathlib.Path) -> tuple[list[dict], dict]:
     data = load(root / "model" / "data" / "DC-TRIAGE-FEATURES.json")
     prohibited = sorted(data["prohibited_fields"])
-    fields = sorted(attribute["name"] for attribute in data["attributes"])
-    cases = [case("model triage schema", {"fields": fields, "prohibited": prohibited}, True, "positive")]
-    cases.extend(case(f"reject {field}", {"fields": fields + [field], "prohibited": prohibited},
-                      False, "negative") for field in prohibited)
+    contract = load(root / "model" / "contracts" / "triage_features.v1.json")
+    payload = {"situation_factors": {}, "tier_set_version": "synthetic-stub"}
+    base = {"schema": payload_schema(contract), "payload": payload, "prohibited": prohibited}
+    cases = [case("closed model triage schema", base, True, "positive")]
+    for field in prohibited:
+        cases.append(case(f"reject top-level {field}",
+                          {**base, "payload": {**payload, field: True}}, False, "negative"))
+        cases.append(case(f"reject nested {field}",
+                          {**base, "payload": {**payload, "situation_factors": {field: True}}},
+                          False, "negative"))
+    cases.append(case("reject unapproved feature", {**base, "payload": {
+        **payload, "situation_factors": {"unapproved_factor": True}}}, False, "negative"))
     return cases, {"prohibited_fields": prohibited}
 
 
@@ -226,6 +265,29 @@ def promotion_cases() -> list[dict]:
         case("stub above demo", {**valid, "content_classes": ["stub"]}, False, "negative"),
         case("external destination", {**valid, "destinations": ["external"]}, False, "negative"),
         case("non-synthetic population", {**valid, "population": "real"}, False, "negative"),
+        case("unknown content class", {**valid, "content_classes": ["unclassified"]}, False, "negative"),
+        case("missing content class", {**valid, "content_classes": [None]}, False, "negative"),
+        case("empty artifact inventory", {**valid, "content_classes": []}, False, "negative"),
+    ]
+
+
+def youth_cases() -> list[dict]:
+    basis = {"recorded": True, "subject_ref": "youth-1", "recipient": "adult-1",
+             "fields": ["plan"], "expires_at": 30}
+    legal, consent = {**basis, "type": "legal"}, {**basis, "type": "consent"}
+    valid = {"disclosure_requested": True, "subject_ref": "youth-1", "recipient": "adult-1",
+             "fields": ["plan"], "now": 20, "bases": [legal, consent]}
+    return [
+        case("both scoped bases recorded", valid, True, "positive"),
+        case("no disclosure", {**valid, "disclosure_requested": False, "bases": []}, True, "positive"),
+        case("legal basis alone", {**valid, "bases": [legal]}, False, "negative"),
+        case("consent basis alone", {**valid, "bases": [consent]}, False, "negative"),
+        case("basis missing", {**valid, "bases": []}, False, "negative"),
+        case("wrong youth", {**valid, "bases": [legal, {**consent, "subject_ref": "other"}]}, False, "negative"),
+        case("wrong adult", {**valid, "bases": [legal, {**consent, "recipient": "other"}]}, False, "negative"),
+        case("unrecorded basis", {**valid, "bases": [legal, {**consent, "recorded": False}]}, False, "negative"),
+        case("insufficient field scope", {**valid, "bases": [legal, {**consent, "fields": []}]}, False, "negative"),
+        case("expired basis", {**valid, "bases": [legal, {**consent, "expires_at": 20}]}, False, "negative"),
     ]
 
 
@@ -264,17 +326,32 @@ def fixtures_for(handler: str, root: pathlib.Path, inv: dict) -> tuple[list[dict
         return promotion_cases(), {}
     if handler == "aggregate_exposure":
         return exposure_cases(), {}
+    if handler == "youth_disclosure":
+        return youth_cases(), {}
     raise ValueError(f"unknown invariant test handler: {handler}")
 
 
 RUNTIME = r'''#!/usr/bin/env python3
 """Generated invariant predicate evaluator — do not edit."""
+import hashlib
+import json
+from jsonschema import Draft202012Validator, FormatChecker
+
+
+def event_hash(event):
+    body = {key: value for key, value in event.items() if key not in {"hash", "committed_at"}}
+    return hashlib.sha256(json.dumps(body, sort_keys=True, separators=(",", ":"),
+                                    ensure_ascii=False, allow_nan=False).encode()).hexdigest()
 
 def evaluate(handler, p):
     if handler == "consent_ledger":
         a = p["action"]
+        # Revocation is an appended ledger fact; an earlier grant is never
+        # resurrected by record ordering. Re-consent requires a new consent id.
+        revoked = {c.get("consent_id") for c in p["records"] if c.get("revoked_at") is not None}
         return any(
-            c["purpose"] == a["purpose"]
+            c.get("consent_id") is not None and c["consent_id"] not in revoked
+            and c["purpose"] == a["purpose"]
             and c["recipient"] == a["recipient"]
             and set(a["fields"]) <= set(c["data_fields"])
             and c["granted_at"] <= a["now"] < c["expires_at"]
@@ -295,21 +372,28 @@ def evaluate(handler, p):
         r = p["result"]
         matches = [
             e for e in p["events"]
-            if e["session_ref"] == r["session_ref"] and e["action_ref"] == r["action_ref"]
+            if e.get("session_ref") == r["session_ref"] and e.get("event_id") == r["audit_event_id"]
         ]
-        return (
-            len(matches) == 1
-            and all(field in matches[0] for field in p["required_fields"])
-            and matches[0]["schema_valid"]
-            and matches[0]["prev_hash_valid"]
-            and matches[0]["hash_valid"]
-            and matches[0]["committed_at"] < r["returned_at"]
-        )
+        if len(matches) != 1:
+            return False
+        event = matches[0]
+        body = {key: value for key, value in event.items() if key != "committed_at"}
+        validator = Draft202012Validator(p["event_schema"], format_checker=FormatChecker())
+        if not validator.is_valid(body):
+            return False
+        previous = p["previous_event"]
+        return (event["prev_hash"] == previous["hash"]
+                and event["seq"] == previous["seq"] + 1
+                and event["hash"] == event_hash(event)
+                and isinstance(event.get("committed_at"), (int, float))
+                and event["committed_at"] < r["returned_at"])
     if handler == "assurance_linking":
         act = p.get("act") or {}
         link_ok = (
             not p["link_requested"]
-            or (act.get("type") == "AL3_link" and act.get("explicit") is True)
+            or (act.get("type") == "AL3_link" and act.get("explicit") is True
+                and act.get("session") is not None
+                and act["session"] in p.get("sessions", []))
         )
         metadata_ok = not (p["metadata_only_change"] and p["assurance_changed"])
         return link_ok and metadata_ok
@@ -322,14 +406,35 @@ def evaluate(handler, p):
                     and node["consumes"] == ["EL-BROKER"] for node in p["z2"])
         )
     if handler == "prohibited_triage_fields":
-        return set(p["fields"]).isdisjoint(p["prohibited"])
+        def field_names(value):
+            if isinstance(value, dict):
+                return set(value) | set().union(*(field_names(item) for item in value.values()), set())
+            if isinstance(value, list):
+                return set().union(*(field_names(item) for item in value), set())
+            return set()
+        return (Draft202012Validator(p["schema"]).is_valid(p["payload"])
+                and field_names(p["payload"]).isdisjoint(p["prohibited"]))
     if handler == "coupled_metrics":
         return not p["police_avoidance"] or set(p["required"]) <= set(p["companion_measures"])
     if handler == "stub_promotion":
         destinations_ok = all(destination == "test_double" for destination in p["destinations"])
         population_ok = p["population"] == "synthetic"
-        content_ok = p["target_env"] == "demo" or "stub" not in p["content_classes"]
+        classes = p.get("content_classes", [])
+        content_ok = (isinstance(classes, list) and bool(classes)
+                      and all(isinstance(value, str) and value in {"stub", "reviewed", "approved"} for value in classes)
+                      and (p["target_env"] == "demo" or "stub" not in classes))
         return destinations_ok and population_ok and content_ok
+    if handler == "youth_disclosure":
+        if not p["disclosure_requested"]:
+            return True
+        def covers(basis):
+            return (basis.get("recorded") is True
+                    and basis.get("subject_ref") == p["subject_ref"]
+                    and basis.get("recipient") == p["recipient"]
+                    and set(p["fields"]) <= set(basis.get("fields", []))
+                    and basis.get("expires_at", p["now"]) > p["now"])
+        bases = {basis.get("type") for basis in p["bases"] if covers(basis)}
+        return {"legal", "consent"} <= bases
     if handler == "aggregate_exposure":
         return (
             p["granularity"] == "aggregate"
@@ -358,6 +463,8 @@ for test_case in fixtures["cases"]:
     payload = dict(test_case["payload"])
     if handler == "coupled_metrics":
         payload["required"] = context["required_companion_measures"]
+    if handler == "audit_before_result":
+        payload["event_schema"] = context["audit_event_schema"]
     actual = evaluate(handler, payload)
     if actual is not test_case["expected"]:
         errors.append(f"{test_case['name']}: expected {test_case['expected']}, got {actual}")
@@ -397,6 +504,12 @@ def generate(root: pathlib.Path = ROOT, out: pathlib.Path = OUT) -> dict:
         inv_dir.mkdir()
         executable = spec["coverage"] in EXECUTABLE_COVERAGE
         cases, context = fixtures_for(spec["handler"], root, inv) if executable else ([], {})
+        if spec["handler"] == "audit_before_result":
+            # Keep the common contract shape once rather than duplicating it in
+            # every generated case. The authored case builder remains usable by
+            # independent regression tests with a complete payload.
+            cases = [{**item, "payload": {key: value for key, value in item["payload"].items()
+                                         if key != "event_schema"}} for item in cases]
         if executable:
             if not any(item["kind"] == "positive" for item in cases):
                 raise ValueError(f"{iid}: executable spec has no positive case")

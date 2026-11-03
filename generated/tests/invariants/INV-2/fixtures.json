@@ -19,6 +19,7 @@
         },
         "records": [
           {
+            "consent_id": "consent-1",
             "purpose": "referral",
             "recipient": "service-A",
             "data_fields": [
@@ -66,6 +67,7 @@
         },
         "records": [
           {
+            "consent_id": "consent-1",
             "purpose": "follow_up",
             "recipient": "service-A",
             "data_fields": [
@@ -96,6 +98,7 @@
         },
         "records": [
           {
+            "consent_id": "consent-1",
             "purpose": "referral",
             "recipient": "service-B",
             "data_fields": [
@@ -126,6 +129,7 @@
         },
         "records": [
           {
+            "consent_id": "consent-1",
             "purpose": "referral",
             "recipient": "service-A",
             "data_fields": [],
@@ -153,6 +157,7 @@
         },
         "records": [
           {
+            "consent_id": "consent-1",
             "purpose": "referral",
             "recipient": "service-A",
             "data_fields": [
@@ -183,6 +188,7 @@
         },
         "records": [
           {
+            "consent_id": "consent-1",
             "purpose": "referral",
             "recipient": "service-A",
             "data_fields": [
@@ -213,6 +219,7 @@
         },
         "records": [
           {
+            "consent_id": "consent-1",
             "purpose": "referral",
             "recipient": "service-A",
             "data_fields": [
@@ -220,6 +227,155 @@
               "plan"
             ],
             "session_ref": "session-2",
+            "granted_at": 10,
+            "expires_at": 30,
+            "revoked_at": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "grant not yet valid",
+      "kind": "negative",
+      "expected": false,
+      "payload": {
+        "action": {
+          "purpose": "referral",
+          "recipient": "service-A",
+          "fields": [
+            "summary"
+          ],
+          "session_ref": "session-1",
+          "now": 20
+        },
+        "records": [
+          {
+            "consent_id": "consent-1",
+            "purpose": "referral",
+            "recipient": "service-A",
+            "data_fields": [
+              "summary",
+              "plan"
+            ],
+            "session_ref": "session-1",
+            "granted_at": 21,
+            "expires_at": 30,
+            "revoked_at": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "appended revocation",
+      "kind": "negative",
+      "expected": false,
+      "payload": {
+        "action": {
+          "purpose": "referral",
+          "recipient": "service-A",
+          "fields": [
+            "summary"
+          ],
+          "session_ref": "session-1",
+          "now": 20
+        },
+        "records": [
+          {
+            "consent_id": "consent-1",
+            "purpose": "referral",
+            "recipient": "service-A",
+            "data_fields": [
+              "summary",
+              "plan"
+            ],
+            "session_ref": "session-1",
+            "granted_at": 10,
+            "expires_at": 30,
+            "revoked_at": null
+          },
+          {
+            "consent_id": "consent-1",
+            "purpose": "referral",
+            "recipient": "service-A",
+            "data_fields": [
+              "summary",
+              "plan"
+            ],
+            "session_ref": "session-1",
+            "granted_at": 10,
+            "expires_at": 30,
+            "revoked_at": 15
+          }
+        ]
+      }
+    },
+    {
+      "name": "revocation before original grant in input",
+      "kind": "negative",
+      "expected": false,
+      "payload": {
+        "action": {
+          "purpose": "referral",
+          "recipient": "service-A",
+          "fields": [
+            "summary"
+          ],
+          "session_ref": "session-1",
+          "now": 20
+        },
+        "records": [
+          {
+            "consent_id": "consent-1",
+            "purpose": "referral",
+            "recipient": "service-A",
+            "data_fields": [
+              "summary",
+              "plan"
+            ],
+            "session_ref": "session-1",
+            "granted_at": 10,
+            "expires_at": 30,
+            "revoked_at": 15
+          },
+          {
+            "consent_id": "consent-1",
+            "purpose": "referral",
+            "recipient": "service-A",
+            "data_fields": [
+              "summary",
+              "plan"
+            ],
+            "session_ref": "session-1",
+            "granted_at": 10,
+            "expires_at": 30,
+            "revoked_at": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "missing consent identity",
+      "kind": "negative",
+      "expected": false,
+      "payload": {
+        "action": {
+          "purpose": "referral",
+          "recipient": "service-A",
+          "fields": [
+            "summary"
+          ],
+          "session_ref": "session-1",
+          "now": 20
+        },
+        "records": [
+          {
+            "purpose": "referral",
+            "recipient": "service-A",
+            "data_fields": [
+              "summary",
+              "plan"
+            ],
+            "session_ref": "session-1",
             "granted_at": 10,
             "expires_at": 30,
             "revoked_at": null

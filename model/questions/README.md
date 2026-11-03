@@ -128,6 +128,9 @@ _These centralize unresolved values that also remain in the owning requirement's
   `status: closed` + `closed_by` on the node (AGENTS.md §5). Do not edit the
   question text — it is the historical record.
 - `index.json` holds the machine-readable `source_ref → model_id` mapping.
+- `generated/traceability/question-references.json` provides document-qualified
+  aliases such as `FRS:Q-3` and `SAD:AQ-3`, preserving all existing model ids.
+  ADR-13 retains formal namespace ratification as a proposed decision.
 - Three bracketed values are *folded* into their named question rather than given
   a separate node (to avoid literal twins): FR-C2a → AQ-21 (SAD AQ-4),
   FR-L6 → AQ-35 (P1Q-4), FR-K3/§2.3 targets → AQ-4 (Q-4); see each node's

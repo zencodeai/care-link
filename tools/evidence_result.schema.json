@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Version-bound machine result supporting an assurance registry entry",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "result", "category", "subject", "subject_version", "producer", "evidence_level", "model_digest", "invariant_ids", "verification_methods", "tests"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "result": {"enum": ["pass", "fail"]},
+    "category": {"type": "string", "minLength": 2},
+    "subject": {"type": "string", "minLength": 2},
+    "subject_version": {"type": "string", "minLength": 1},
+    "producer": {"type": "string", "minLength": 2},
+    "evidence_level": {"enum": ["component_test", "runtime_harness", "environment_drill", "human_approval"]},
+    "model_digest": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "invariant_ids": {"type": "array", "uniqueItems": true, "items": {"type": "string", "pattern": "^INV-[0-9]+$"}},
+    "verification_methods": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 2}},
+    "tests": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["name", "result"],
+        "properties": {"name": {"type": "string", "minLength": 2}, "result": {"enum": ["pass", "fail"]}}
+      }
+    }
+  }
+}

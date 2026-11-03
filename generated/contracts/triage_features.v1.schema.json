@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$comment": "Reference fixture shape only. Unspecified nested types remain unconstrained; complete normative contracts are proposed in ADR-13.",
+  "title": "triage_features.v1 reference payload shape",
+  "type": "object",
+  "properties": {
+    "situation_factors": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "tier_set_version": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "situation_factors",
+    "tier_set_version"
+  ],
+  "additionalProperties": false
+}

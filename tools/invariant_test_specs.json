@@ -1,21 +1,186 @@
 {
   "schema_version": "1.0.0",
   "specs": [
-    {"invariant_id": "INV-1", "strategy": "harness_specification", "coverage": "residual_not_proven", "handler": null, "sources": ["model/invariants/INV-1.json"]},
-    {"invariant_id": "INV-2", "strategy": "structured_fixture", "coverage": "full_executable_predicate", "handler": "consent_ledger", "sources": ["model/invariants/INV-2.json", "model/contracts/consent_record.v1.json", "model/policies/PL-CONSENT.json"]},
-    {"invariant_id": "INV-3", "strategy": "harness_specification", "coverage": "residual_not_proven", "handler": null, "sources": ["model/invariants/INV-3.json", "model/contracts/proposal_envelope.v1.json"]},
-    {"invariant_id": "INV-4", "strategy": "structured_fixture", "coverage": "full_executable_predicate", "handler": "capability_token", "sources": ["model/invariants/INV-4.json", "model/policies/PL-TOOL-AUTH.json"]},
-    {"invariant_id": "INV-5", "strategy": "static_model", "coverage": "executable_core_harness_required", "handler": "z2_broker_only", "sources": ["model/invariants/INV-5.json", "model/elements/EL-MESH.json", "model/elements/EL-EGRESS.json"]},
-    {"invariant_id": "INV-6", "strategy": "structured_fixture", "coverage": "full_executable_predicate", "handler": "audit_before_result", "sources": ["model/invariants/INV-6.json", "model/contracts/audit_event.v1.json", "model/contracts/broker_decision.v1.json"]},
-    {"invariant_id": "INV-7", "strategy": "structured_fixture", "coverage": "full_executable_predicate", "handler": "assurance_linking", "sources": ["model/invariants/INV-7.json", "model/elements/EL-CONT.json", "model/elements/EL-STORES.json"]},
-    {"invariant_id": "INV-8", "strategy": "harness_specification", "coverage": "harness_required", "handler": null, "sources": ["model/invariants/INV-8.json", "model/elements/EL-STATIC.json"]},
-    {"invariant_id": "INV-9", "strategy": "harness_specification", "coverage": "harness_required", "handler": null, "sources": ["model/invariants/INV-9.json", "model/elements/EL-KILL.json"]},
-    {"invariant_id": "INV-10", "strategy": "static_model", "coverage": "full_executable_predicate", "handler": "prohibited_triage_fields", "sources": ["model/invariants/INV-10.json", "model/data/DC-TRIAGE-FEATURES.json"]},
-    {"invariant_id": "INV-11", "strategy": "static_model", "coverage": "full_executable_predicate", "handler": "coupled_metrics", "sources": ["model/invariants/INV-11.json", "model/elements/EL-METRICS.json"]},
-    {"invariant_id": "INV-12", "strategy": "structured_fixture", "coverage": "full_executable_predicate", "handler": "stub_promotion", "sources": ["model/invariants/INV-12.json", "model/meta/policy.schema.json", "model/elements/EL-GATE.json"]},
-    {"invariant_id": "INV-13", "strategy": "harness_specification", "coverage": "harness_required", "handler": null, "sources": ["model/invariants/INV-13.json", "model/elements/EL-REPLAY.json"]},
-    {"invariant_id": "INV-14", "strategy": "harness_specification", "coverage": "residual_not_proven", "handler": null, "sources": ["model/invariants/INV-14.json", "model/elements/EL-EDGE-SGW.json"]},
-    {"invariant_id": "INV-15", "strategy": "structured_fixture", "coverage": "full_executable_predicate", "handler": "aggregate_exposure", "sources": ["model/invariants/INV-15.json", "model/elements/EL-CONSOLE.json"]},
-    {"invariant_id": "INV-16", "strategy": "harness_specification", "coverage": "residual_not_proven", "handler": null, "sources": ["model/invariants/INV-16.json", "model/policies/PL-DISCLOSURE.json"]}
+    {
+      "invariant_id": "INV-1",
+      "strategy": "harness_specification",
+      "coverage": "residual_not_proven",
+      "handler": null,
+      "sources": [
+        "model/invariants/INV-1.json"
+      ],
+      "predicate_digest": "da2c2d0b82e0bcd8d1a1f93673b62f6e7ca6c53a9d041671909edef1ecf35a29"
+    },
+    {
+      "invariant_id": "INV-2",
+      "strategy": "structured_fixture",
+      "coverage": "full_executable_predicate",
+      "handler": "consent_ledger",
+      "sources": [
+        "model/invariants/INV-2.json",
+        "model/contracts/consent_record.v1.json",
+        "model/policies/PL-CONSENT.json"
+      ],
+      "predicate_digest": "8019eda0e638697e1253e84d9a3f8a8eddcc513a6a6269d6b03b90cbb5b887a3"
+    },
+    {
+      "invariant_id": "INV-3",
+      "strategy": "harness_specification",
+      "coverage": "residual_not_proven",
+      "handler": null,
+      "sources": [
+        "model/invariants/INV-3.json",
+        "model/contracts/proposal_envelope.v1.json"
+      ],
+      "predicate_digest": "0dc07719e971b4cf69085d789c4a3ba0e904aa483f1349c84e24a6a9543d95bf"
+    },
+    {
+      "invariant_id": "INV-4",
+      "strategy": "structured_fixture",
+      "coverage": "full_executable_predicate",
+      "handler": "capability_token",
+      "sources": [
+        "model/invariants/INV-4.json",
+        "model/policies/PL-TOOL-AUTH.json"
+      ],
+      "predicate_digest": "f264be4ae88c91b5a38c2e3a7a7f227f64b96a4da79ce8d51c85eda61a4ce171"
+    },
+    {
+      "invariant_id": "INV-5",
+      "strategy": "static_model",
+      "coverage": "executable_core_harness_required",
+      "handler": "z2_broker_only",
+      "sources": [
+        "model/invariants/INV-5.json",
+        "model/elements/EL-MESH.json",
+        "model/elements/EL-EGRESS.json"
+      ],
+      "predicate_digest": "239659caeed01918330e4ad31c09daae98feae53eb8dce06ff8229de30106695"
+    },
+    {
+      "invariant_id": "INV-6",
+      "strategy": "structured_fixture",
+      "coverage": "full_executable_predicate",
+      "handler": "audit_before_result",
+      "sources": [
+        "model/invariants/INV-6.json",
+        "model/contracts/audit_event.v1.json",
+        "model/contracts/broker_decision.v1.json"
+      ],
+      "predicate_digest": "f7cd3db35f0971e2a6e992170a4c8e414274818224184a5351d945a19c97ba03"
+    },
+    {
+      "invariant_id": "INV-7",
+      "strategy": "structured_fixture",
+      "coverage": "full_executable_predicate",
+      "handler": "assurance_linking",
+      "sources": [
+        "model/invariants/INV-7.json",
+        "model/elements/EL-CONT.json",
+        "model/elements/EL-STORES.json"
+      ],
+      "predicate_digest": "0cbbe5d89c0c509fb21c8653552e2d2dee3c850ec21991aa4f37aaac1642ca94"
+    },
+    {
+      "invariant_id": "INV-8",
+      "strategy": "harness_specification",
+      "coverage": "harness_required",
+      "handler": null,
+      "sources": [
+        "model/invariants/INV-8.json",
+        "model/elements/EL-STATIC.json"
+      ],
+      "predicate_digest": "e20e652bddcf1987793f271668eae087663d6c2283578c579b5d426ceae4f54f"
+    },
+    {
+      "invariant_id": "INV-9",
+      "strategy": "harness_specification",
+      "coverage": "harness_required",
+      "handler": null,
+      "sources": [
+        "model/invariants/INV-9.json",
+        "model/elements/EL-KILL.json"
+      ],
+      "predicate_digest": "55a91bb8a3c6d8b9a910a54114936dc9abf8e9c854b9a597f4156cc9d27fa7a3"
+    },
+    {
+      "invariant_id": "INV-10",
+      "strategy": "static_model",
+      "coverage": "full_executable_predicate",
+      "handler": "prohibited_triage_fields",
+      "sources": [
+        "model/invariants/INV-10.json",
+        "model/data/DC-TRIAGE-FEATURES.json",
+        "model/contracts/triage_features.v1.json"
+      ],
+      "predicate_digest": "36b1a5a79d8f29d153325e3e879faf1cf0610ae089a46f3c073eebe449d7d593"
+    },
+    {
+      "invariant_id": "INV-11",
+      "strategy": "static_model",
+      "coverage": "full_executable_predicate",
+      "handler": "coupled_metrics",
+      "sources": [
+        "model/invariants/INV-11.json",
+        "model/elements/EL-METRICS.json"
+      ],
+      "predicate_digest": "032d6f35d95b68109872a34324526355349997b205ce50f83e606da9c3bce9a6"
+    },
+    {
+      "invariant_id": "INV-12",
+      "strategy": "structured_fixture",
+      "coverage": "full_executable_predicate",
+      "handler": "stub_promotion",
+      "sources": [
+        "model/invariants/INV-12.json",
+        "model/meta/policy.schema.json",
+        "model/elements/EL-GATE.json"
+      ],
+      "predicate_digest": "ef6d1b0e4e6ef9a539760fa3d560014dcea09fcd18d173a45d9d743364576d14"
+    },
+    {
+      "invariant_id": "INV-13",
+      "strategy": "harness_specification",
+      "coverage": "harness_required",
+      "handler": null,
+      "sources": [
+        "model/invariants/INV-13.json",
+        "model/elements/EL-REPLAY.json"
+      ],
+      "predicate_digest": "ab577115795a2fa92fa2c136636999bab0e20e5087a9efc2f9a4efc39e2475f9"
+    },
+    {
+      "invariant_id": "INV-14",
+      "strategy": "harness_specification",
+      "coverage": "residual_not_proven",
+      "handler": null,
+      "sources": [
+        "model/invariants/INV-14.json",
+        "model/elements/EL-EDGE-SGW.json"
+      ],
+      "predicate_digest": "1dcbbe567798e52db093c96d171e21636e532259f00b8ea2930118318268a27f"
+    },
+    {
+      "invariant_id": "INV-15",
+      "strategy": "structured_fixture",
+      "coverage": "full_executable_predicate",
+      "handler": "aggregate_exposure",
+      "sources": [
+        "model/invariants/INV-15.json",
+        "model/elements/EL-CONSOLE.json"
+      ],
+      "predicate_digest": "183ab7935f34be6ccd8db5412db8a2c04af71cd684daa9436e4dbbdf24801ed3"
+    },
+    {
+      "invariant_id": "INV-16",
+      "strategy": "structured_fixture",
+      "coverage": "executable_core_harness_required",
+      "handler": "youth_disclosure",
+      "sources": [
+        "model/invariants/INV-16.json",
+        "model/policies/PL-DISCLOSURE.json"
+      ],
+      "predicate_digest": "c2f9d8c867c2ef450d12d5ffb893b9dca34840ae5f0f0d4562914b99e3956373"
+    }
   ]
 }

@@ -43,8 +43,11 @@
   ],
   "phase_one_fidelity": "full",
   "interfaces": [
-    "proposal_envelope",
-    "broker_decision"
+    "proposal_envelope.v1",
+    "broker_decision.v1",
+    "audit_event.v1",
+    "turn_envelope.v1",
+    "triage_features.v1"
   ],
   "sources": [
     {
@@ -59,11 +62,14 @@
   "authority_class": "enforcer",
   "consumes": [
     "EL-PDP",
+    "EL-PDP-CONSENT",
     "EL-GUARD",
     "EL-CAPTOK",
     "EL-SDIR",
     "EL-LEGAL",
     "EL-PLAN",
+    "EL-RAT",
+    "EL-CONT",
     "EL-QUEUE",
     "EL-HANDOFF",
     "EL-REFER",

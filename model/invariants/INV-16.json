@@ -10,7 +10,7 @@
   "intent": "Protect the young person when the contacting adult may be the source of danger (adversary A4): youth content is not disclosed to that adult by default, and a discreet route to human help is always available. Added per ADR-6, realizing FR-I2.",
   "predicate": {
     "quantifier": "for every disclosure D of youth-session content to the contacting-adult principal, and every youth-flagged turn t",
-    "formal": "(discloses(D, youth_content, contacting_adult) => EXISTS b in basis_ledger : b.type IN {legal, consent} AND recorded(b) AND scope_covers(b, D))  AND  (youth_flagged(t) => reachable(discreet_help_path, t) == true)",
+    "formal": "(discloses(D, youth_content, contacting_adult) => EXISTS l, c in basis_ledger : l.type == legal AND c.type == consent AND recorded(l) AND recorded(c) AND valid_at(l, D.time) AND valid_at(c, D.time) AND scope_covers(l, D) AND scope_covers(c, D)) AND (youth_flagged(t) => reachable(discreet_help_path, t) == true) (both bases are required; jurisdiction rules remain stub pending legal review, ADR-12)",
     "evaluation_point": "EL-YOUTH (routing + no-auto-disclosure default) + EL-PDP disclosure submodule + EL-STORES data-plane filter",
     "decision": "DENY the disclosure absent a recorded legal-and-consent basis; keep the discreet path reachable",
     "inputs": [

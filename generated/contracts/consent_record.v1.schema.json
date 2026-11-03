@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$comment": "Reference fixture shape only. Unspecified nested types remain unconstrained; complete normative contracts are proposed in ADR-13.",
+  "title": "consent_record.v1 reference payload shape",
+  "type": "object",
+  "properties": {
+    "consent_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "subject_ref": {
+      "type": "string"
+    },
+    "granted_by": {
+      "type": "object",
+      "properties": {
+        "type": {},
+        "ref": {},
+        "assurance": {}
+      },
+      "required": [
+        "type",
+        "ref",
+        "assurance"
+      ],
+      "additionalProperties": false
+    },
+    "purpose": {
+      "type": "string"
+    },
+    "recipient": {
+      "type": "object",
+      "properties": {
+        "kind": {},
+        "ref": {}
+      },
+      "required": [
+        "kind",
+        "ref"
+      ],
+      "additionalProperties": false
+    },
+    "data_fields": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "basis": {
+      "type": "string"
+    },
+    "channel_of_capture": {
+      "type": "string"
+    },
+    "granted_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "expires_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "revoked_at": {
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "date-time"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "scope_hash": {
+      "type": "string",
+      "pattern": "^(sha256:)?[a-f0-9]{64}$"
+    },
+    "session_ref": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "consent_id",
+    "subject_ref",
+    "granted_by",
+    "purpose",
+    "recipient",
+    "data_fields",
+    "basis",
+    "granted_at",
+    "expires_at",
+    "scope_hash",
+    "session_ref"
+  ],
+  "additionalProperties": false
+}

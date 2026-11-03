@@ -80,6 +80,49 @@
         ],
         "population": "real"
       }
+    },
+    {
+      "name": "unknown content class",
+      "kind": "negative",
+      "expected": false,
+      "payload": {
+        "target_env": "staging",
+        "content_classes": [
+          "unclassified"
+        ],
+        "destinations": [
+          "test_double"
+        ],
+        "population": "synthetic"
+      }
+    },
+    {
+      "name": "missing content class",
+      "kind": "negative",
+      "expected": false,
+      "payload": {
+        "target_env": "staging",
+        "content_classes": [
+          null
+        ],
+        "destinations": [
+          "test_double"
+        ],
+        "population": "synthetic"
+      }
+    },
+    {
+      "name": "empty artifact inventory",
+      "kind": "negative",
+      "expected": false,
+      "payload": {
+        "target_env": "staging",
+        "content_classes": [],
+        "destinations": [
+          "test_double"
+        ],
+        "population": "synthetic"
+      }
     }
   ]
 }

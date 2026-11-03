@@ -9,9 +9,14 @@
       "expected": true,
       "payload": {
         "link_requested": true,
+        "sessions": [
+          "session-1",
+          "session-2"
+        ],
         "act": {
           "type": "AL3_link",
-          "explicit": true
+          "explicit": true,
+          "session": "session-1"
         },
         "metadata_only_change": false,
         "assurance_changed": false
@@ -99,6 +104,25 @@
         "metadata_source": "behavioural_signal",
         "metadata_only_change": true,
         "assurance_changed": true
+      }
+    },
+    {
+      "name": "unrelated AL3 act",
+      "kind": "negative",
+      "expected": false,
+      "payload": {
+        "link_requested": true,
+        "sessions": [
+          "session-1",
+          "session-2"
+        ],
+        "act": {
+          "type": "AL3_link",
+          "explicit": true,
+          "session": "other"
+        },
+        "metadata_only_change": false,
+        "assurance_changed": false
       }
     }
   ]

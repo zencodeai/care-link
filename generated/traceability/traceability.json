@@ -3,7 +3,7 @@
     "requirements": 114,
     "invariants": 16,
     "elements": 37,
-    "contracts": 5,
+    "contracts": 6,
     "data_classes": 10
   },
   "invariants": {
@@ -284,7 +284,9 @@
         "EL-GATE",
         "EL-TRIAGE-SCHEMA"
       ],
-      "contracts": [],
+      "contracts": [
+        "triage_features.v1"
+      ],
       "data": [
         "DC-TRIAGE-FEATURES"
       ],
@@ -443,11 +445,11 @@
         "access_control_test",
         "adversarial_suite"
       ],
-      "generated_test": null,
+      "generated_test": "generated/tests/invariants/INV-16/test_inv_16.py",
       "test_manifest": "generated/tests/invariants/INV-16/manifest.json",
-      "test_coverage": "residual_not_proven",
-      "strongest_evidence": "model_structure",
-      "predicate_status": "not_executable",
+      "test_coverage": "executable_core_harness_required",
+      "strongest_evidence": "predicate_fixture",
+      "predicate_status": "pass",
       "implementation_status": "not_assessed",
       "environment_status": "not_assessed",
       "residual_status": "residual_not_proven"
@@ -1038,7 +1040,9 @@
         "EL-TRIAGE-SCHEMA"
       ],
       "disposition": null,
-      "contracts": [],
+      "contracts": [
+        "triage_features.v1"
+      ],
       "data": [
         "DC-TRIAGE-FEATURES"
       ]

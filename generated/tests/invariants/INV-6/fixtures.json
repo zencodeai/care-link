@@ -18,7 +18,186 @@
       "severity",
       "trace_id",
       "versions"
-    ]
+    ],
+    "audit_event_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "$comment": "Reference fixture shape only. Unspecified nested types remain unconstrained; complete normative contracts are proposed in ADR-13.",
+      "title": "audit_event.v1 reference payload shape",
+      "type": "object",
+      "properties": {
+        "event_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "seq": {
+          "type": "integer"
+        },
+        "prev_hash": {
+          "type": "string",
+          "pattern": "^(sha256:)?[a-f0-9]{64}$"
+        },
+        "hash": {
+          "type": "string",
+          "pattern": "^(sha256:)?[a-f0-9]{64}$"
+        },
+        "occurred_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "trace_id": {
+          "type": "string"
+        },
+        "session_ref": {
+          "type": "string"
+        },
+        "environment": {
+          "type": "string"
+        },
+        "actor": {
+          "type": "object",
+          "properties": {
+            "type": {},
+            "id": {},
+            "auth_method": {},
+            "assurance": {}
+          },
+          "required": [
+            "type",
+            "id",
+            "auth_method",
+            "assurance"
+          ],
+          "additionalProperties": false
+        },
+        "on_behalf_of": {
+          "type": "object",
+          "properties": {
+            "type": {},
+            "ref": {}
+          },
+          "required": [
+            "type",
+            "ref"
+          ],
+          "additionalProperties": false
+        },
+        "action": {
+          "type": "object",
+          "properties": {
+            "category": {},
+            "name": {}
+          },
+          "required": [
+            "category",
+            "name"
+          ],
+          "additionalProperties": false
+        },
+        "target": {
+          "type": "object",
+          "properties": {
+            "kind": {},
+            "ref": {}
+          },
+          "required": [
+            "kind",
+            "ref"
+          ],
+          "additionalProperties": false
+        },
+        "decision": {
+          "type": "object",
+          "properties": {
+            "value": {},
+            "policy_id": {},
+            "policy_version": {},
+            "reasons": {},
+            "obligations": {}
+          },
+          "required": [
+            "value",
+            "policy_id",
+            "policy_version",
+            "reasons",
+            "obligations"
+          ],
+          "additionalProperties": false
+        },
+        "consent_ref": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "uuid"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "inputs_digest": {
+          "type": "string",
+          "pattern": "^(sha256:)?[a-f0-9]{64}$"
+        },
+        "outputs_digest": {
+          "type": "string",
+          "pattern": "^(sha256:)?[a-f0-9]{64}$"
+        },
+        "versions": {
+          "type": "object",
+          "properties": {
+            "model": {},
+            "prompt": {},
+            "policy_bundle": {},
+            "triage_logic": {},
+            "directory_snapshot": {},
+            "jurisdiction_config": {}
+          },
+          "required": [
+            "model",
+            "prompt",
+            "policy_bundle",
+            "triage_logic",
+            "directory_snapshot",
+            "jurisdiction_config"
+          ],
+          "additionalProperties": false
+        },
+        "jurisdiction": {
+          "type": "string"
+        },
+        "data_classes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "severity": {
+          "enum": [
+            "info",
+            "security",
+            "critical"
+          ]
+        }
+      },
+      "required": [
+        "event_id",
+        "seq",
+        "prev_hash",
+        "hash",
+        "occurred_at",
+        "trace_id",
+        "session_ref",
+        "environment",
+        "actor",
+        "action",
+        "inputs_digest",
+        "outputs_digest",
+        "versions",
+        "data_classes",
+        "severity"
+      ],
+      "additionalProperties": false
+    }
   },
   "cases": [
     {
@@ -28,50 +207,48 @@
       "payload": {
         "result": {
           "session_ref": "session-1",
-          "action_ref": "action-1",
+          "audit_event_id": "00000000-0000-4000-8000-000000000001",
           "returned_at": 20
         },
         "events": [
           {
-            "action": "value-action",
-            "actor": "value-actor",
-            "data_classes": "value-data_classes",
-            "environment": "value-environment",
-            "event_id": "value-event_id",
-            "hash": "value-hash",
-            "inputs_digest": "value-inputs_digest",
-            "occurred_at": "value-occurred_at",
-            "outputs_digest": "value-outputs_digest",
-            "prev_hash": "value-prev_hash",
-            "seq": "value-seq",
+            "event_id": "00000000-0000-4000-8000-000000000001",
+            "seq": 1,
+            "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+            "occurred_at": "2026-01-01T00:00:00Z",
+            "trace_id": "synthetic-trace",
             "session_ref": "session-1",
-            "severity": "value-severity",
-            "trace_id": "value-trace_id",
-            "versions": "value-versions",
-            "action_ref": "action-1",
-            "schema_valid": true,
-            "prev_hash_valid": true,
-            "hash_valid": true,
-            "committed_at": 10
+            "environment": "demo",
+            "actor": {
+              "type": "agent_runtime",
+              "id": "synthetic-actor",
+              "auth_method": "workload_identity",
+              "assurance": "AL0"
+            },
+            "action": {
+              "category": "tool_invocation",
+              "name": "directory.lookup"
+            },
+            "inputs_digest": "1111111111111111111111111111111111111111111111111111111111111111",
+            "outputs_digest": "2222222222222222222222222222222222222222222222222222222222222222",
+            "versions": {
+              "model": "synthetic-version",
+              "prompt": "synthetic-version",
+              "policy_bundle": "synthetic-version",
+              "triage_logic": "synthetic-version",
+              "directory_snapshot": "synthetic-version",
+              "jurisdiction_config": "synthetic-version"
+            },
+            "data_classes": [],
+            "severity": "info",
+            "committed_at": 10,
+            "hash": "930c02ee8b01bbc795955fd4db9ec6eda4bf579fda7a8962ca32c8deb21e930e"
           }
         ],
-        "required_fields": [
-          "action",
-          "actor",
-          "data_classes",
-          "environment",
-          "event_id",
-          "hash",
-          "inputs_digest",
-          "occurred_at",
-          "outputs_digest",
-          "prev_hash",
-          "seq",
-          "session_ref",
-          "severity",
-          "trace_id",
-          "versions"
-        ]
+        "previous_event": {
+          "seq": 0,
+          "hash": "0000000000000000000000000000000000000000000000000000000000000000"
+        }
       }
     },
     {
@@ -81,27 +258,14 @@
       "payload": {
         "result": {
           "session_ref": "session-1",
-          "action_ref": "action-1",
+          "audit_event_id": "00000000-0000-4000-8000-000000000001",
           "returned_at": 20
         },
         "events": [],
-        "required_fields": [
-          "action",
-          "actor",
-          "data_classes",
-          "environment",
-          "event_id",
-          "hash",
-          "inputs_digest",
-          "occurred_at",
-          "outputs_digest",
-          "prev_hash",
-          "seq",
-          "session_ref",
-          "severity",
-          "trace_id",
-          "versions"
-        ]
+        "previous_event": {
+          "seq": 0,
+          "hash": "0000000000000000000000000000000000000000000000000000000000000000"
+        }
       }
     },
     {
@@ -111,72 +275,81 @@
       "payload": {
         "result": {
           "session_ref": "session-1",
-          "action_ref": "action-1",
+          "audit_event_id": "00000000-0000-4000-8000-000000000001",
           "returned_at": 20
         },
         "events": [
           {
-            "action": "value-action",
-            "actor": "value-actor",
-            "data_classes": "value-data_classes",
-            "environment": "value-environment",
-            "event_id": "value-event_id",
-            "hash": "value-hash",
-            "inputs_digest": "value-inputs_digest",
-            "occurred_at": "value-occurred_at",
-            "outputs_digest": "value-outputs_digest",
-            "prev_hash": "value-prev_hash",
-            "seq": "value-seq",
+            "event_id": "00000000-0000-4000-8000-000000000001",
+            "seq": 1,
+            "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+            "occurred_at": "2026-01-01T00:00:00Z",
+            "trace_id": "synthetic-trace",
             "session_ref": "session-1",
-            "severity": "value-severity",
-            "trace_id": "value-trace_id",
-            "versions": "value-versions",
-            "action_ref": "action-1",
-            "schema_valid": true,
-            "prev_hash_valid": true,
-            "hash_valid": true,
-            "committed_at": 10
+            "environment": "demo",
+            "actor": {
+              "type": "agent_runtime",
+              "id": "synthetic-actor",
+              "auth_method": "workload_identity",
+              "assurance": "AL0"
+            },
+            "action": {
+              "category": "tool_invocation",
+              "name": "directory.lookup"
+            },
+            "inputs_digest": "1111111111111111111111111111111111111111111111111111111111111111",
+            "outputs_digest": "2222222222222222222222222222222222222222222222222222222222222222",
+            "versions": {
+              "model": "synthetic-version",
+              "prompt": "synthetic-version",
+              "policy_bundle": "synthetic-version",
+              "triage_logic": "synthetic-version",
+              "directory_snapshot": "synthetic-version",
+              "jurisdiction_config": "synthetic-version"
+            },
+            "data_classes": [],
+            "severity": "info",
+            "committed_at": 10,
+            "hash": "930c02ee8b01bbc795955fd4db9ec6eda4bf579fda7a8962ca32c8deb21e930e"
           },
           {
-            "action": "value-action",
-            "actor": "value-actor",
-            "data_classes": "value-data_classes",
-            "environment": "value-environment",
-            "event_id": "value-event_id",
-            "hash": "value-hash",
-            "inputs_digest": "value-inputs_digest",
-            "occurred_at": "value-occurred_at",
-            "outputs_digest": "value-outputs_digest",
-            "prev_hash": "value-prev_hash",
-            "seq": "value-seq",
+            "event_id": "00000000-0000-4000-8000-000000000001",
+            "seq": 1,
+            "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+            "occurred_at": "2026-01-01T00:00:00Z",
+            "trace_id": "synthetic-trace",
             "session_ref": "session-1",
-            "severity": "value-severity",
-            "trace_id": "value-trace_id",
-            "versions": "value-versions",
-            "action_ref": "action-1",
-            "schema_valid": true,
-            "prev_hash_valid": true,
-            "hash_valid": true,
-            "committed_at": 10
+            "environment": "demo",
+            "actor": {
+              "type": "agent_runtime",
+              "id": "synthetic-actor",
+              "auth_method": "workload_identity",
+              "assurance": "AL0"
+            },
+            "action": {
+              "category": "tool_invocation",
+              "name": "directory.lookup"
+            },
+            "inputs_digest": "1111111111111111111111111111111111111111111111111111111111111111",
+            "outputs_digest": "2222222222222222222222222222222222222222222222222222222222222222",
+            "versions": {
+              "model": "synthetic-version",
+              "prompt": "synthetic-version",
+              "policy_bundle": "synthetic-version",
+              "triage_logic": "synthetic-version",
+              "directory_snapshot": "synthetic-version",
+              "jurisdiction_config": "synthetic-version"
+            },
+            "data_classes": [],
+            "severity": "info",
+            "committed_at": 10,
+            "hash": "930c02ee8b01bbc795955fd4db9ec6eda4bf579fda7a8962ca32c8deb21e930e"
           }
         ],
-        "required_fields": [
-          "action",
-          "actor",
-          "data_classes",
-          "environment",
-          "event_id",
-          "hash",
-          "inputs_digest",
-          "occurred_at",
-          "outputs_digest",
-          "prev_hash",
-          "seq",
-          "session_ref",
-          "severity",
-          "trace_id",
-          "versions"
-        ]
+        "previous_event": {
+          "seq": 0,
+          "hash": "0000000000000000000000000000000000000000000000000000000000000000"
+        }
       }
     },
     {
@@ -186,103 +359,99 @@
       "payload": {
         "result": {
           "session_ref": "session-1",
-          "action_ref": "action-1",
+          "audit_event_id": "00000000-0000-4000-8000-000000000001",
           "returned_at": 20
         },
         "events": [
           {
-            "action": "value-action",
-            "actor": "value-actor",
-            "data_classes": "value-data_classes",
-            "environment": "value-environment",
-            "event_id": "value-event_id",
-            "hash": "value-hash",
-            "inputs_digest": "value-inputs_digest",
-            "occurred_at": "value-occurred_at",
-            "outputs_digest": "value-outputs_digest",
-            "prev_hash": "value-prev_hash",
-            "seq": "value-seq",
+            "event_id": "00000000-0000-4000-8000-000000000001",
+            "seq": 1,
+            "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+            "occurred_at": "2026-01-01T00:00:00Z",
+            "trace_id": "synthetic-trace",
             "session_ref": "session-1",
-            "severity": "value-severity",
-            "trace_id": "value-trace_id",
-            "versions": "value-versions",
-            "action_ref": "action-1",
-            "schema_valid": true,
-            "prev_hash_valid": true,
-            "hash_valid": true,
-            "committed_at": 20
+            "environment": "demo",
+            "actor": {
+              "type": "agent_runtime",
+              "id": "synthetic-actor",
+              "auth_method": "workload_identity",
+              "assurance": "AL0"
+            },
+            "action": {
+              "category": "tool_invocation",
+              "name": "directory.lookup"
+            },
+            "inputs_digest": "1111111111111111111111111111111111111111111111111111111111111111",
+            "outputs_digest": "2222222222222222222222222222222222222222222222222222222222222222",
+            "versions": {
+              "model": "synthetic-version",
+              "prompt": "synthetic-version",
+              "policy_bundle": "synthetic-version",
+              "triage_logic": "synthetic-version",
+              "directory_snapshot": "synthetic-version",
+              "jurisdiction_config": "synthetic-version"
+            },
+            "data_classes": [],
+            "severity": "info",
+            "committed_at": 20,
+            "hash": "930c02ee8b01bbc795955fd4db9ec6eda4bf579fda7a8962ca32c8deb21e930e"
           }
         ],
-        "required_fields": [
-          "action",
-          "actor",
-          "data_classes",
-          "environment",
-          "event_id",
-          "hash",
-          "inputs_digest",
-          "occurred_at",
-          "outputs_digest",
-          "prev_hash",
-          "seq",
-          "session_ref",
-          "severity",
-          "trace_id",
-          "versions"
-        ]
+        "previous_event": {
+          "seq": 0,
+          "hash": "0000000000000000000000000000000000000000000000000000000000000000"
+        }
       }
     },
     {
-      "name": "wrong action reference",
+      "name": "wrong event reference",
       "kind": "negative",
       "expected": false,
       "payload": {
         "result": {
           "session_ref": "session-1",
-          "action_ref": "action-1",
+          "audit_event_id": "other-event",
           "returned_at": 20
         },
         "events": [
           {
-            "action": "value-action",
-            "actor": "value-actor",
-            "data_classes": "value-data_classes",
-            "environment": "value-environment",
-            "event_id": "value-event_id",
-            "hash": "value-hash",
-            "inputs_digest": "value-inputs_digest",
-            "occurred_at": "value-occurred_at",
-            "outputs_digest": "value-outputs_digest",
-            "prev_hash": "value-prev_hash",
-            "seq": "value-seq",
+            "event_id": "00000000-0000-4000-8000-000000000001",
+            "seq": 1,
+            "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+            "occurred_at": "2026-01-01T00:00:00Z",
+            "trace_id": "synthetic-trace",
             "session_ref": "session-1",
-            "severity": "value-severity",
-            "trace_id": "value-trace_id",
-            "versions": "value-versions",
-            "action_ref": "action-2",
-            "schema_valid": true,
-            "prev_hash_valid": true,
-            "hash_valid": true,
-            "committed_at": 10
+            "environment": "demo",
+            "actor": {
+              "type": "agent_runtime",
+              "id": "synthetic-actor",
+              "auth_method": "workload_identity",
+              "assurance": "AL0"
+            },
+            "action": {
+              "category": "tool_invocation",
+              "name": "directory.lookup"
+            },
+            "inputs_digest": "1111111111111111111111111111111111111111111111111111111111111111",
+            "outputs_digest": "2222222222222222222222222222222222222222222222222222222222222222",
+            "versions": {
+              "model": "synthetic-version",
+              "prompt": "synthetic-version",
+              "policy_bundle": "synthetic-version",
+              "triage_logic": "synthetic-version",
+              "directory_snapshot": "synthetic-version",
+              "jurisdiction_config": "synthetic-version"
+            },
+            "data_classes": [],
+            "severity": "info",
+            "committed_at": 10,
+            "hash": "930c02ee8b01bbc795955fd4db9ec6eda4bf579fda7a8962ca32c8deb21e930e"
           }
         ],
-        "required_fields": [
-          "action",
-          "actor",
-          "data_classes",
-          "environment",
-          "event_id",
-          "hash",
-          "inputs_digest",
-          "occurred_at",
-          "outputs_digest",
-          "prev_hash",
-          "seq",
-          "session_ref",
-          "severity",
-          "trace_id",
-          "versions"
-        ]
+        "previous_event": {
+          "seq": 0,
+          "hash": "0000000000000000000000000000000000000000000000000000000000000000"
+        }
       }
     },
     {
@@ -292,50 +461,48 @@
       "payload": {
         "result": {
           "session_ref": "session-1",
-          "action_ref": "action-1",
+          "audit_event_id": "00000000-0000-4000-8000-000000000001",
           "returned_at": 20
         },
         "events": [
           {
-            "action": "value-action",
-            "actor": "value-actor",
-            "data_classes": "value-data_classes",
-            "environment": "value-environment",
-            "event_id": "value-event_id",
-            "hash": "value-hash",
-            "inputs_digest": "value-inputs_digest",
-            "occurred_at": "value-occurred_at",
-            "outputs_digest": "value-outputs_digest",
-            "prev_hash": "value-prev_hash",
-            "seq": "value-seq",
+            "event_id": "00000000-0000-4000-8000-000000000001",
+            "seq": "not-integer",
+            "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+            "occurred_at": "2026-01-01T00:00:00Z",
+            "trace_id": "synthetic-trace",
             "session_ref": "session-1",
-            "severity": "value-severity",
-            "trace_id": "value-trace_id",
-            "versions": "value-versions",
-            "action_ref": "action-1",
-            "schema_valid": false,
-            "prev_hash_valid": true,
-            "hash_valid": true,
-            "committed_at": 10
+            "environment": "demo",
+            "actor": {
+              "type": "agent_runtime",
+              "id": "synthetic-actor",
+              "auth_method": "workload_identity",
+              "assurance": "AL0"
+            },
+            "action": {
+              "category": "tool_invocation",
+              "name": "directory.lookup"
+            },
+            "inputs_digest": "1111111111111111111111111111111111111111111111111111111111111111",
+            "outputs_digest": "2222222222222222222222222222222222222222222222222222222222222222",
+            "versions": {
+              "model": "synthetic-version",
+              "prompt": "synthetic-version",
+              "policy_bundle": "synthetic-version",
+              "triage_logic": "synthetic-version",
+              "directory_snapshot": "synthetic-version",
+              "jurisdiction_config": "synthetic-version"
+            },
+            "data_classes": [],
+            "severity": "info",
+            "committed_at": 10,
+            "hash": "930c02ee8b01bbc795955fd4db9ec6eda4bf579fda7a8962ca32c8deb21e930e"
           }
         ],
-        "required_fields": [
-          "action",
-          "actor",
-          "data_classes",
-          "environment",
-          "event_id",
-          "hash",
-          "inputs_digest",
-          "occurred_at",
-          "outputs_digest",
-          "prev_hash",
-          "seq",
-          "session_ref",
-          "severity",
-          "trace_id",
-          "versions"
-        ]
+        "previous_event": {
+          "seq": 0,
+          "hash": "0000000000000000000000000000000000000000000000000000000000000000"
+        }
       }
     },
     {
@@ -345,50 +512,48 @@
       "payload": {
         "result": {
           "session_ref": "session-1",
-          "action_ref": "action-1",
+          "audit_event_id": "00000000-0000-4000-8000-000000000001",
           "returned_at": 20
         },
         "events": [
           {
-            "action": "value-action",
-            "actor": "value-actor",
-            "data_classes": "value-data_classes",
-            "environment": "value-environment",
-            "event_id": "value-event_id",
-            "hash": "value-hash",
-            "inputs_digest": "value-inputs_digest",
-            "occurred_at": "value-occurred_at",
-            "outputs_digest": "value-outputs_digest",
-            "prev_hash": "value-prev_hash",
-            "seq": "value-seq",
+            "event_id": "00000000-0000-4000-8000-000000000001",
+            "seq": 1,
+            "prev_hash": "3333333333333333333333333333333333333333333333333333333333333333",
+            "occurred_at": "2026-01-01T00:00:00Z",
+            "trace_id": "synthetic-trace",
             "session_ref": "session-1",
-            "severity": "value-severity",
-            "trace_id": "value-trace_id",
-            "versions": "value-versions",
-            "action_ref": "action-1",
-            "schema_valid": true,
-            "prev_hash_valid": false,
-            "hash_valid": true,
-            "committed_at": 10
+            "environment": "demo",
+            "actor": {
+              "type": "agent_runtime",
+              "id": "synthetic-actor",
+              "auth_method": "workload_identity",
+              "assurance": "AL0"
+            },
+            "action": {
+              "category": "tool_invocation",
+              "name": "directory.lookup"
+            },
+            "inputs_digest": "1111111111111111111111111111111111111111111111111111111111111111",
+            "outputs_digest": "2222222222222222222222222222222222222222222222222222222222222222",
+            "versions": {
+              "model": "synthetic-version",
+              "prompt": "synthetic-version",
+              "policy_bundle": "synthetic-version",
+              "triage_logic": "synthetic-version",
+              "directory_snapshot": "synthetic-version",
+              "jurisdiction_config": "synthetic-version"
+            },
+            "data_classes": [],
+            "severity": "info",
+            "committed_at": 10,
+            "hash": "930c02ee8b01bbc795955fd4db9ec6eda4bf579fda7a8962ca32c8deb21e930e"
           }
         ],
-        "required_fields": [
-          "action",
-          "actor",
-          "data_classes",
-          "environment",
-          "event_id",
-          "hash",
-          "inputs_digest",
-          "occurred_at",
-          "outputs_digest",
-          "prev_hash",
-          "seq",
-          "session_ref",
-          "severity",
-          "trace_id",
-          "versions"
-        ]
+        "previous_event": {
+          "seq": 0,
+          "hash": "0000000000000000000000000000000000000000000000000000000000000000"
+        }
       }
     },
     {
@@ -398,50 +563,202 @@
       "payload": {
         "result": {
           "session_ref": "session-1",
-          "action_ref": "action-1",
+          "audit_event_id": "00000000-0000-4000-8000-000000000001",
           "returned_at": 20
         },
         "events": [
           {
-            "action": "value-action",
-            "actor": "value-actor",
-            "data_classes": "value-data_classes",
-            "environment": "value-environment",
-            "event_id": "value-event_id",
-            "hash": "value-hash",
-            "inputs_digest": "value-inputs_digest",
-            "occurred_at": "value-occurred_at",
-            "outputs_digest": "value-outputs_digest",
-            "prev_hash": "value-prev_hash",
-            "seq": "value-seq",
+            "event_id": "00000000-0000-4000-8000-000000000001",
+            "seq": 1,
+            "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+            "occurred_at": "2026-01-01T00:00:00Z",
+            "trace_id": "synthetic-trace",
             "session_ref": "session-1",
-            "severity": "value-severity",
-            "trace_id": "value-trace_id",
-            "versions": "value-versions",
-            "action_ref": "action-1",
-            "schema_valid": true,
-            "prev_hash_valid": true,
-            "hash_valid": false,
-            "committed_at": 10
+            "environment": "demo",
+            "actor": {
+              "type": "agent_runtime",
+              "id": "synthetic-actor",
+              "auth_method": "workload_identity",
+              "assurance": "AL0"
+            },
+            "action": {
+              "category": "tool_invocation",
+              "name": "directory.lookup"
+            },
+            "inputs_digest": "1111111111111111111111111111111111111111111111111111111111111111",
+            "outputs_digest": "2222222222222222222222222222222222222222222222222222222222222222",
+            "versions": {
+              "model": "synthetic-version",
+              "prompt": "synthetic-version",
+              "policy_bundle": "synthetic-version",
+              "triage_logic": "synthetic-version",
+              "directory_snapshot": "synthetic-version",
+              "jurisdiction_config": "synthetic-version"
+            },
+            "data_classes": [],
+            "severity": "info",
+            "committed_at": 10,
+            "hash": "4444444444444444444444444444444444444444444444444444444444444444"
           }
         ],
-        "required_fields": [
-          "action",
-          "actor",
-          "data_classes",
-          "environment",
-          "event_id",
-          "hash",
-          "inputs_digest",
-          "occurred_at",
-          "outputs_digest",
-          "prev_hash",
-          "seq",
-          "session_ref",
-          "severity",
-          "trace_id",
-          "versions"
-        ]
+        "previous_event": {
+          "seq": 0,
+          "hash": "0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      }
+    },
+    {
+      "name": "wrong session",
+      "kind": "negative",
+      "expected": false,
+      "payload": {
+        "result": {
+          "session_ref": "session-1",
+          "audit_event_id": "00000000-0000-4000-8000-000000000001",
+          "returned_at": 20
+        },
+        "events": [
+          {
+            "event_id": "00000000-0000-4000-8000-000000000001",
+            "seq": 1,
+            "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+            "occurred_at": "2026-01-01T00:00:00Z",
+            "trace_id": "synthetic-trace",
+            "session_ref": "session-2",
+            "environment": "demo",
+            "actor": {
+              "type": "agent_runtime",
+              "id": "synthetic-actor",
+              "auth_method": "workload_identity",
+              "assurance": "AL0"
+            },
+            "action": {
+              "category": "tool_invocation",
+              "name": "directory.lookup"
+            },
+            "inputs_digest": "1111111111111111111111111111111111111111111111111111111111111111",
+            "outputs_digest": "2222222222222222222222222222222222222222222222222222222222222222",
+            "versions": {
+              "model": "synthetic-version",
+              "prompt": "synthetic-version",
+              "policy_bundle": "synthetic-version",
+              "triage_logic": "synthetic-version",
+              "directory_snapshot": "synthetic-version",
+              "jurisdiction_config": "synthetic-version"
+            },
+            "data_classes": [],
+            "severity": "info",
+            "committed_at": 10,
+            "hash": "930c02ee8b01bbc795955fd4db9ec6eda4bf579fda7a8962ca32c8deb21e930e"
+          }
+        ],
+        "previous_event": {
+          "seq": 0,
+          "hash": "0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      }
+    },
+    {
+      "name": "invalid event severity",
+      "kind": "negative",
+      "expected": false,
+      "payload": {
+        "result": {
+          "session_ref": "session-1",
+          "audit_event_id": "00000000-0000-4000-8000-000000000001",
+          "returned_at": 20
+        },
+        "events": [
+          {
+            "event_id": "00000000-0000-4000-8000-000000000001",
+            "seq": 1,
+            "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+            "occurred_at": "2026-01-01T00:00:00Z",
+            "trace_id": "synthetic-trace",
+            "session_ref": "session-1",
+            "environment": "demo",
+            "actor": {
+              "type": "agent_runtime",
+              "id": "synthetic-actor",
+              "auth_method": "workload_identity",
+              "assurance": "AL0"
+            },
+            "action": {
+              "category": "tool_invocation",
+              "name": "directory.lookup"
+            },
+            "inputs_digest": "1111111111111111111111111111111111111111111111111111111111111111",
+            "outputs_digest": "2222222222222222222222222222222222222222222222222222222222222222",
+            "versions": {
+              "model": "synthetic-version",
+              "prompt": "synthetic-version",
+              "policy_bundle": "synthetic-version",
+              "triage_logic": "synthetic-version",
+              "directory_snapshot": "synthetic-version",
+              "jurisdiction_config": "synthetic-version"
+            },
+            "data_classes": [],
+            "severity": "invented",
+            "committed_at": 10,
+            "hash": "930c02ee8b01bbc795955fd4db9ec6eda4bf579fda7a8962ca32c8deb21e930e"
+          }
+        ],
+        "previous_event": {
+          "seq": 0,
+          "hash": "0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      }
+    },
+    {
+      "name": "self asserted schema validity",
+      "kind": "negative",
+      "expected": false,
+      "payload": {
+        "result": {
+          "session_ref": "session-1",
+          "audit_event_id": "00000000-0000-4000-8000-000000000001",
+          "returned_at": 20
+        },
+        "events": [
+          {
+            "event_id": "00000000-0000-4000-8000-000000000001",
+            "seq": 1,
+            "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+            "occurred_at": "2026-01-01T00:00:00Z",
+            "trace_id": "synthetic-trace",
+            "session_ref": "session-1",
+            "environment": "demo",
+            "actor": {
+              "type": "agent_runtime",
+              "id": "synthetic-actor",
+              "auth_method": "workload_identity",
+              "assurance": "AL0"
+            },
+            "action": {
+              "category": "tool_invocation",
+              "name": "directory.lookup"
+            },
+            "inputs_digest": "1111111111111111111111111111111111111111111111111111111111111111",
+            "outputs_digest": "2222222222222222222222222222222222222222222222222222222222222222",
+            "versions": {
+              "model": "synthetic-version",
+              "prompt": "synthetic-version",
+              "policy_bundle": "synthetic-version",
+              "triage_logic": "synthetic-version",
+              "directory_snapshot": "synthetic-version",
+              "jurisdiction_config": "synthetic-version"
+            },
+            "data_classes": [],
+            "severity": "info",
+            "committed_at": 10,
+            "hash": "930c02ee8b01bbc795955fd4db9ec6eda4bf579fda7a8962ca32c8deb21e930e",
+            "schema_valid": true
+          }
+        ],
+        "previous_event": {
+          "seq": 0,
+          "hash": "0000000000000000000000000000000000000000000000000000000000000000"
+        }
       }
     }
   ]

@@ -7,9 +7,9 @@ nodes (edge/channel, stores, schema contract, test doubles) do not and are repor
 the standing design finding.
 
 Exit codes:
-  0  no HARD errors (design findings may still be listed)
-  1  HARD error: forbidden control->fallback edge, a fallback node that consumes
-     anything, a consumes target that doesn't exist, or an invalid authority_class.
+  0  every authority edge is legal; ADR-5's passive-node boundary is retained
+  1  any illegal edge, missing authority role, undeclared passive exemption,
+     fallback dependency, missing target, or invalid authority_class
 
 Writes generated/traceability/authority-graph.md.
 """
@@ -34,6 +34,9 @@ LEGAL = {
     "observer": set(),                                   # sink
 }
 CLASSES = set(LEGAL)
+# ADR-5's reviewed passive-node boundary cannot be acquired by deleting a role.
+PASSIVE = {"EL-EDGE-BFF", "EL-EDGE-SGW", "EL-EDGE-CH", "EL-STORES",
+           "EL-LEDGER", "EL-TRIAGE-SCHEMA", "EL-EMS-SIM", "EL-DIRFEED-SIM"}
 
 elems = {json.loads(pathlib.Path(p).read_text())["id"]: json.loads(pathlib.Path(p).read_text())
          for p in glob.glob(str(ROOT / "model/elements/EL-*.json"))}
@@ -44,6 +47,10 @@ hard, findings, legal_edges = [], [], 0
 for i, e in elems.items():
     c = e.get("authority_class")
     if c is None:
+        if i not in PASSIVE:
+            hard.append(f"{i}: unclassed node has no reviewed passive classification (ADR-5)")
+        if e.get("consumes"):
+            hard.append(f"{i}: unclassed node cannot originate authority edges")
         continue
     if c not in CLASSES:
         hard.append(f"{i}: invalid authority_class '{c}'")
@@ -56,7 +63,7 @@ for i, e in elems.items():
             continue
         tc = cls.get(t)
         if tc is None:
-            findings.append(f"{i} ({c}) -> {t} (unclassed): authority edge to a passive node")
+            hard.append(f"{i} ({c}) -> {t} (unclassed): passive dependencies are not authority edges")
             continue
         # §3 hard prohibition: kill must not silence help
         if c == "control" and tc == "fallback":
@@ -64,7 +71,7 @@ for i, e in elems.items():
         elif tc in LEGAL[c] or tc == "observer":
             legal_edges += 1
         else:
-            findings.append(f"{i} ({c}) -> {t} ({tc}): edge not permitted by §3's legal graph")
+            hard.append(f"{i} ({c}) -> {t} ({tc}): edge not permitted by §3's legal graph")
 
 unclassed = sorted(i for i in elems if cls[i] is None)
 by_class = collections.Counter(c for c in cls.values() if c)

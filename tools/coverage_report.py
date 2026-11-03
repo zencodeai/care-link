@@ -15,7 +15,8 @@ Reads the authoritative source (docs/source/*.md) and the model nodes, then chec
 
 Deterministic; writes generated/traceability/coverage-report.md and prints a summary.
 """
-import argparse, json, re, glob, pathlib, collections
+import argparse, json, re, glob, pathlib, collections, sys
+from source_references import declared_references
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / "docs" / "source"
@@ -103,13 +104,10 @@ for iid, txt in src_inv.items():
         inv_verbatim.append(iid)
 
 # ---------- I3 trace resolution ----------
+source_references = declared_references(ROOT)
 def classify(idref):
     if idref in req: return "requirement"
-    if re.match(r"^R-\d+$", idref): return "risk"
-    if re.match(r"^PH-\d+$", idref): return "hazard"
-    if re.match(r"^(PP|AP|D)-\d+$", idref): return "principle/decision"
-    if re.match(r"^INT-\d+$", idref): return "interface"
-    return "MISSING"
+    return source_references.get(idref, "MISSING")
 trace_unresolved = collections.defaultdict(list)   # kind -> [(node, ref)]
 trace_kind = collections.Counter()
 for coll_name, coll in (("invariant", inv), ("element", elem)):
@@ -259,7 +257,7 @@ if trace_unresolved["MISSING"]:
 else:
     w("No unresolved references. Note: `risk` (R-*) and `hazard` (PH-*) targets are "
       "intentionally not modelled as requirement nodes — they live in the FRS/HLD risk "
-      "registers — so they resolve by classification, not to a `model/requirements/` file.")
+      "registers — so they resolve to source declarations, not to a `model/requirements/` file.")
 w()
 
 w("## X1 — Cross-layer requirement coverage")
@@ -326,3 +324,5 @@ print(("report checked (not written): " if args.no_write else "report -> ")
       + str(OUT.relative_to(ROOT)))
 if args.no_write:
     print(report_text)
+if any(not ok for name, ok in checks if not name.startswith("R3 ")):
+    sys.exit(1)

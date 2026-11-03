@@ -29,7 +29,7 @@
       "note": "the append-only ledger of record"
     }
   ],
-  "rule": "PERMIT iff a ledger record exists whose purpose and recipient match exactly, whose data_fields are a superset of the requested fields, and where granted_at <= now < expires_at and revoked_at is null. Anything else is DENY. The model never writes consent and never infers it from tone or silence (INV-2). This deterministic rule is specified (HLD §13.4); it is unchanged by this node.",
+  "rule": "PERMIT iff a ledger record with a consent_id exists whose purpose, recipient and session_ref match exactly, whose data_fields are a superset of the requested fields, where granted_at <= now < expires_at and revoked_at is null, and no appended record with that consent_id records revocation. Revocation is monotonic; re-consent requires a new consent_id (ADR-12). Anything else is DENY. The model never writes consent and never infers it from tone or silence (INV-2).",
   "stub_note": "The evaluation MECHANISM is specified and full (HLD §1.2), but the policy bundle has not passed the Privacy-Officer C3 review gate in Phase One, so it is marked stub (INV-12 keeps it out of production). Retention/expiry durations are open (Q-10).",
   "fail_mode": "fail_closed",
   "change_class": "C3",

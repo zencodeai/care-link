@@ -1,0 +1,146 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$comment": "Reference fixture shape only. Unspecified nested types remain unconstrained; complete normative contracts are proposed in ADR-13.",
+  "title": "turn_envelope.v1 reference payload shape",
+  "type": "object",
+  "properties": {
+    "envelope_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "session_ref": {
+      "type": "string"
+    },
+    "turn_index": {
+      "type": "integer"
+    },
+    "channel": {
+      "enum": [
+        "web",
+        "sms",
+        "voice"
+      ]
+    },
+    "jurisdiction": {
+      "type": "string"
+    },
+    "role": {
+      "enum": [
+        "carer",
+        "pid",
+        "professional",
+        "unknown"
+      ]
+    },
+    "assessment_state": {
+      "type": "object",
+      "properties": {
+        "captured": {},
+        "unknown": {},
+        "deferred": {}
+      },
+      "required": [
+        "captured",
+        "unknown",
+        "deferred"
+      ],
+      "additionalProperties": false
+    },
+    "committed_tier": {
+      "type": "string"
+    },
+    "capability_summary": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "context_items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "item_id": {},
+          "label": {},
+          "content": {},
+          "content_ref": {},
+          "provenance": {}
+        },
+        "required": [
+          "item_id",
+          "label"
+        ],
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "oneOf": [
+              {
+                "required": [
+                  "content"
+                ]
+              },
+              {
+                "required": [
+                  "content_ref"
+                ]
+              }
+            ]
+          },
+          {
+            "if": {
+              "properties": {
+                "label": {
+                  "const": "sourced"
+                }
+              },
+              "required": [
+                "label"
+              ]
+            },
+            "then": {
+              "required": [
+                "provenance"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "versions": {
+      "type": "object",
+      "properties": {
+        "prompt": {},
+        "policy_bundle": {},
+        "triage_logic": {},
+        "jurisdiction_config": {}
+      },
+      "required": [
+        "prompt",
+        "policy_bundle",
+        "triage_logic",
+        "jurisdiction_config"
+      ],
+      "additionalProperties": false
+    },
+    "environment": {
+      "type": "string"
+    },
+    "population": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "envelope_id",
+    "session_ref",
+    "turn_index",
+    "channel",
+    "jurisdiction",
+    "role",
+    "assessment_state",
+    "context_items",
+    "versions",
+    "environment",
+    "population"
+  ],
+  "additionalProperties": false
+}

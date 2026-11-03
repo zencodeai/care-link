@@ -29,6 +29,7 @@
     "NFR-2"
   ],
   "phase_one_fidelity": "full",
+  "interfaces": ["turn_envelope.v1"],
   "sources": [
     {
       "doc": "HLD",

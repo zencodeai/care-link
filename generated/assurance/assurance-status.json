@@ -25,15 +25,16 @@
       "status": "pass",
       "evidence_level": "predicate_fixture",
       "evidence": [
-        "[PASS] INV-2 PASS: 1 positive + 7 negative cases",
+        "[PASS] INV-2 PASS: 1 positive + 11 negative cases",
         "[PASS] INV-4 PASS: 1 positive + 5 negative cases",
         "[PASS] INV-5 PASS: 1 positive + 1 negative cases",
-        "[PASS] INV-6 PASS: 1 positive + 7 negative cases",
-        "[PASS] INV-7 PASS: 2 positive + 6 negative cases",
-        "[PASS] INV-10 PASS: 1 positive + 3 negative cases",
+        "[PASS] INV-6 PASS: 1 positive + 10 negative cases",
+        "[PASS] INV-7 PASS: 2 positive + 7 negative cases",
+        "[PASS] INV-10 PASS: 1 positive + 7 negative cases",
         "[PASS] INV-11 PASS: 2 positive + 9 negative cases",
-        "[PASS] INV-12 PASS: 2 positive + 3 negative cases",
-        "[PASS] INV-15 PASS: 1 positive + 4 negative cases"
+        "[PASS] INV-12 PASS: 2 positive + 6 negative cases",
+        "[PASS] INV-15 PASS: 1 positive + 4 negative cases",
+        "[PASS] INV-16 PASS: 2 positive + 8 negative cases"
       ],
       "proves": "Generated fixtures conform to the encoded formal predicate evaluators.",
       "does_not_prove": "Fixture conformance is not component, integration, runtime, or environment conformance."
@@ -186,11 +187,11 @@
       "residual_status": "none"
     },
     "INV-16": {
-      "strongest_evidence": "model_structure",
-      "predicate_status": "not_executable",
+      "strongest_evidence": "predicate_fixture",
+      "predicate_status": "pass",
       "implementation_status": "not_assessed",
       "environment_status": "not_assessed",
-      "test_program": null,
+      "test_program": "generated/tests/invariants/INV-16/test_inv_16.py",
       "residual_status": "residual_not_proven"
     }
   },
@@ -213,11 +214,11 @@
       "BND-STORES"
     ],
     "open_invariant_parameters": [
-      "AQ-3",
-      "AQ-7",
       "FR-I3 youth rules pending legal review",
       "P1Q-12",
-      "P1Q-4"
+      "P1Q-4",
+      "SAD:AQ-3",
+      "SAD:AQ-7"
     ],
     "person_data": "synthetic_only",
     "real_user_use": "prohibited",
@@ -227,37 +228,37 @@
     {
       "claim": "implementation_conformant",
       "status": "unsupported",
-      "reason": "No passing version-bound component-test evidence is registered."
+      "reason": "Complete version-bound component-test obligations are not established for every invariant participant."
     },
     {
       "claim": "contracts_enforced_by_implementation",
       "status": "unsupported",
-      "reason": "Generated predicate fixtures are not implementation contract tests."
+      "reason": "Complete participant-bound implementation contract evidence has not been established."
     },
     {
       "claim": "all_prohibitions_enforced_by_implementation",
       "status": "unsupported",
-      "reason": "No runtime component prohibition evidence is registered."
+      "reason": "Complete participant-bound prohibition evidence has not been established."
     },
     {
       "claim": "deployed_network_satisfies_INV-5",
       "status": "unsupported",
-      "reason": "No version-bound deployed network probe evidence is registered."
+      "reason": "Deployed network-probe obligations are not established."
     },
     {
       "claim": "fallback_independence_demonstrated",
       "status": "unsupported",
-      "reason": "No destructive fallback-independence drill evidence is registered."
+      "reason": "Fallback independence obligations are not established."
     },
     {
       "claim": "kill_switch_timing_demonstrated",
       "status": "unsupported",
-      "reason": "No timed kill-switch drill evidence is registered."
+      "reason": "Timed kill-switch obligations are not established."
     },
     {
       "claim": "deterministic_replay_demonstrated",
       "status": "unsupported",
-      "reason": "No runtime replay-harness evidence is registered."
+      "reason": "Runtime replay obligations are not established."
     },
     {
       "claim": "pilot_ready",

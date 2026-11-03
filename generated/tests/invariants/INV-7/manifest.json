@@ -13,10 +13,10 @@
   "test_program": "generated/tests/invariants/INV-7/test_inv_7.py",
   "fixtures": "generated/tests/invariants/INV-7/fixtures.json",
   "positive_cases": 2,
-  "negative_cases": 6,
+  "negative_cases": 7,
   "residual_claim": null,
   "residual_control": null,
   "open_parameters": [
-    "AQ-7"
+    "SAD:AQ-7"
   ]
 }
